@@ -2,15 +2,26 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
   <title>clubforge: neue Versionen</title>
   <subtitle>Neue Funktionen, Änderungen und Fehlerbehebungen der Vereins-App clubforge</subtitle>
-  <id>https://cygnusb.github.io/clubforge-site/versionen/feed.xml</id>
-  <link rel="self" type="application/atom+xml" href="https://cygnusb.github.io/clubforge-site/versionen/feed.xml"/>
-  <link rel="alternate" type="text/html" href="https://cygnusb.github.io/clubforge-site/versionen/"/>
-  <updated>2026-10-27T12:00:00Z</updated>
+  <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/feed.xml</id>
+  <link rel="self" type="application/atom+xml" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/feed.xml"/>
+  <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/"/>
+  <updated>2026-10-28T12:00:00Z</updated>
   <author><name>clubforge</name></author>
   <entry>
+    <title>clubforge 0.6.1</title>
+    <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.6.1</id>
+    <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.6.1"/>
+    <updated>2026-10-28T12:00:00Z</updated>
+    <content type="html">&lt;h2&gt;Neu&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Desktop-App für macOS und Windows&lt;/strong&gt; (Vorschau, noch ohne Signatur): eine App für alle Vereine wie am Handy, mit Anmeldung im System-Browser, Systemmitteilungen, Zahl am Symbol, Weiterlaufen im Hintergrund und Autostart (SPEC-desktop).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Push-Gateway&lt;/strong&gt; (&lt;code&gt;push-gateway&lt;/code&gt;, eigener Dienst im Image): nimmt Web Push der Vereinsserver an und reicht ihn Ende-zu-Ende verschlüsselt an die Desktop-App weiter. Vereinsserver melden es über &lt;code&gt;CF_PUSH_GATEWAY&lt;/code&gt; im Manifest.&lt;/li&gt;
+&lt;/ul&gt;</content>
+  </entry>
+  <entry>
     <title>clubforge 0.6.0</title>
-    <id>https://cygnusb.github.io/clubforge-site/versionen/#v0.6.0</id>
-    <link rel="alternate" type="text/html" href="https://cygnusb.github.io/clubforge-site/versionen/#v0.6.0"/>
+    <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.6.0</id>
+    <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.6.0"/>
     <updated>2026-10-27T12:00:00Z</updated>
     <content type="html">&lt;h2&gt;Sicherheit&lt;/h2&gt;
 &lt;ul&gt;
@@ -43,8 +54,8 @@
   </entry>
   <entry>
     <title>clubforge 0.5.2</title>
-    <id>https://cygnusb.github.io/clubforge-site/versionen/#v0.5.2</id>
-    <link rel="alternate" type="text/html" href="https://cygnusb.github.io/clubforge-site/versionen/#v0.5.2"/>
+    <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.5.2</id>
+    <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.5.2"/>
     <updated>2026-10-26T12:00:00Z</updated>
     <content type="html">&lt;h2&gt;Geändert&lt;/h2&gt;
 &lt;ul&gt;
@@ -55,8 +66,8 @@
   </entry>
   <entry>
     <title>clubforge 0.5.1</title>
-    <id>https://cygnusb.github.io/clubforge-site/versionen/#v0.5.1</id>
-    <link rel="alternate" type="text/html" href="https://cygnusb.github.io/clubforge-site/versionen/#v0.5.1"/>
+    <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.5.1</id>
+    <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.5.1"/>
     <updated>2026-10-26T12:00:00Z</updated>
     <content type="html">&lt;h2&gt;Geändert&lt;/h2&gt;
 &lt;ul&gt;
@@ -73,8 +84,8 @@
   </entry>
   <entry>
     <title>clubforge 0.5.0</title>
-    <id>https://cygnusb.github.io/clubforge-site/versionen/#v0.5.0</id>
-    <link rel="alternate" type="text/html" href="https://cygnusb.github.io/clubforge-site/versionen/#v0.5.0"/>
+    <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.5.0</id>
+    <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.5.0"/>
     <updated>2026-10-26T12:00:00Z</updated>
     <content type="html">&lt;h2&gt;Hinzugefügt&lt;/h2&gt;
 &lt;ul&gt;
@@ -94,8 +105,8 @@
   </entry>
   <entry>
     <title>clubforge 0.4.2</title>
-    <id>https://cygnusb.github.io/clubforge-site/versionen/#v0.4.2</id>
-    <link rel="alternate" type="text/html" href="https://cygnusb.github.io/clubforge-site/versionen/#v0.4.2"/>
+    <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.4.2</id>
+    <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.4.2"/>
     <updated>2026-10-24T12:00:00Z</updated>
     <content type="html">&lt;h2&gt;Geändert&lt;/h2&gt;
 &lt;ul&gt;
@@ -116,8 +127,8 @@
   </entry>
   <entry>
     <title>clubforge 0.4.1</title>
-    <id>https://cygnusb.github.io/clubforge-site/versionen/#v0.4.1</id>
-    <link rel="alternate" type="text/html" href="https://cygnusb.github.io/clubforge-site/versionen/#v0.4.1"/>
+    <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.4.1</id>
+    <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.4.1"/>
     <updated>2026-10-24T12:00:00Z</updated>
     <content type="html">&lt;h2&gt;Hinzugefügt&lt;/h2&gt;
 &lt;ul&gt;
@@ -136,8 +147,8 @@
   </entry>
   <entry>
     <title>clubforge 0.4.0</title>
-    <id>https://cygnusb.github.io/clubforge-site/versionen/#v0.4.0</id>
-    <link rel="alternate" type="text/html" href="https://cygnusb.github.io/clubforge-site/versionen/#v0.4.0"/>
+    <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.4.0</id>
+    <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.4.0"/>
     <updated>2026-10-24T12:00:00Z</updated>
     <content type="html">&lt;h2&gt;Hinzugefügt&lt;/h2&gt;
 &lt;ul&gt;
@@ -171,8 +182,8 @@
   </entry>
   <entry>
     <title>clubforge 0.3.0</title>
-    <id>https://cygnusb.github.io/clubforge-site/versionen/#v0.3.0</id>
-    <link rel="alternate" type="text/html" href="https://cygnusb.github.io/clubforge-site/versionen/#v0.3.0"/>
+    <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.3.0</id>
+    <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.3.0"/>
     <updated>2026-10-24T12:00:00Z</updated>
     <content type="html">&lt;h2&gt;Hinzugefügt&lt;/h2&gt;
 &lt;ul&gt;
@@ -193,28 +204,13 @@
   </entry>
   <entry>
     <title>clubforge 0.2.4</title>
-    <id>https://cygnusb.github.io/clubforge-site/versionen/#v0.2.4</id>
-    <link rel="alternate" type="text/html" href="https://cygnusb.github.io/clubforge-site/versionen/#v0.2.4"/>
+    <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.2.4</id>
+    <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.2.4"/>
     <updated>2026-10-23T12:00:00Z</updated>
     <content type="html">&lt;h2&gt;Behoben&lt;/h2&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;App auf iPhone, iPad und Android:&lt;/strong&gt; Änderungen gingen still verloren, etwa Nachrichten und Antworten im Chat, Zusagen oder neue Termine. Der App fehlte auf Geräten der Zufallsgenerator für die IDs der Änderungen; im Browser trat das nie auf. Scheitert das Senden einer Nachricht künftig auf dem Gerät, bleibt der Text im Eingabefeld.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Versionsanzeige:&lt;/strong&gt; Server und Web-App nennen den Commit in der Kurzform (&lt;code&gt;2133bea&lt;/code&gt; statt 40 Zeichen).&lt;/li&gt;
-&lt;/ul&gt;</content>
-  </entry>
-  <entry>
-    <title>clubforge 0.2.3</title>
-    <id>https://cygnusb.github.io/clubforge-site/versionen/#v0.2.3</id>
-    <link rel="alternate" type="text/html" href="https://cygnusb.github.io/clubforge-site/versionen/#v0.2.3"/>
-    <updated>2026-10-23T12:00:00Z</updated>
-    <content type="html">&lt;h2&gt;Hinzugefügt&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Kalender „Meine Termine“:&lt;/strong&gt; Umschalter über der Terminliste zwischen allen Terminen und den eigenen (Zusage „Dabei“, „Vielleicht“, Warteliste oder eigene Fahrt bzw. Mitfahrt). Wochenleiste und Wochenansicht folgen der Wahl; sie bleibt auf dem Gerät gespeichert.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;Behoben&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Kalender:&lt;/strong&gt; Uhrzeiten in der Terminliste brechen nicht mehr um („09:0 / 0“), und in „Dein nächster Start“ rutscht ein langer Titel unter die Uhrzeit, statt mitten im Wort zu brechen (vor allem mit „Gut lesbar“). In der App auf iPhone und Android war die große Uhrzeit oben abgeschnitten.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Tastatur auf dem iPhone:&lt;/strong&gt; Das Eingabefeld im Chat, „Neuer Chat“ und Formulare (Termin anlegen, Profil, Melden, Mitfahrt, Verein verbinden …) bleiben über der Tastatur; das aktive Feld scrollt ins Bild.&lt;/li&gt;
 &lt;/ul&gt;</content>
   </entry>
 </feed>

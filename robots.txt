@@ -4,4 +4,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://cygnusb.github.io/clubforge-site/sitemap.xml
+Sitemap: https://karlsruher-lemminge.github.io/clubforge-site/sitemap.xml

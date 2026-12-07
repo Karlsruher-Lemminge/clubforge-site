@@ -8,11 +8,11 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f6f1e9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#14110f" media="(prefers-color-scheme: dark)">
-<link rel="canonical" href="https://cygnusb.github.io/clubforge-site/en/versionen/">
+<link rel="canonical" href="https://karlsruher-lemminge.github.io/clubforge-site/en/versionen/">
 <link rel="alternate" type="application/atom+xml" title="clubforge: new versions" href="feed.xml">
-<link rel="alternate" hreflang="de" href="https://cygnusb.github.io/clubforge-site/versionen/">
-<link rel="alternate" hreflang="en" href="https://cygnusb.github.io/clubforge-site/en/versionen/">
-<link rel="alternate" hreflang="x-default" href="https://cygnusb.github.io/clubforge-site/versionen/">
+<link rel="alternate" hreflang="de" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/">
+<link rel="alternate" hreflang="en" href="https://karlsruher-lemminge.github.io/clubforge-site/en/versionen/">
+<link rel="alternate" hreflang="x-default" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/">
 <script src="../../lang.js"></script>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../style.css">
@@ -22,8 +22,8 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="clubforge: versions">
 <meta property="og:description" content="New features, changes, and fixes for each version.">
-<meta property="og:image" content="https://cygnusb.github.io/clubforge-site/og.png">
-<meta property="og:url" content="https://cygnusb.github.io/clubforge-site/en/versionen/">
+<meta property="og:image" content="https://karlsruher-lemminge.github.io/clubforge-site/og.png">
+<meta property="og:url" content="https://karlsruher-lemminge.github.io/clubforge-site/en/versionen/">
 </head>
 <body>
 <a class="skip" href="#inhalt">Skip to content</a>
@@ -228,7 +228,7 @@
 <h2>Version 0.1.1 <small>14 October 2026</small></h2>
 <h3>Changed</h3>
 <ul>
-<li><strong>Finished images instead of building on the club server.</strong> Server, web app, and operations files are in one image (<code>docker.io/cygnusbn/clubforge</code>, also as <code>ghcr.io/cygnusb/clubforge</code>; <code>linux/amd64</code> and <code>linux/arm64</code>). The installer fetches it with <code>--version</code>, without Git and without access to the repository; <code>update.sh</code> pulls new versions, takes the operations files from the image (your own <code>.env</code>, <code>caddy/extra/</code>, and your own branding stay), and knows <code>--rollback</code>. <code>install.sh</code> is on the project site, with a checksum (no <code>curl | bash</code> needed). The path through Git (<code>--ref</code>, <code>--repo</code>) stays for developers.</li>
+<li><strong>Finished images instead of building on the club server.</strong> Server, web app, and operations files are in one image (<code>docker.io/cygnusbn/clubforge</code>, also as <code>ghcr.io/karlsruher-lemminge/clubforge</code>; <code>linux/amd64</code> and <code>linux/arm64</code>). The installer fetches it with <code>--version</code>, without Git and without access to the repository; <code>update.sh</code> pulls new versions, takes the operations files from the image (your own <code>.env</code>, <code>caddy/extra/</code>, and your own branding stay), and knows <code>--rollback</code>. <code>install.sh</code> is on the project site, with a checksum (no <code>curl | bash</code> needed). The path through Git (<code>--ref</code>, <code>--repo</code>) stays for developers.</li>
 <li><strong>One web app for every club.</strong> The web app reads the name, colors, logo, favicon, and words at runtime from the server’s instance manifest; until it is there (the first visit), it shows a neutral loading state instead of the wrong design. The page title, theme color, and tab icon follow the club. Logos and the favicon live in <code>deploy/branding/</code> and are served from there (<code>CLUB_LOGO</code>, new <code>CLUB_FAVICON</code>).</li>
 <li><strong>Club brand and the first admin at install.</strong> <code>install.sh</code>, <code>cloud-init.yaml</code>, and the OpenTofu templates take the name, short name, logos (file or https address), favicon, colors, the word for groups, and the first admin: one command (or a <code>terraform.tfvars</code>) through to a running club server. The same values shape the web app, the app, and the Zitadel login page. Change them later with <code>deploy/branding.sh</code>, without reinstalling.</li>
 <li><code>restore.sh</code> takes the newest backup if you do not name one.</li>

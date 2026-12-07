@@ -8,11 +8,11 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f6f1e9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#14110f" media="(prefers-color-scheme: dark)">
-<link rel="canonical" href="https://cygnusb.github.io/clubforge-site/versionen/">
+<link rel="canonical" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/">
 <link rel="alternate" type="application/atom+xml" title="clubforge: neue Versionen" href="feed.xml">
-<link rel="alternate" hreflang="de" href="https://cygnusb.github.io/clubforge-site/versionen/">
-<link rel="alternate" hreflang="en" href="https://cygnusb.github.io/clubforge-site/en/versionen/">
-<link rel="alternate" hreflang="x-default" href="https://cygnusb.github.io/clubforge-site/versionen/">
+<link rel="alternate" hreflang="de" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/">
+<link rel="alternate" hreflang="en" href="https://karlsruher-lemminge.github.io/clubforge-site/en/versionen/">
+<link rel="alternate" hreflang="x-default" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/">
 <script src="../lang.js"></script>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../style.css">
@@ -22,8 +22,8 @@
 <meta property="og:locale" content="de_DE">
 <meta property="og:title" content="clubforge: Versionen">
 <meta property="og:description" content="Neue Funktionen, Änderungen und Fehlerbehebungen je Version.">
-<meta property="og:image" content="https://cygnusb.github.io/clubforge-site/og.png">
-<meta property="og:url" content="https://cygnusb.github.io/clubforge-site/versionen/">
+<meta property="og:image" content="https://karlsruher-lemminge.github.io/clubforge-site/og.png">
+<meta property="og:url" content="https://karlsruher-lemminge.github.io/clubforge-site/versionen/">
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt</a>
@@ -47,11 +47,19 @@
   <div class="wrap">
     <h1>Versionen</h1>
     <p class="lead">Was sich mit jeder Version geändert hat, aus Sicht der Mitglieder und Admins. Hinweise für die Server-Betreuung stehen bei jedem Update in der Betriebsanleitung; welche App zu welchem Server passt, steht unter <a href="../betrieb/#versionen">Betrieb</a>.</p>
-    <p class="meta-row"><a href="#v0.6.0">0.6.0</a> · <a href="#v0.5.2">0.5.2</a> · <a href="#v0.5.1">0.5.1</a> · <a href="#v0.5.0">0.5.0</a> · <a href="#v0.4.2">0.4.2</a> · <a href="#v0.4.1">0.4.1</a> · <a href="#v0.4.0">0.4.0</a> · <a href="#v0.3.0">0.3.0</a> · <a href="#v0.2.4">0.2.4</a> · <a href="#v0.2.3">0.2.3</a> · <a href="feed.xml">Feed abonnieren (Atom)</a></p>
+    <p class="meta-row"><a href="#v0.6.1">0.6.1</a> · <a href="#v0.6.0">0.6.0</a> · <a href="#v0.5.2">0.5.2</a> · <a href="#v0.5.1">0.5.1</a> · <a href="#v0.5.0">0.5.0</a> · <a href="#v0.4.2">0.4.2</a> · <a href="#v0.4.1">0.4.1</a> · <a href="#v0.4.0">0.4.0</a> · <a href="#v0.3.0">0.3.0</a> · <a href="#v0.2.4">0.2.4</a> · <a href="feed.xml">Feed abonnieren (Atom)</a></p>
   </div>
 </section>
 <section class="prose-sec">
   <div class="wrap prose">
+<article class="release" id="v0.6.1">
+<h2>Version 0.6.1 <small>28.10.2026</small></h2>
+<h3>Neu</h3>
+<ul>
+<li><strong>Desktop-App für macOS und Windows</strong> (Vorschau, noch ohne Signatur): eine App für alle Vereine wie am Handy, mit Anmeldung im System-Browser, Systemmitteilungen, Zahl am Symbol, Weiterlaufen im Hintergrund und Autostart (SPEC-desktop).</li>
+<li><strong>Push-Gateway</strong> (<code>push-gateway</code>, eigener Dienst im Image): nimmt Web Push der Vereinsserver an und reicht ihn Ende-zu-Ende verschlüsselt an die Desktop-App weiter. Vereinsserver melden es über <code>CF_PUSH_GATEWAY</code> im Manifest.</li>
+</ul>
+</article>
 <article class="release" id="v0.6.0">
 <h2>Version 0.6.0 <small>27.10.2026</small></h2>
 <h3>Sicherheit</h3>
@@ -218,18 +226,6 @@
 <ul>
 <li><strong>App auf iPhone, iPad und Android:</strong> Änderungen gingen still verloren, etwa Nachrichten und Antworten im Chat, Zusagen oder neue Termine. Der App fehlte auf Geräten der Zufallsgenerator für die IDs der Änderungen; im Browser trat das nie auf. Scheitert das Senden einer Nachricht künftig auf dem Gerät, bleibt der Text im Eingabefeld.</li>
 <li><strong>Versionsanzeige:</strong> Server und Web-App nennen den Commit in der Kurzform (<code>2133bea</code> statt 40 Zeichen).</li>
-</ul>
-</article>
-<article class="release" id="v0.2.3">
-<h2>Version 0.2.3 <small>23.10.2026</small></h2>
-<h3>Hinzugefügt</h3>
-<ul>
-<li><strong>Kalender „Meine Termine“:</strong> Umschalter über der Terminliste zwischen allen Terminen und den eigenen (Zusage „Dabei“, „Vielleicht“, Warteliste oder eigene Fahrt bzw. Mitfahrt). Wochenleiste und Wochenansicht folgen der Wahl; sie bleibt auf dem Gerät gespeichert.</li>
-</ul>
-<h3>Behoben</h3>
-<ul>
-<li><strong>Kalender:</strong> Uhrzeiten in der Terminliste brechen nicht mehr um („09:0 / 0“), und in „Dein nächster Start“ rutscht ein langer Titel unter die Uhrzeit, statt mitten im Wort zu brechen (vor allem mit „Gut lesbar“). In der App auf iPhone und Android war die große Uhrzeit oben abgeschnitten.</li>
-<li><strong>Tastatur auf dem iPhone:</strong> Das Eingabefeld im Chat, „Neuer Chat“ und Formulare (Termin anlegen, Profil, Melden, Mitfahrt, Verein verbinden …) bleiben über der Tastatur; das aktive Feld scrollt ins Bild.</li>
 </ul>
 </article>
   </div>

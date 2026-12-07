@@ -2,15 +2,15 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
   <title>clubforge: new versions</title>
   <subtitle>New features, changes, and fixes for the clubforge club app</subtitle>
-  <id>https://cygnusb.github.io/clubforge-site/en/versionen/feed.xml</id>
-  <link rel="self" type="application/atom+xml" href="https://cygnusb.github.io/clubforge-site/en/versionen/feed.xml"/>
-  <link rel="alternate" type="text/html" href="https://cygnusb.github.io/clubforge-site/en/versionen/"/>
+  <id>https://karlsruher-lemminge.github.io/clubforge-site/en/versionen/feed.xml</id>
+  <link rel="self" type="application/atom+xml" href="https://karlsruher-lemminge.github.io/clubforge-site/en/versionen/feed.xml"/>
+  <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/en/versionen/"/>
   <updated>2026-10-16T12:00:00Z</updated>
   <author><name>clubforge</name></author>
   <entry>
     <title>clubforge 0.2.1</title>
-    <id>https://cygnusb.github.io/clubforge-site/en/versionen/#v0.2.1</id>
-    <link rel="alternate" type="text/html" href="https://cygnusb.github.io/clubforge-site/en/versionen/#v0.2.1"/>
+    <id>https://karlsruher-lemminge.github.io/clubforge-site/en/versionen/#v0.2.1</id>
+    <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/en/versionen/#v0.2.1"/>
     <updated>2026-10-16T12:00:00Z</updated>
     <content type="html">&lt;h2&gt;Added&lt;/h2&gt;
 &lt;ul&gt;
@@ -48,8 +48,8 @@
   </entry>
   <entry>
     <title>clubforge 0.2.0</title>
-    <id>https://cygnusb.github.io/clubforge-site/en/versionen/#v0.2.0</id>
-    <link rel="alternate" type="text/html" href="https://cygnusb.github.io/clubforge-site/en/versionen/#v0.2.0"/>
+    <id>https://karlsruher-lemminge.github.io/clubforge-site/en/versionen/#v0.2.0</id>
+    <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/en/versionen/#v0.2.0"/>
     <updated>2026-10-16T12:00:00Z</updated>
     <content type="html">&lt;p&gt;A large addition for day-to-day club life: rides, polls, news, attachments and maps, moderation, an admin area for club admins, the sync with easyVerein, privacy features, and integrations. Before updating, read From 0.1.x to 0.2.0.&lt;/p&gt;
 &lt;h2&gt;Added&lt;/h2&gt;
@@ -187,12 +187,12 @@
   </entry>
   <entry>
     <title>clubforge 0.1.1</title>
-    <id>https://cygnusb.github.io/clubforge-site/en/versionen/#v0.1.1</id>
-    <link rel="alternate" type="text/html" href="https://cygnusb.github.io/clubforge-site/en/versionen/#v0.1.1"/>
+    <id>https://karlsruher-lemminge.github.io/clubforge-site/en/versionen/#v0.1.1</id>
+    <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/en/versionen/#v0.1.1"/>
     <updated>2026-10-14T12:00:00Z</updated>
     <content type="html">&lt;h2&gt;Changed&lt;/h2&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Finished images instead of building on the club server.&lt;/strong&gt; Server, web app, and operations files are in one image (&lt;code&gt;docker.io/cygnusbn/clubforge&lt;/code&gt;, also as &lt;code&gt;ghcr.io/cygnusb/clubforge&lt;/code&gt;; &lt;code&gt;linux/amd64&lt;/code&gt; and &lt;code&gt;linux/arm64&lt;/code&gt;). The installer fetches it with &lt;code&gt;--version&lt;/code&gt;, without Git and without access to the repository; &lt;code&gt;update.sh&lt;/code&gt; pulls new versions, takes the operations files from the image (your own &lt;code&gt;.env&lt;/code&gt;, &lt;code&gt;caddy/extra/&lt;/code&gt;, and your own branding stay), and knows &lt;code&gt;--rollback&lt;/code&gt;. &lt;code&gt;install.sh&lt;/code&gt; is on the project site, with a checksum (no &lt;code&gt;curl | bash&lt;/code&gt; needed). The path through Git (&lt;code&gt;--ref&lt;/code&gt;, &lt;code&gt;--repo&lt;/code&gt;) stays for developers.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Finished images instead of building on the club server.&lt;/strong&gt; Server, web app, and operations files are in one image (&lt;code&gt;docker.io/cygnusbn/clubforge&lt;/code&gt;, also as &lt;code&gt;ghcr.io/karlsruher-lemminge/clubforge&lt;/code&gt;; &lt;code&gt;linux/amd64&lt;/code&gt; and &lt;code&gt;linux/arm64&lt;/code&gt;). The installer fetches it with &lt;code&gt;--version&lt;/code&gt;, without Git and without access to the repository; &lt;code&gt;update.sh&lt;/code&gt; pulls new versions, takes the operations files from the image (your own &lt;code&gt;.env&lt;/code&gt;, &lt;code&gt;caddy/extra/&lt;/code&gt;, and your own branding stay), and knows &lt;code&gt;--rollback&lt;/code&gt;. &lt;code&gt;install.sh&lt;/code&gt; is on the project site, with a checksum (no &lt;code&gt;curl | bash&lt;/code&gt; needed). The path through Git (&lt;code&gt;--ref&lt;/code&gt;, &lt;code&gt;--repo&lt;/code&gt;) stays for developers.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;One web app for every club.&lt;/strong&gt; The web app reads the name, colors, logo, favicon, and words at runtime from the server’s instance manifest; until it is there (the first visit), it shows a neutral loading state instead of the wrong design. The page title, theme color, and tab icon follow the club. Logos and the favicon live in &lt;code&gt;deploy/branding/&lt;/code&gt; and are served from there (&lt;code&gt;CLUB_LOGO&lt;/code&gt;, new &lt;code&gt;CLUB_FAVICON&lt;/code&gt;).&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Club brand and the first admin at install.&lt;/strong&gt; &lt;code&gt;install.sh&lt;/code&gt;, &lt;code&gt;cloud-init.yaml&lt;/code&gt;, and the OpenTofu templates take the name, short name, logos (file or https address), favicon, colors, the word for groups, and the first admin: one command (or a &lt;code&gt;terraform.tfvars&lt;/code&gt;) through to a running club server. The same values shape the web app, the app, and the Zitadel login page. Change them later with &lt;code&gt;deploy/branding.sh&lt;/code&gt;, without reinstalling.&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;restore.sh&lt;/code&gt; takes the newest backup if you do not name one.&lt;/li&gt;
@@ -207,8 +207,8 @@
   </entry>
   <entry>
     <title>clubforge 0.1.0</title>
-    <id>https://cygnusb.github.io/clubforge-site/en/versionen/#v0.1.0</id>
-    <link rel="alternate" type="text/html" href="https://cygnusb.github.io/clubforge-site/en/versionen/#v0.1.0"/>
+    <id>https://karlsruher-lemminge.github.io/clubforge-site/en/versionen/#v0.1.0</id>
+    <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/en/versionen/#v0.1.0"/>
     <updated>2026-10-14T12:00:00Z</updated>
     <content type="html">&lt;p&gt;First version for the pilot. Features and interfaces can still change.&lt;/p&gt;
 &lt;h2&gt;Added&lt;/h2&gt;

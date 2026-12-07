@@ -8,21 +8,21 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f6f1e9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#14110f" media="(prefers-color-scheme: dark)">
-<link rel="canonical" href="https://cygnusb.github.io/clubforge-site/anleitung/">
-<link rel="alternate" hreflang="de" href="https://cygnusb.github.io/clubforge-site/anleitung/">
-<link rel="alternate" hreflang="en" href="https://cygnusb.github.io/clubforge-site/en/anleitung/">
-<link rel="alternate" hreflang="x-default" href="https://cygnusb.github.io/clubforge-site/anleitung/">
+<link rel="canonical" href="https://karlsruher-lemminge.github.io/clubforge-site/anleitung/">
+<link rel="alternate" hreflang="de" href="https://karlsruher-lemminge.github.io/clubforge-site/anleitung/">
+<link rel="alternate" hreflang="en" href="https://karlsruher-lemminge.github.io/clubforge-site/en/anleitung/">
+<link rel="alternate" hreflang="x-default" href="https://karlsruher-lemminge.github.io/clubforge-site/anleitung/">
 <script src="../lang.js"></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="clubforge">
 <meta property="og:locale" content="de_DE">
 <meta property="og:title" content="clubforge installieren: die Anleitung">
 <meta property="og:description" content="Vom gemieteten Server zum laufenden Vereinsserver: DNS, Installer, Backup-Schlüssel, erste Anmeldung.">
-<meta property="og:image" content="https://cygnusb.github.io/clubforge-site/og.png">
+<meta property="og:image" content="https://karlsruher-lemminge.github.io/clubforge-site/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="clubforge: Kalender und Termindetail der App mit Beispieldaten">
-<meta property="og:url" content="https://cygnusb.github.io/clubforge-site/anleitung/">
+<meta property="og:url" content="https://karlsruher-lemminge.github.io/clubforge-site/anleitung/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../style.css">
@@ -95,11 +95,11 @@ dig +short login.mein-verein.example</pre>
 
 <h2 id="laden">3. Installer laden und prüfen</h2>
 <p>Per SSH auf dem Server anmelden. Das Installationsskript liegt auf dieser Webseite. Erst laden und prüfen, dann ausführen, kein blindes <code>curl | bash</code>:</p>
-<pre>curl -fsSLO https://cygnusb.github.io/clubforge-site/install.sh
-curl -fsSL  https://cygnusb.github.io/clubforge-site/install.sh.sha256
+<pre>curl -fsSLO https://karlsruher-lemminge.github.io/clubforge-site/install.sh
+curl -fsSL  https://karlsruher-lemminge.github.io/clubforge-site/install.sh.sha256
 sha256sum install.sh     <span class="c"># muss mit der angezeigten Summe übereinstimmen</span>
 less install.sh          <span class="c"># wer will: lesen, es ist ein Shell-Skript</span></pre>
-<p>Die Prüfsumme erkennt Übertragungsfehler, schützt aber nicht vor einer manipulierten Webseite. Wer mehr Sicherheit will, liest das Skript oder vergleicht mit der Prüfsumme am Release. Der Server baut nichts und braucht kein Git: Der Installer zieht ein fertiges Image (<code>docker.io/cygnusbn/clubforge</code>, alternativ <code>ghcr.io/cygnusb/clubforge</code>).</p>
+<p>Die Prüfsumme erkennt Übertragungsfehler, schützt aber nicht vor einer manipulierten Webseite. Wer mehr Sicherheit will, liest das Skript oder vergleicht mit der Prüfsumme am Release. Der Server baut nichts und braucht kein Git: Der Installer zieht ein fertiges Image (<code>docker.io/cygnusbn/clubforge</code>, alternativ <code>ghcr.io/karlsruher-lemminge/clubforge</code>).</p>
 
 <h2 id="installieren">4. Installieren</h2>
 <p>Ein Befehl richtet alles ein, gleich mit Vereinsmarke und erster Admin-Person. Mit <code>--dry-run</code> davor zeigt er nur, was er tun würde:</p>
@@ -256,7 +256,7 @@ sudo -u clubforge ./check.sh                       <span class="c"># Abschnitt "
 <tr><td>Installer meldet „DNS stimmt nicht“</td><td>Einträge mit <code>dig</code> prüfen, warten, den Installer erneut starten; er setzt fort.</td></tr>
 <tr><td>Zertifikatsfehler im Browser</td><td>Port 80 und 443 müssen auch in der Firewall des Anbieters offen sein (<code>curl -I http://app.mein-verein.example</code> muss <code>308</code> liefern). AAAA-Eintrag und Proxy prüfen. Nach vielen Fehlversuchen sperrt Let's Encrypt etwa eine Stunde.</td></tr>
 <tr><td>Dienste werden beendet („Killed“)</td><td>Weniger als 4 GB Arbeitsspeicher: größeren Server wählen.</td></tr>
-<tr><td>„Image … nicht abrufbar“</td><td>Version prüfen; mit <code>--image ghcr.io/cygnusb/clubforge</code> die andere Registry nehmen.</td></tr>
+<tr><td>„Image … nicht abrufbar“</td><td>Version prüfen; mit <code>--image ghcr.io/karlsruher-lemminge/clubforge</code> die andere Registry nehmen.</td></tr>
 <tr><td>Anmeldung: „Kein aktives Mitglied mit dieser Adresse“</td><td><code>admin.sh</code> (bzw. <code>admin.sh --member</code>) mit derselben Adresse aufrufen.</td></tr>
 <tr><td>Passwort vergessen</td><td>In der Verwaltung der Anmeldung (<code>https://login.mein-verein.example/ui/console</code>, Benutzer <code>zitadel-admin</code>, Passwort <code>ZITADEL_ADMIN_PASSWORD</code> aus der <code>.env</code>) ein neues setzen.</td></tr>
 </tbody>

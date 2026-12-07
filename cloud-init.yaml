@@ -25,11 +25,11 @@ write_files:
       CLUB_NAME="Mein Verein"
       # Version (z. B. 0.1.0, ohne v); leer = neueste
       VERSION=""
-      # Image ohne Tag; leer = docker.io/cygnusbn/clubforge (Alternative: ghcr.io/cygnusb/clubforge)
+      # Image ohne Tag; leer = docker.io/cygnusbn/clubforge (Alternative: ghcr.io/karlsruher-lemminge/clubforge)
       IMAGE=""
       # Installationsskript und seine Prüfsumme. Wer die Prüfsumme selbst festlegen will (aus dem GitHub-Release oder
       # per Download und sha256sum geprüft), trägt sie bei INSTALL_SHA256 ein.
-      INSTALL_URL="https://cygnusb.github.io/clubforge-site/install.sh"
+      INSTALL_URL="https://karlsruher-lemminge.github.io/clubforge-site/install.sh"
       INSTALL_SHA256=""
       # Vereinsmarke (alles optional, später änderbar mit /opt/clubforge/deploy/branding.sh): Logos als https-Adresse (SVG/PNG, bis 2 MB),
       # Farben als #rrggbb, Begriff für Gruppen

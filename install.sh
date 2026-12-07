@@ -11,7 +11,7 @@
 # Die drei Namen müssen vorher per DNS auf diesen Server zeigen (A, ggf. AAAA) und Port 80/443 muss von außen offen sein.
 # Optionen:
 #   --version X.Y.Z     Version des Images; Standard: die neueste (Tag "latest"), eingetragen wird die konkrete Nummer
-#   --image NAME        Image (Standard: $CLUBFORGE_IMAGE oder docker.io/cygnusbn/clubforge; Alternative ghcr.io/cygnusb/clubforge)
+#   --image NAME        Image (Standard: $CLUBFORGE_IMAGE oder docker.io/cygnusbn/clubforge; Alternative ghcr.io/karlsruher-lemminge/clubforge)
 #   Vereinsmarke (Details und Beispiele: deploy/branding.sh --help; später änderbar mit deploy/branding.sh):
 #     --club NAME --short-name NAME --logo DATEI|https://… [--logo-light …] [--favicon …]
 #     --primary #rrggbb --dark #rrggbb --accent #rrggbb --signal #rrggbb --primary-dark #rrggbb
@@ -28,13 +28,13 @@
 #   --yes               keine Rückfragen (z. B. cloud-init)
 #   --dry-run           nur anzeigen, was getan würde
 # Ohne --app/--sync/--login/--email fragt der Installer im Terminal alles ab (Fragemodus: sudo bash install.sh).
-# Entwickler: --ref TAG und --repo URL holen den Code stattdessen per Git (Standard: https://github.com/cygnusb/clubforge.git)
+# Entwickler: --ref TAG und --repo URL holen den Code stattdessen per Git (Standard: https://github.com/Karlsruher-Lemminge/clubforge.git)
 # und bauen das Image auf dem Server.
 set -euo pipefail
 
 app="" sync="" login="" email="" club="" ref="" dir=/opt/clubforge version=""
 image="${CLUBFORGE_IMAGE:-docker.io/cygnusbn/clubforge}"
-repo="${CLUBFORGE_REPO:-https://github.com/cygnusb/clubforge.git}"
+repo="${CLUBFORGE_REPO:-https://github.com/Karlsruher-Lemminge/clubforge.git}"
 git_mode=0
 brand_args=() admin_email="" admin_first="" admin_last="" brand_tmp=""
 [ -z "${CLUBFORGE_REPO:-}" ] || git_mode=1
@@ -75,16 +75,17 @@ die() { printf 'FEHLER: %s\n' "$*" >&2; exit 1; }
 # image_verify <Image:Tag> <Version>: Signatur des Release-Workflows prüfen (cosign keyless, Sigstore), wenn cosign
 # installiert ist. Ab 0.5.3 ist jedes veröffentlichte Image signiert: Fehlt die Signatur, ist das ein Fehler (sonst
 # genügte es, sie in der Registry zu löschen). Ältere Versionen sind unsigniert, dort nur ein Hinweis. Eigene Images
-# (anderer CLUBFORGE_IMAGE) prüft das Skript nicht.
+# (anderer CLUBFORGE_IMAGE) prüft das Skript nicht. Bis 0.6.1 signierte das Repo cygnusb/clubforge (vor dem Umzug in die
+# Organisation Karlsruher-Lemminge), deshalb gelten beide Identitäten und beide GHCR-Namen.
 image_verify() {
 	local ref="$1" ver="$2" first=0.5.3
-	case "$ref" in docker.io/cygnusbn/clubforge:* | cygnusbn/clubforge:* | ghcr.io/cygnusb/clubforge:*) ;; *) return 0 ;; esac
+	case "$ref" in docker.io/cygnusbn/clubforge:* | cygnusbn/clubforge:* | ghcr.io/karlsruher-lemminge/clubforge:* | ghcr.io/cygnusb/clubforge:*) ;; *) return 0 ;; esac
 	if ! command -v cosign >/dev/null 2>&1; then
 		warn "cosign ist nicht installiert: Signatur von $ref ungeprüft (Installation: https://docs.sigstore.dev/cosign/system_config/installation/)"
 		return 0
 	fi
 	if cosign verify --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-		--certificate-identity-regexp '^https://github[.]com/cygnusb/clubforge/[.]github/workflows/release[.]yml@refs/tags/v' \
+		--certificate-identity-regexp '^https://github[.]com/(Karlsruher-Lemminge|cygnusb)/clubforge/[.]github/workflows/release[.]yml@refs/tags/v' \
 		"$ref" >/dev/null 2>&1; then
 		log "Signatur von $ref geprüft"
 	elif [ "$(printf '%s\n%s\n' "$first" "$ver" | sort -V | head -n 1)" = "$first" ]; then

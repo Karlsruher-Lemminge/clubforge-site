@@ -1,6 +1,6 @@
 // Zentrale Stelle für den Quellcode-Link. Solange REPO_URL leer ist (Repository noch privat),
 // bleiben alle Elemente mit data-repo reine Texte ohne Link. Zum Einschalten die Adresse eintragen,
-// z. B. 'https://github.com/cygnusb/clubforge'; das Skript macht daraus Links mit dem Text aus data-label.
+// z. B. 'https://github.com/Karlsruher-Lemminge/clubforge'; das Skript macht daraus Links mit dem Text aus data-label.
 (function () {
   var REPO_URL = '';
   if (!REPO_URL) return;
