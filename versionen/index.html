@@ -47,11 +47,29 @@
   <div class="wrap">
     <h1>Versionen</h1>
     <p class="lead">Was sich mit jeder Version geändert hat, aus Sicht der Mitglieder und Admins. Hinweise für die Server-Betreuung stehen bei jedem Update in der Betriebsanleitung; welche App zu welchem Server passt, steht unter <a href="../betrieb/#versionen">Betrieb</a>.</p>
-    <p class="meta-row"><a href="#v0.6.1">0.6.1</a> · <a href="#v0.6.0">0.6.0</a> · <a href="#v0.5.2">0.5.2</a> · <a href="#v0.5.1">0.5.1</a> · <a href="#v0.5.0">0.5.0</a> · <a href="#v0.4.2">0.4.2</a> · <a href="#v0.4.1">0.4.1</a> · <a href="#v0.4.0">0.4.0</a> · <a href="#v0.3.0">0.3.0</a> · <a href="#v0.2.4">0.2.4</a> · <a href="feed.xml">Feed abonnieren (Atom)</a></p>
+    <p class="meta-row"><a href="#v0.7.0">0.7.0</a> · <a href="#v0.6.1">0.6.1</a> · <a href="#v0.6.0">0.6.0</a> · <a href="#v0.5.2">0.5.2</a> · <a href="#v0.5.1">0.5.1</a> · <a href="#v0.5.0">0.5.0</a> · <a href="#v0.4.2">0.4.2</a> · <a href="#v0.4.1">0.4.1</a> · <a href="#v0.4.0">0.4.0</a> · <a href="#v0.3.0">0.3.0</a> · <a href="feed.xml">Feed abonnieren (Atom)</a></p>
   </div>
 </section>
 <section class="prose-sec">
   <div class="wrap prose">
+<article class="release" id="v0.7.0">
+<h2>Version 0.7.0 <small>18.12.2026</small></h2>
+<h3>Neu</h3>
+<ul>
+<li><strong>Anmeldung ohne Passwort</strong> (Anmeldung, SPEC-anmeldung): Link und sechsstelliger Code per Mail an jede Adresse eines Mitglieds aus der Mitgliederquelle. Der Code funktioniert auf jedem Gerät, der Link öffnet erst eine Bestätigung (Mailprogramme öffnen Links vorab).</li>
+<li><strong>Anmeldewege je Verein</strong> unter Verwaltung › Anmeldung: Google (auch nur für eine Workspace-Domain), Microsoft, Authentik, Keycloak, Zitadel oder ein anderer OIDC-Dienst, mit erlaubten Domains und verlangten Angaben im Token. Die Anmeldeseite zeigt je Weg einen Knopf.</li>
+<li><strong>Profil › Anmeldewege:</strong> verknüpfte Konten sehen, weitere verknüpfen, selbst verknüpfte lösen.</li>
+<li><strong>Mitgliederquelle:</strong> weitere easyVerein-Felder mit Adressen und Kennungen für Anmeldewege (z. B. eine Google-ID).</li>
+<li><strong>Termine:</strong> Links in der Beschreibung sind anklickbar (Markdown-light wie bei Neuigkeiten), ein Ort, der eine Webadresse ist (z. B. <code>meet.google.com/…</code>), öffnet die Videokonferenz.</li>
+<li><strong>Mitgliederquelle:</strong> Takt des easyVerein-Abgleichs wählbar (stündlich, alle 6 Stunden, täglich); Standard ist jetzt täglich statt stündlich.</li>
+<li><strong>Mitglieder ohne Anmeldung</strong> (Verwaltung › Standardwerte, beides Standard aus): Mitglieder erst nach ihrer ersten Anmeldung im Verzeichnis, in Gruppen und als Chatpartner zeigen; keine Mails vor der ersten Anmeldung. Die Mitgliederliste der Verwaltung filtert nach „Noch nie angemeldet“.</li>
+<li><strong>Eigene Schrift des Vereins:</strong> Liegt eine Schrift auf dem Vereinsserver (<code>CLUB_CUSTOM_FONT_*</code>, Dateien in <code>deploy/branding/fonts</code>), lässt sie sich in der Verwaltung unter Verein › Marke wählen. App, Desktop-App und die Seiten zu Datenschutz und Kontolöschung laden sie vom Vereinsserver; ohne Schrift bleibt alles wie bisher.</li>
+</ul>
+<h3>Behoben</h3>
+<ul>
+<li><strong>Desktop-App:</strong> Das Vereinslogo erscheint jetzt auch, wenn es als SVG auf dem Vereinsserver liegt; das Symbol in der macOS-Menüleiste ist einfarbig wie die übrigen Symbole dort.</li>
+</ul>
+</article>
 <article class="release" id="v0.6.1">
 <h2>Version 0.6.1 <small>28.10.2026</small></h2>
 <h3>Neu</h3>
@@ -218,14 +236,6 @@
 <li><strong>Suchergebnisse neu:</strong> Oben steht der nächste passende Termin groß mit Uhrzeit, Strecke und direkter Antwort. Termine zeigen Datum und Gruppenfarbe, Mitfahrten wer fährt und die freien Plätze, Nachrichten Person, Unterhaltung und Zeit, GPX-Dateien die Linie mit Länge und Höhenmetern, Bilder ein Vorschaubild. Der Ausschnitt zeigt die Stelle mit dem Suchwort (auch Synonyme) und markiert es. Treffer nur nach Bedeutung tragen „ähnlich“, Arten nur mit solchen Treffern rücken nach hinten. Unter „Alle“ je Art drei, „Alle N“ öffnet die Art. Die API liefert dafür <code>terms</code>, bei Nachrichten und Neuigkeiten <code>author_id</code> und <code>at</code>.</li>
 <li><strong>Kleineres Image:</strong> Der Paket-Cache von uv bleibt nicht mehr im Image (rund 300 MB weniger); trotz der neuen Bibliotheken für die semantische Suche ist es kleiner als 0.2.3.</li>
 <li><strong>Suche springt zum Treffer:</strong> Ein Tipp auf einen Termin, eine Mitfahrt oder eine Datei öffnet den Termin, auf eine Nachricht die Unterhaltung. Die API liefert dafür Sprungziele und nimmt <code>types</code> als Filter; <code>limit</code> gilt je Art.</li>
-</ul>
-</article>
-<article class="release" id="v0.2.4">
-<h2>Version 0.2.4 <small>23.10.2026</small></h2>
-<h3>Behoben</h3>
-<ul>
-<li><strong>App auf iPhone, iPad und Android:</strong> Änderungen gingen still verloren, etwa Nachrichten und Antworten im Chat, Zusagen oder neue Termine. Der App fehlte auf Geräten der Zufallsgenerator für die IDs der Änderungen; im Browser trat das nie auf. Scheitert das Senden einer Nachricht künftig auf dem Gerät, bleibt der Text im Eingabefeld.</li>
-<li><strong>Versionsanzeige:</strong> Server und Web-App nennen den Commit in der Kurzform (<code>2133bea</code> statt 40 Zeichen).</li>
 </ul>
 </article>
   </div>

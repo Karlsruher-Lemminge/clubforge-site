@@ -5,8 +5,29 @@
   <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/feed.xml</id>
   <link rel="self" type="application/atom+xml" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/"/>
-  <updated>2026-10-28T12:00:00Z</updated>
+  <updated>2026-12-18T12:00:00Z</updated>
   <author><name>clubforge</name></author>
+  <entry>
+    <title>clubforge 0.7.0</title>
+    <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.7.0</id>
+    <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.7.0"/>
+    <updated>2026-12-18T12:00:00Z</updated>
+    <content type="html">&lt;h2&gt;Neu&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Anmeldung ohne Passwort&lt;/strong&gt; (Anmeldung, SPEC-anmeldung): Link und sechsstelliger Code per Mail an jede Adresse eines Mitglieds aus der Mitgliederquelle. Der Code funktioniert auf jedem Gerät, der Link öffnet erst eine Bestätigung (Mailprogramme öffnen Links vorab).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Anmeldewege je Verein&lt;/strong&gt; unter Verwaltung › Anmeldung: Google (auch nur für eine Workspace-Domain), Microsoft, Authentik, Keycloak, Zitadel oder ein anderer OIDC-Dienst, mit erlaubten Domains und verlangten Angaben im Token. Die Anmeldeseite zeigt je Weg einen Knopf.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Profil › Anmeldewege:&lt;/strong&gt; verknüpfte Konten sehen, weitere verknüpfen, selbst verknüpfte lösen.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Mitgliederquelle:&lt;/strong&gt; weitere easyVerein-Felder mit Adressen und Kennungen für Anmeldewege (z. B. eine Google-ID).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Termine:&lt;/strong&gt; Links in der Beschreibung sind anklickbar (Markdown-light wie bei Neuigkeiten), ein Ort, der eine Webadresse ist (z. B. &lt;code&gt;meet.google.com/…&lt;/code&gt;), öffnet die Videokonferenz.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Mitgliederquelle:&lt;/strong&gt; Takt des easyVerein-Abgleichs wählbar (stündlich, alle 6 Stunden, täglich); Standard ist jetzt täglich statt stündlich.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Mitglieder ohne Anmeldung&lt;/strong&gt; (Verwaltung › Standardwerte, beides Standard aus): Mitglieder erst nach ihrer ersten Anmeldung im Verzeichnis, in Gruppen und als Chatpartner zeigen; keine Mails vor der ersten Anmeldung. Die Mitgliederliste der Verwaltung filtert nach „Noch nie angemeldet“.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Eigene Schrift des Vereins:&lt;/strong&gt; Liegt eine Schrift auf dem Vereinsserver (&lt;code&gt;CLUB_CUSTOM_FONT_*&lt;/code&gt;, Dateien in &lt;code&gt;deploy/branding/fonts&lt;/code&gt;), lässt sie sich in der Verwaltung unter Verein › Marke wählen. App, Desktop-App und die Seiten zu Datenschutz und Kontolöschung laden sie vom Vereinsserver; ohne Schrift bleibt alles wie bisher.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Behoben&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Desktop-App:&lt;/strong&gt; Das Vereinslogo erscheint jetzt auch, wenn es als SVG auf dem Vereinsserver liegt; das Symbol in der macOS-Menüleiste ist einfarbig wie die übrigen Symbole dort.&lt;/li&gt;
+&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <title>clubforge 0.6.1</title>
     <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.6.1</id>
@@ -200,17 +221,6 @@
 &lt;li&gt;&lt;strong&gt;Suchergebnisse neu:&lt;/strong&gt; Oben steht der nächste passende Termin groß mit Uhrzeit, Strecke und direkter Antwort. Termine zeigen Datum und Gruppenfarbe, Mitfahrten wer fährt und die freien Plätze, Nachrichten Person, Unterhaltung und Zeit, GPX-Dateien die Linie mit Länge und Höhenmetern, Bilder ein Vorschaubild. Der Ausschnitt zeigt die Stelle mit dem Suchwort (auch Synonyme) und markiert es. Treffer nur nach Bedeutung tragen „ähnlich“, Arten nur mit solchen Treffern rücken nach hinten. Unter „Alle“ je Art drei, „Alle N“ öffnet die Art. Die API liefert dafür &lt;code&gt;terms&lt;/code&gt;, bei Nachrichten und Neuigkeiten &lt;code&gt;author_id&lt;/code&gt; und &lt;code&gt;at&lt;/code&gt;.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Kleineres Image:&lt;/strong&gt; Der Paket-Cache von uv bleibt nicht mehr im Image (rund 300 MB weniger); trotz der neuen Bibliotheken für die semantische Suche ist es kleiner als 0.2.3.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Suche springt zum Treffer:&lt;/strong&gt; Ein Tipp auf einen Termin, eine Mitfahrt oder eine Datei öffnet den Termin, auf eine Nachricht die Unterhaltung. Die API liefert dafür Sprungziele und nimmt &lt;code&gt;types&lt;/code&gt; als Filter; &lt;code&gt;limit&lt;/code&gt; gilt je Art.&lt;/li&gt;
-&lt;/ul&gt;</content>
-  </entry>
-  <entry>
-    <title>clubforge 0.2.4</title>
-    <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.2.4</id>
-    <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.2.4"/>
-    <updated>2026-10-23T12:00:00Z</updated>
-    <content type="html">&lt;h2&gt;Behoben&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;App auf iPhone, iPad und Android:&lt;/strong&gt; Änderungen gingen still verloren, etwa Nachrichten und Antworten im Chat, Zusagen oder neue Termine. Der App fehlte auf Geräten der Zufallsgenerator für die IDs der Änderungen; im Browser trat das nie auf. Scheitert das Senden einer Nachricht künftig auf dem Gerät, bleibt der Text im Eingabefeld.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Versionsanzeige:&lt;/strong&gt; Server und Web-App nennen den Commit in der Kurzform (&lt;code&gt;2133bea&lt;/code&gt; statt 40 Zeichen).&lt;/li&gt;
 &lt;/ul&gt;</content>
   </entry>
 </feed>

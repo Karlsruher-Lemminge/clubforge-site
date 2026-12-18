@@ -293,7 +293,7 @@
     show('cloudinit-err', ci === null); show('cloudinit-ok', ci !== null);
     if (ci === null) set('cloudinit-err', T.cloudinitErr);
     if (ci !== null) set('o-cloudinit', ci);
-    set('o-tofu-get', 'cid=$(docker create docker.io/cygnusbn/clubforge:' + (val('version') || 'latest') + ')\n' +
+    set('o-tofu-get', 'cid=$(docker create docker.io/clubforgeapp/clubforge:' + (val('version') || 'latest') + ')\n' +
       'docker cp "$cid:/opt/clubforge/deploy/cloud" ./clubforge-cloud && docker rm "$cid"\n' +
       'cd clubforge-cloud/hetzner');
     set('o-tfvars', tfvars());

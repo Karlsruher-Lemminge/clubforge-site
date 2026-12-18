@@ -5,13 +5,15 @@
 # verschlüsseltes Backup, Gesundheitsprüfung.
 # Idempotent: ein zweiter Lauf überspringt, was schon steht (vorhandene .env bleibt unangetastet).
 #
-#   sudo ./install.sh --app app.verein.de --sync sync.verein.de --login login.verein.de --email admin@verein.de \
-#                     --club "Mein Verein" [--version 0.1.0] [--image REGISTRY/NAME] [--age-recipient age1…] [--dry-run]
+#   sudo ./install.sh --app app.verein.de --sync sync.verein.de --email admin@verein.de \
+#                     --club "Mein Verein" [--login login.verein.de] [--version 0.1.0] [--image REGISTRY/NAME] [--age-recipient age1…] [--dry-run]
 #
-# Die drei Namen müssen vorher per DNS auf diesen Server zeigen (A, ggf. AAAA) und Port 80/443 muss von außen offen sein.
+# Die Namen müssen vorher per DNS auf diesen Server zeigen (A, ggf. AAAA) und Port 80/443 muss von außen offen sein.
+# Anmeldung (docs/betrieb/anmeldung.md): per Link aus der Mail (braucht --smtp-host) und über Anbieter wie Google, die
+# Vereins-Admins in der Verwaltung einrichten. --login richtet zusätzlich Zitadel unter diesem Namen ein (optional).
 # Optionen:
 #   --version X.Y.Z     Version des Images; Standard: die neueste (Tag "latest"), eingetragen wird die konkrete Nummer
-#   --image NAME        Image (Standard: $CLUBFORGE_IMAGE oder docker.io/cygnusbn/clubforge; Alternative ghcr.io/karlsruher-lemminge/clubforge)
+#   --image NAME        Image (Standard: $CLUBFORGE_IMAGE oder docker.io/clubforgeapp/clubforge; Alternative ghcr.io/karlsruher-lemminge/clubforge)
 #   Vereinsmarke (Details und Beispiele: deploy/branding.sh --help; später änderbar mit deploy/branding.sh):
 #     --club NAME --short-name NAME --logo DATEI|https://… [--logo-light …] [--favicon …]
 #     --primary #rrggbb --dark #rrggbb --accent #rrggbb --signal #rrggbb --primary-dark #rrggbb
@@ -27,13 +29,13 @@
 #   --no-start          alles vorbereiten, aber den Stack nicht starten
 #   --yes               keine Rückfragen (z. B. cloud-init)
 #   --dry-run           nur anzeigen, was getan würde
-# Ohne --app/--sync/--login/--email fragt der Installer im Terminal alles ab (Fragemodus: sudo bash install.sh).
+# Ohne --app/--sync/--email fragt der Installer im Terminal alles ab (Fragemodus: sudo bash install.sh).
 # Entwickler: --ref TAG und --repo URL holen den Code stattdessen per Git (Standard: https://github.com/Karlsruher-Lemminge/clubforge.git)
 # und bauen das Image auf dem Server.
 set -euo pipefail
 
 app="" sync="" login="" email="" club="" ref="" dir=/opt/clubforge version=""
-image="${CLUBFORGE_IMAGE:-docker.io/cygnusbn/clubforge}"
+image="${CLUBFORGE_IMAGE:-docker.io/clubforgeapp/clubforge}"
 repo="${CLUBFORGE_REPO:-https://github.com/Karlsruher-Lemminge/clubforge.git}"
 git_mode=0
 brand_args=() admin_email="" admin_first="" admin_last="" brand_tmp=""
@@ -79,7 +81,7 @@ die() { printf 'FEHLER: %s\n' "$*" >&2; exit 1; }
 # Organisation Karlsruher-Lemminge), deshalb gelten beide Identitäten und beide GHCR-Namen.
 image_verify() {
 	local ref="$1" ver="$2" first=0.5.3
-	case "$ref" in docker.io/cygnusbn/clubforge:* | cygnusbn/clubforge:* | ghcr.io/karlsruher-lemminge/clubforge:* | ghcr.io/cygnusb/clubforge:*) ;; *) return 0 ;; esac
+	case "$ref" in docker.io/clubforgeapp/clubforge:* | clubforgeapp/clubforge:* | docker.io/cygnusbn/clubforge:* | cygnusbn/clubforge:* | ghcr.io/karlsruher-lemminge/clubforge:* | ghcr.io/cygnusb/clubforge:*) ;; *) return 0 ;; esac
 	if ! command -v cosign >/dev/null 2>&1; then
 		warn "cosign ist nicht installiert: Signatur von $ref ungeprüft (Installation: https://docs.sigstore.dev/cosign/system_config/installation/)"
 		return 0
@@ -128,14 +130,14 @@ if [ "$git_mode" = 1 ]; then
 else
 	[ "$mem_mb" -ge 3000 ] || warn "Nur $mem_mb MB Arbeitsspeicher; für den Betrieb werden 4 GB empfohlen"
 	[ -z "$version" ] || [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+([-+][0-9A-Za-z.-]+)?$ ]] || die "Ungültige Version: $version (erwartet x.y.z)"
-	[[ "$image" =~ ^[a-z0-9.-]+(:[0-9]+)?(/[a-z0-9._-]+)+$ ]] || die "Ungültiger Image-Name: $image (ohne Tag, z. B. docker.io/cygnusbn/clubforge)"
+	[[ "$image" =~ ^[a-z0-9.-]+(:[0-9]+)?(/[a-z0-9._-]+)+$ ]] || die "Ungültiger Image-Name: $image (ohne Tag, z. B. docker.io/clubforgeapp/clubforge)"
 fi
 
-# dns_check: zeigen die drei Namen auf diesen Server? Rückgabe 1, wenn einer fehlt oder woandershin zeigt
+# dns_check: zeigen die Namen (App, Sync, ggf. Zitadel) auf diesen Server? Rückgabe 1, wenn einer fehlt oder woandershin zeigt
 dns_check() {
 	local h ips bad=0
 	[ -n "${my_ip:-}" ] || my_ip="$(curl -4 -fsS -m 6 https://api.ipify.org 2>/dev/null || true)"
-	for h in "$app" "$sync" "$login"; do
+	for h in "$app" "$sync" ${login:+"$login"}; do
 		ips="$(getent ahostsv4 "$h" 2>/dev/null | awk '{print $1}' | sort -u | tr '\n' ' ' || true)"
 		if [ -z "$ips" ]; then echo "  $h: kein A-Eintrag"; bad=1
 		elif [ -n "$my_ip" ] && [[ " $ips" != *" $my_ip "* ]]; then echo "  $h: zeigt auf $ips, dieser Server ist $my_ip"; bad=1
@@ -212,15 +214,18 @@ wizard() {
 		Ein paar Fragen, dann richtet der Installer alles ein. Vorgaben in [Klammern] mit Enter übernehmen.
 		Geändert wird erst, wenn ihr am Ende mit „ja“ bestätigt. Abbrechen jederzeit mit Strg+C.
 
-		Namen. Drei Adressen eurer Domain zeigen auf diesen Server; sie lassen sich später nicht mehr ändern.
+		Namen. Zwei Adressen eurer Domain zeigen auf diesen Server (mit Zitadel drei); sie lassen sich später nicht mehr ändern.
 	EOF
 	while :; do
 		frage domain "Domain des Vereins (z. B. mein-verein.de)" "" "req valid_host" "Nur Kleinbuchstaben, Ziffern, Punkt und Bindestrich, ohne https:// und Pfad"
 		frage app "Adresse der App" "app.$domain" "req valid_host" "Ungültiger Name"
 		frage sync "Adresse der Synchronisation" "sync.$domain" "req valid_host" "Ungültiger Name"
-		frage login "Adresse der Anmeldung" "login.$domain" "req valid_host" "Ungültiger Name"
-		{ [ "$app" != "$sync" ] && [ "$app" != "$login" ] && [ "$sync" != "$login" ]; } && break
-		echo "  App, Synchronisation und Anmeldung brauchen drei verschiedene Namen." >/dev/tty
+		login=""
+		if jein "Zusätzlich Zitadel als eigenen Anmeldedienst einrichten? (Sonst Anmeldung per Link aus der Mail und über Google & Co.)" n; then
+			frage login "Adresse der Anmeldung (Zitadel)" "login.$domain" "req valid_host" "Ungültiger Name"
+		fi
+		{ [ "$app" != "$sync" ] && { [ -z "$login" ] || { [ "$app" != "$login" ] && [ "$sync" != "$login" ]; }; }; } && break
+		echo "  App, Synchronisation und Anmeldung brauchen verschiedene Namen." >/dev/tty
 	done
 	printf '\nDNS-Prüfung (A-Einträge auf diesen Server):\n' >/dev/tty
 	while ! dns_check >/dev/tty; do
@@ -280,7 +285,8 @@ wizard() {
 	fi
 
 	# Zusammenfassung und derselbe Aufruf ohne Rückfragen (ohne Passwörter), zum Aufheben
-	local cmd=(sudo bash install.sh --app "$app" --sync "$sync" --login "$login" --email "$email" --club "$club")
+	local cmd=(sudo bash install.sh --app "$app" --sync "$sync" --email "$email" --club "$club")
+	[ -z "$login" ] || cmd+=(--login "$login")
 	[ -z "$version" ] || cmd+=(--version "$version")
 	cmd+=("${brand_args[@]}")
 	[ -z "$admin_first" ] || cmd+=(--admin-first "$admin_first" --admin-last "$admin_last")
@@ -291,7 +297,7 @@ wizard() {
 	cat >/dev/tty <<-EOF
 
 		Zusammenfassung
-		  App, Sync, Anmeldung: $app, $sync, $login
+		  App, Sync: $app, $sync; Zitadel: ${login:-nein}
 		  Verein: $club, Administration: $email
 		  Version: ${version:-neueste}
 		  Erste Admin-Person: $([ -n "$admin_first" ] && echo "$admin_first $admin_last" || echo "später mit admin.sh")
@@ -307,22 +313,24 @@ wizard() {
 }
 
 if [ -z "$restore" ] && [ "$yes" = 0 ] && [ -z "$app$sync$login$email" ]; then
-	{ : </dev/tty; } 2>/dev/null || die "Ohne Angaben fragt der Installer im Terminal nach; hier gibt es keins. --app, --sync, --login und --email angeben (siehe --help)"
+	{ : </dev/tty; } 2>/dev/null || die "Ohne Angaben fragt der Installer im Terminal nach; hier gibt es keins. --app, --sync und --email angeben (siehe --help)"
 	if [ -f "$dir/deploy/.env" ]; then
 		# Zweiter Lauf: die Einstellungen stehen schon fest
 		env_val() { sed -n "s/^$1=//p" "$dir/deploy/.env" | head -n 1 | tr -d '"'; }
 		app="$(env_val APP_HOST)" sync="$(env_val SYNC_HOST)" login="$(env_val LOGIN_HOST)" email="$(env_val ACME_EMAIL)"
 		[ -n "$version" ] || version="$(env_val CLUBFORGE_VERSION)"
-		echo "$dir/deploy/.env gibt es schon; Namen und Einstellungen kommen von dort ($app, $sync, $login)."
+		echo "$dir/deploy/.env gibt es schon; Namen und Einstellungen kommen von dort ($app, $sync${login:+, $login})."
 	else
 		wizard
 	fi
 fi
 if [ -z "$restore" ]; then
-	for v in app sync login email; do [ -n "${!v}" ] || die "--$v fehlt (siehe --help)"; done
+	for v in app sync email; do [ -n "${!v}" ] || die "--$v fehlt (siehe --help)"; done
 	{ [ -z "$admin_first" ] && [ -z "$admin_last" ]; } || { [ -n "$admin_first" ] && [ -n "$admin_last" ]; } || die "--admin-first und --admin-last gehören zusammen"
 	[ -z "$admin_email" ] || [ -n "$admin_first" ] || die "--admin-email braucht --admin-first und --admin-last"
 	[ -z "$admin_first" ] || [ -n "$admin_email" ] || admin_email="$email"
+	# ohne Mail und ohne Zitadel gibt es keinen Anmeldeweg, bis ein Admin einen Anbieter einrichtet (SPEC-anmeldung § 7)
+	[ -n "$smtp_host" ] || [ -n "$login" ] || warn "Ohne --smtp-host (und ohne --login) kann sich niemand anmelden: Der Link per Mail braucht Mailversand. Erster Zugang dann nur über admin.sh --link; SMTP später in deploy/.env eintragen (docs/betrieb/mail.md)"
 else
 	[ -d "$restore" ] || die "Backup-Verzeichnis nicht gefunden: $restore"
 	[ -r "$identity" ] || die "--identity SCHLÜSSELDATEI nötig für --restore"
@@ -411,6 +419,9 @@ if [ "$git_mode" = 1 ]; then
 		echo "Version: $(runuser -u clubforge -- git -C "$dir" describe --tags --always)"
 	fi
 else
+	# Docker Hub: Versionen bis 0.6.1 liegen unter cygnusbn/clubforge, neuere unter clubforgeapp/clubforge
+	if [ -n "$version" ] && [ "$image" = docker.io/clubforgeapp/clubforge ] &&
+		[ "$(printf '0.7.0\n%s\n' "$version" | sort -V | head -n 1)" != 0.7.0 ]; then image=docker.io/cygnusbn/clubforge; fi
 	log "Image holen ($image:${version:-latest})"
 	if [ "$dry" = 1 ]; then
 		echo "  + docker pull $image:${version:-latest}"
@@ -487,7 +498,8 @@ else
 			fi
 		fi
 	fi
-	args=(--public --app "$app" --sync "$sync" --login "$login" --email "$email" --age-recipient "$age_recipient")
+	args=(--public --app "$app" --sync "$sync" --email "$email" --age-recipient "$age_recipient")
+	[ -z "$login" ] || args+=(--login "$login")
 	[ -z "$club" ] || args+=(--club "$club")
 	[ -z "$smtp_host" ] || args+=(--smtp-host "$smtp_host")
 	[ -z "$smtp_port" ] || args+=(--smtp-port "$smtp_port")
@@ -565,10 +577,10 @@ else
 		log "Stack bauen und starten (der erste Lauf braucht einige Minuten)"
 		run runuser -u clubforge -- bash -c "cd '$dir/deploy' && docker compose up -d --build"
 	else
-		log "Stack starten (Zitadel und PowerSync brauchen beim ersten Start einige Minuten)"
+		log "Stack starten (PowerSync und, falls eingerichtet, Zitadel brauchen beim ersten Start einige Minuten)"
 		run runuser -u clubforge -- bash -c "cd '$dir/deploy' && docker compose up -d"
 	fi
-	log "Gesundheitsprüfung (wartet bis zu 10 Minuten auf Zertifikat und Zitadel)"
+	log "Gesundheitsprüfung (wartet bis zu 10 Minuten auf Zertifikate und Dienste)"
 	if [ "$dry" = 1 ]; then echo "  + $dir/deploy/check.sh --wait 600"; else
 		runuser -u clubforge -- "$dir/deploy/check.sh" --wait 600 || warn "Die Prüfung meldet Fehler; Hinweise stehen in docs/betrieb/fehlerbehebung.md"
 	fi
@@ -591,7 +603,7 @@ if [ -n "$admin_first" ] && [ -z "$restore" ] && [ "$no_start" = 0 ]; then
 			else
 				install -m 600 "$admin_out" /root/clubforge-erste-anmeldung.txt
 				rm -f "$admin_out"
-				key_note="${key_note:+$key_note }Die Zugangsdaten der ersten Admin-Person (Einmalpasswort) stehen in /root/clubforge-erste-anmeldung.txt: weitergeben und die Datei löschen."
+				key_note="${key_note:+$key_note }Der erste Zugang der Admin-Person (Einmalpasswort bzw. Anmelde-Link, 15 Minuten gültig; danach per Link aus der Mail oder neu mit admin.sh --link) steht in /root/clubforge-erste-anmeldung.txt: weitergeben und die Datei löschen."
 			fi
 		else
 			cat "$admin_out" >&2

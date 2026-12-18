@@ -99,7 +99,7 @@ dig +short login.your-club.example</pre>
 curl -fsSL  https://karlsruher-lemminge.github.io/clubforge-site/install.sh.sha256
 sha256sum install.sh     <span class="c"># must match the checksum shown</span>
 less install.sh          <span class="c"># if you like: read it, it's a shell script</span></pre>
-<p>The checksum catches transfer errors but doesn't protect against a tampered website. For more assurance, read the script or compare with the checksum attached to the release. The server builds nothing and needs no Git: the installer pulls a ready-made image (<code>docker.io/cygnusbn/clubforge</code>, or <code>ghcr.io/karlsruher-lemminge/clubforge</code>).</p>
+<p>The checksum catches transfer errors but doesn't protect against a tampered website. For more assurance, read the script or compare with the checksum attached to the release. The server builds nothing and needs no Git: the installer pulls a ready-made image (<code>docker.io/clubforgeapp/clubforge</code>, or <code>ghcr.io/karlsruher-lemminge/clubforge</code>).</p>
 
 <h2 id="installieren">4. Install</h2>
 <p>One command sets everything up, including the club brand and the first admin. Add <code>--dry-run</code> to see only what it would do:</p>
@@ -138,7 +138,7 @@ less install.sh          <span class="c"># if you like: read it, it's a shell sc
 </ol>
 <pre>export TF_VAR_hcloud_token='…'     <span class="c"># in the terminal only, never in a file</span></pre>
 <h3>Get and fill in the template</h3>
-<pre>cid=$(docker create docker.io/cygnusbn/clubforge:0.4.0)
+<pre>cid=$(docker create docker.io/clubforgeapp/clubforge:0.4.0)
 docker cp "$cid:/opt/clubforge/deploy/cloud" ./clubforge-cloud &amp;&amp; docker rm "$cid"
 cd clubforge-cloud/hetzner
 cp terraform.tfvars.example terraform.tfvars
@@ -262,7 +262,7 @@ sudo -u clubforge ./check.sh                       <span class="c"># section on 
 </tbody>
 </table>
 </div>
-<p>Other routes lead to the same result: cloud-init (the server sets itself up on first boot, with any provider) and OpenTofu templates like the Hetzner one for AWS and Google Cloud too. Both are in the image, under <code>/opt/clubforge/deploy/cloud/</code> and <code>/opt/clubforge/deploy/cloud-init.yaml</code>; <code>docker create docker.io/cygnusbn/clubforge:0.4.0</code> with <code>docker cp</code> gets them onto your own computer.</p>
+<p>Other routes lead to the same result: cloud-init (the server sets itself up on first boot, with any provider) and OpenTofu templates like the Hetzner one for AWS and Google Cloud too. Both are in the image, under <code>/opt/clubforge/deploy/cloud/</code> and <code>/opt/clubforge/deploy/cloud-init.yaml</code>; <code>docker create docker.io/clubforgeapp/clubforge:0.4.0</code> with <code>docker cp</code> gets them onto your own computer.</p>
 <div class="btn-row">
   <span class="btn off" data-repo="/blob/main/docs/betrieb/README.md" data-label="The full operations guide">The full operations guide follows with the source code</span>
   <a class="btn ghost" href="../betrieb/">Back to Operations</a>

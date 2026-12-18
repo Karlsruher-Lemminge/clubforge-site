@@ -99,7 +99,7 @@ dig +short login.mein-verein.example</pre>
 curl -fsSL  https://karlsruher-lemminge.github.io/clubforge-site/install.sh.sha256
 sha256sum install.sh     <span class="c"># muss mit der angezeigten Summe übereinstimmen</span>
 less install.sh          <span class="c"># wer will: lesen, es ist ein Shell-Skript</span></pre>
-<p>Die Prüfsumme erkennt Übertragungsfehler, schützt aber nicht vor einer manipulierten Webseite. Wer mehr Sicherheit will, liest das Skript oder vergleicht mit der Prüfsumme am Release. Der Server baut nichts und braucht kein Git: Der Installer zieht ein fertiges Image (<code>docker.io/cygnusbn/clubforge</code>, alternativ <code>ghcr.io/karlsruher-lemminge/clubforge</code>).</p>
+<p>Die Prüfsumme erkennt Übertragungsfehler, schützt aber nicht vor einer manipulierten Webseite. Wer mehr Sicherheit will, liest das Skript oder vergleicht mit der Prüfsumme am Release. Der Server baut nichts und braucht kein Git: Der Installer zieht ein fertiges Image (<code>docker.io/clubforgeapp/clubforge</code>, alternativ <code>ghcr.io/karlsruher-lemminge/clubforge</code>).</p>
 
 <h2 id="installieren">4. Installieren</h2>
 <p>Ein Befehl richtet alles ein, gleich mit Vereinsmarke und erster Admin-Person. Mit <code>--dry-run</code> davor zeigt er nur, was er tun würde:</p>
@@ -138,7 +138,7 @@ less install.sh          <span class="c"># wer will: lesen, es ist ein Shell-Skr
 </ol>
 <pre>export TF_VAR_hcloud_token='…'     <span class="c"># nur im Terminal, nicht in eine Datei schreiben</span></pre>
 <h3>Vorlage holen und ausfüllen</h3>
-<pre>cid=$(docker create docker.io/cygnusbn/clubforge:0.4.0)
+<pre>cid=$(docker create docker.io/clubforgeapp/clubforge:0.4.0)
 docker cp "$cid:/opt/clubforge/deploy/cloud" ./clubforge-cloud &amp;&amp; docker rm "$cid"
 cd clubforge-cloud/hetzner
 cp terraform.tfvars.example terraform.tfvars
@@ -262,7 +262,7 @@ sudo -u clubforge ./check.sh                       <span class="c"># Abschnitt "
 </tbody>
 </table>
 </div>
-<p>Weitere Wege führen zum selben Ergebnis: cloud-init (der Server richtet sich beim ersten Start selbst ein, bei jedem Anbieter) und OpenTofu-Vorlagen wie die für Hetzner auch für AWS und Google Cloud. Beide stecken im Image, unter <code>/opt/clubforge/deploy/cloud/</code> und <code>/opt/clubforge/deploy/cloud-init.yaml</code>; auf den eigenen Rechner holt sie <code>docker create docker.io/cygnusbn/clubforge:0.4.0</code> mit <code>docker cp</code>.</p>
+<p>Weitere Wege führen zum selben Ergebnis: cloud-init (der Server richtet sich beim ersten Start selbst ein, bei jedem Anbieter) und OpenTofu-Vorlagen wie die für Hetzner auch für AWS und Google Cloud. Beide stecken im Image, unter <code>/opt/clubforge/deploy/cloud/</code> und <code>/opt/clubforge/deploy/cloud-init.yaml</code>; auf den eigenen Rechner holt sie <code>docker create docker.io/clubforgeapp/clubforge:0.4.0</code> mit <code>docker cp</code>.</p>
 <div class="btn-row">
   <span class="btn off" data-repo="/blob/main/docs/betrieb/README.md" data-label="Die ausführliche Betriebsanleitung">Die ausführliche Betriebsanleitung folgt mit dem Quellcode</span>
   <a class="btn ghost" href="../betrieb/">Zurück zu Betrieb</a>

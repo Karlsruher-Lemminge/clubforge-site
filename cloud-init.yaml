@@ -20,12 +20,13 @@ write_files:
       # ---- Einstellungen -------------------------------------------------------------------------
       APP_HOST="app.mein-verein.example"
       SYNC_HOST="sync.mein-verein.example"
-      LOGIN_HOST="login.mein-verein.example"
+      # Optional: eigener Anmeldedienst Zitadel unter diesem Namen; leer = Anmeldung per Link aus der Mail und über Google & Co.
+      LOGIN_HOST=""
       ADMIN_EMAIL="admin@mein-verein.example"
       CLUB_NAME="Mein Verein"
       # Version (z. B. 0.1.0, ohne v); leer = neueste
       VERSION=""
-      # Image ohne Tag; leer = docker.io/cygnusbn/clubforge (Alternative: ghcr.io/karlsruher-lemminge/clubforge)
+      # Image ohne Tag; leer = docker.io/clubforgeapp/clubforge (Alternative: ghcr.io/karlsruher-lemminge/clubforge)
       IMAGE=""
       # Installationsskript und seine Prüfsumme. Wer die Prüfsumme selbst festlegen will (aus dem GitHub-Release oder
       # per Download und sha256sum geprüft), trägt sie bei INSTALL_SHA256 ein.
@@ -67,7 +68,8 @@ write_files:
         curl -fsSL -o install.sh.sha256 "$INSTALL_URL.sha256"
         echo "$(cut -d' ' -f1 install.sh.sha256)  install.sh" | sha256sum -c -
       fi
-      args=(--yes --app "$APP_HOST" --sync "$SYNC_HOST" --login "$LOGIN_HOST" --email "$ADMIN_EMAIL" --club "$CLUB_NAME")
+      args=(--yes --app "$APP_HOST" --sync "$SYNC_HOST" --email "$ADMIN_EMAIL" --club "$CLUB_NAME")
+      [ -z "$LOGIN_HOST" ] || args+=(--login "$LOGIN_HOST")
       [ -z "$VERSION" ] || args+=(--version "$VERSION")
       [ -z "$IMAGE" ] || args+=(--image "$IMAGE")
       [ -z "$LOGO" ] || args+=(--logo "$LOGO")
