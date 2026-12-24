@@ -47,11 +47,70 @@
   <div class="wrap">
     <h1>Versionen</h1>
     <p class="lead">Was sich mit jeder Version geändert hat, aus Sicht der Mitglieder und Admins. Hinweise für die Server-Betreuung stehen bei jedem Update in der Betriebsanleitung; welche App zu welchem Server passt, steht unter <a href="../betrieb/#versionen">Betrieb</a>.</p>
-    <p class="meta-row"><a href="#v0.7.0">0.7.0</a> · <a href="#v0.6.1">0.6.1</a> · <a href="#v0.6.0">0.6.0</a> · <a href="#v0.5.2">0.5.2</a> · <a href="#v0.5.1">0.5.1</a> · <a href="#v0.5.0">0.5.0</a> · <a href="#v0.4.2">0.4.2</a> · <a href="#v0.4.1">0.4.1</a> · <a href="#v0.4.0">0.4.0</a> · <a href="#v0.3.0">0.3.0</a> · <a href="feed.xml">Feed abonnieren (Atom)</a></p>
+    <p class="meta-row"><a href="#v0.8.0">0.8.0</a> · <a href="#v0.7.0">0.7.0</a> · <a href="#v0.6.1">0.6.1</a> · <a href="#v0.6.0">0.6.0</a> · <a href="#v0.5.2">0.5.2</a> · <a href="#v0.5.1">0.5.1</a> · <a href="#v0.5.0">0.5.0</a> · <a href="#v0.4.2">0.4.2</a> · <a href="#v0.4.1">0.4.1</a> · <a href="#v0.4.0">0.4.0</a> · <a href="feed.xml">Feed abonnieren (Atom)</a></p>
   </div>
 </section>
 <section class="prose-sec">
   <div class="wrap prose">
+<article class="release" id="v0.8.0">
+<h2>Version 0.8.0 <small>24.12.2026</small></h2>
+<h3>Neu</h3>
+<ul>
+<li><strong>Push-Gateway für iPhone und Android</strong> (Push-Gateway): Das Gateway stellt Mitteilungen jetzt auch über Apple (APNs) und Google (FCM) zu. Die Inhalte bleiben verschlüsselt, das Gateway kann sie nicht lesen. Apple-Schlüssel und Firebase-Projekt braucht nur, wer das Gateway betreibt; Vereine tragen nur seine Adresse ein.</li>
+<li><strong>Mitteilungen in der iPhone- und Android-App</strong>, Ende-zu-Ende-verschlüsselt, auch mit mehreren Vereinen. Sichtbar erst, wenn das Push-Gateway des Vereins sie anbietet.</li>
+<li><strong>Zahl am iPhone-Symbol:</strong> Sie zählt ungelesene Nachrichten und Glocken-Einträge aller Vereine.</li>
+<li><strong>Fehler melden</strong> unter „Über die App“, auch von der neuen Fehlerseite aus, die einen leeren Bildschirm ersetzt. Vor dem Senden steht dort genau, was an die Vereins-Admins geht. Ein ausführliches Protokoll lässt sich einschalten; es bleibt auf dem Gerät und endet nach 7 Tagen.</li>
+<li><strong>Verwaltung › Fehlerberichte und Verwaltung › System:</strong> gemeldete Fehler und die Versionen im Einsatz, ohne Namen und nur in Fünferstufen.</li>
+<li><strong>Anwesenheit abhaken</strong> (Modul, standardmäßig aus): Verantwortliche haken bei einem Termin ab, wer da war, von 60 Minuten vorher bis 14 Tage danach und auch ohne Verbindung. Sehen können das die Verantwortlichen, die Person selbst und Vereins-Admins, diese nur bei Terminen, die sie auch sonst sehen. Nach 24 Monaten oder wenn der Termin gelöscht wird, bleibt nur die Anzahl. Wer eine eigene Sync-Konfiguration nutzt, muss die neuen Abfragen dafür übernehmen.</li>
+<li><strong>App-Konto selbst löschen:</strong> Mitglieder können ihr App-Konto löschen und im Verein bleiben. 30 Tage lang lässt es sich wiederherstellen. Unter Verwaltung › Löschanfragen sehen Vereins-Admins, wie viele Konten gelöscht sind, und holen sie auf Wunsch zurück. Wer eine eigene Sync-Konfiguration nutzt, muss die geänderte Bedingung <code>me_ok</code> übernehmen.</li>
+<li><strong>Neue Startseite „Heute“:</strong> Sie zeigt zuerst, worauf noch eine Antwort fehlt, und was als Nächstes ansteht. Eine Antwort dort lässt sich acht Sekunden lang zurücknehmen. Der Kalender hat einen eigenen Eintrag und den Filter „Ohne Antwort“, Persönliches steht unter „Ich“.</li>
+<li><strong>Schnellsuche</strong> in der ganzen App. Texte blockierter Personen und selbst gemeldete Nachrichten bleiben in den Treffern zugeklappt.</li>
+<li><strong>Plugins (Grundlage):</strong> Vereins-Admins installieren unter Verwaltung › Plugins eigene Erweiterungen mit Formularen, Daten und eigenen Seiten. Fremder Code läuft abgeschottet und bekommt nur die Rechte, die der Verein und bei persönlichen Daten auch die Person freigibt; Freigaben lassen sich unter Ich › Plugins widerrufen. Der Wortfilter gilt auch für Texte, die Mitglieder dort für andere schreiben. Im Menü und auf der Startseite erscheinen eigene Seiten noch nicht; bis dahin öffnet man sie über ihren Link (<code>/erweiterung/&lt;plugin&gt;/&lt;seite&gt;</code>).</li>
+<li><strong>Moderation:</strong> Gemeldete Bilder sind für andere sofort ausgeblendet, bis die Moderation entschieden hat. Kann niemand über eine Meldung entscheiden, sagt die App das und nennt den Kontakt des Vereins.</li>
+<li><strong>Bilder erst nach Freigabe:</strong> neue Einstellung für Vereine, die Bilder vorher prüfen wollen.</li>
+<li><strong>Wortfilter</strong> für Nachrichten, Umfragen, Neuigkeiten und Profile, vom Verein erweiterbar. Abgelehnter Text bleibt im Eingabefeld.</li>
+<li><strong>Blockieren im Profil</strong>, auf Wunsch mit Meldung. Es wirkt jetzt auch auf Neuigkeiten; in Suche, Zitaten und Chat-Liste sind Texte blockierter Personen zugeklappt.</li>
+<li><strong>Standard-Verhaltensregeln:</strong> Neue Vereine starten damit, bestehende können sie in der Verwaltung als Vorschlag übernehmen.</li>
+<li><strong>App für den App Store vorbereitet:</strong> Links zu Datenschutz, Hilfe und Nutzungsbedingungen, „Demo ansehen“ und die Zustimmung zu den Nutzungsbedingungen vor der ersten Anmeldung (je nach Build).</li>
+<li><strong>Chat: Text formatieren</strong> wie in WhatsApp: <code>*fett*</code>, <code>_kursiv_</code>, <code>~durchgestrichen~</code>, `<code> </code>Code<code> </code><code>, Listen mit </code>- <code> oder </code>1. <code> und Zitate mit </code>&gt; `, auch in alten Nachrichten. Am Computer gehen auch Strg+B und Strg+I (⌘ am Mac), überall die Leiste hinter dem Knopf „Aa“. Chat-Liste, Suche, Push und Mail zeigen den Text ohne die Zeichen.</li>
+<li><strong>Chat:</strong> Links in Nachrichten sind anklickbar, auch in alten.</li>
+<li><strong>Chat: Linkvorschau</strong> mit Titel, Beschreibung und Bild zum ersten Link einer neuen Nachricht. Die Seite ruft der Vereinsserver ab, nicht das Gerät; das gilt auch für Links in Direktnachrichten. <strong>Nach dem Update ist das an</strong>, abschalten unter Verwaltung › Module. Die mitgelieferte Datenschutzseite nennt den Abruf von selbst; wer eine eigene Datenschutzerklärung hat, ergänzt sie (Textvorschlag). Wer die Nachricht geschrieben hat, kann die Vorschau entfernen. Seiten, die eine Anmeldung verlangen, bekommen keine.</li>
+<li><strong>Chat: Bilder und Dateien einfügen</strong> (Strg+V bzw. ⌘V) oder in den Chat ziehen, im Browser. Vor dem Senden zeigt ein kleines Vorschaubild, was angehängt ist. Steht zugleich Text in der Zwischenablage (Word, Excel), zählt der Text.</li>
+<li><strong>Bilder</strong> werden im Browser vor dem Hochladen verkleinert, überall in der App. Das spart Daten und Wartezeit; Fotos über 10 MB oder 25 Megapixel gehen jetzt auch (bis 100 MB und 64 Megapixel). Videos lehnt die App gleich ab.</li>
+<li><strong>Bilder in Originalgröße</strong> in Chat, Neuigkeiten und Terminen. Vor dem Senden oder Anhängen lässt sich am Bild „Originalgröße“ einschalten. Angezeigt wird weiter das verkleinerte Bild, „Herunterladen“ liefert dann die volle Auflösung als JPEG, PNG oder WebP, ohne Aufnahmeort. Geht bis 10 MB und 25 Megapixel und zählt zum Speicher der Person.</li>
+<li><strong>Termine:</strong> Bilder erscheinen nach dem Auswählen erst in einer Liste und hängen mit „Anhängen“ am Termin.</li>
+<li><strong>Speicher pro Person</strong> lässt sich unter Verwaltung › Standardwerte einstellen (bisher fest 2 GB). Er gilt für alles zusammen, was jemand hochlädt.</li>
+</ul>
+<h3>Geändert</h3>
+<ul>
+<li><strong>Neuigkeiten, Termine und Info-Seiten:</strong> <code>*Text*</code> bedeutet jetzt fett wie im Chat, kursiv ist <code>_Text_</code>. Bestehende Texte mit <code>*Text*</code> erscheinen dadurch fett statt kursiv; <code>**Text**</code> bleibt fett. Neu sind <code>~durchgestrichen~</code>, `<code> </code>Code<code> </code><code> und Zitate mit </code>&gt; `.</li>
+<li><strong>Personenwechsel im selben Browser:</strong> Meldet sich in einem anderen Tab jemand anderes an, wechselt der offene Tab mit. Nicht Gesendetes bleibt bei der Person, die es geschrieben hat, und geht nie unter fremdem Namen hinaus.</li>
+<li><strong>Offene Meldungen</strong> eskalieren nach 24 statt 48 Stunden. Beim ersten Start nach dem Update eskalieren ältere offene Meldungen gleich, und Bilder mit offener Meldung werden ausgeblendet. Wer eine eigene Sync-Konfiguration nutzt, muss die geänderten Abfragen für Anhänge übernehmen, sonst bleiben gemeldete Bilder auf den Geräten sichtbar.</li>
+<li><strong>Mitteilungen werden je Gerät wiederholt:</strong> Scheitert die Zustellung an ein Gerät, bekommen die anderen sie nicht doppelt. Eine Wiederholung entfällt, wenn die Nachricht inzwischen gelesen ist oder eine neuere sie ersetzt hat.</li>
+<li><strong>Sitzung im Browser:</strong> Das Cookie heißt jetzt <code>__Host-cf_session</code>. Bestehende Anmeldungen bleiben. Wer von 0.8 auf 0.7 zurückgeht, muss sich im Browser neu anmelden und verliert dort noch nicht gesendete Änderungen; <code>update.sh --rollback</code> warnt davor und beendet dabei die Web-Sitzungen, die seit dem Update benutzt wurden (nicht bei <code>--with-backup</code>); die Apps bleiben angemeldet. Wer danach wieder auf 0.8 geht, meldet sich im Browser noch einmal neu an; vorher dort alles senden lassen.</li>
+<li><strong>Rückkehr auf eine frühere Version:</strong> <code>update.sh --rollback</code> bricht ab, ohne etwas zu ändern, wenn das Update die Datenbank verändert hat. Zurück geht es dann mit <code>--downgrade</code> (Migrationen zurücknehmen) oder <code>--with-backup</code> (umschalten, danach das Backup mit <code>restore.sh</code> einspielen).</li>
+<li><strong>Anmeldung:</strong> Der Link per Mail lässt sich nicht abschalten, solange Google oder Microsoft aktiv ist. Die Verwaltung warnt, wenn einer davon aktiv ist, der Server aber keine Mails verschickt.</li>
+<li><strong>Desktop-App:</strong> Fehlermeldungen der Oberfläche stehen nicht mehr ungeschwärzt im Log.</li>
+<li><strong>Datenschutz bei Push:</strong> Push-Dienste erkennen nicht mehr, welche Geräte zur selben Unterhaltung gehören.</li>
+</ul>
+<h3>Behoben</h3>
+<ul>
+<li><strong>Desktop-App:</strong> Änderungen, Uploads und Exporte sperrt die Sicherheitsprüfung der App nicht mehr.</li>
+<li><strong>Sync:</strong> Wurde die App genau beim Abschließen einer Änderung neu geladen oder beendet, konnte das Gerät danach nichts mehr senden und empfangen. Betroffene Geräte erholen sich mit dem Update von selbst.</li>
+<li><strong>Suche am Desktop:</strong> Ein angeklickter Treffer bleibt ausgewählt, auch wenn weitere Treffer nachgeladen werden. Bisher konnte die Auswahl auf den ersten springen.</li>
+<li><strong>Update unter Debian und Ubuntu:</strong> <code>update.sh</code> bricht nicht mehr beim Übernehmen der Betriebsdateien ab (<code>tar: Cannot unlink</code>). Beim Update von 0.7 oder älter kann das noch einmal vorkommen: denselben Befehl erneut aufrufen (Updates).</li>
+<li><strong>Update:</strong> <code>update.sh</code> startet PowerSync und Caddy bei Update und Rückkehr neu, damit geänderte Sync-Regeln und Caddyfiles wirken. Läuft das Update von 0.7 oder älter beim ersten Mal durch, danach einmal von Hand: <code>docker compose up -d --force-recreate powersync caddy</code>.</li>
+<li><strong>Rückkehr:</strong> <code>update.sh --rollback --downgrade</code> setzt die Datenbank vor dem Wechsel des Images zurück; bisher brach es bei Updates mit Migration ab. Scheitert die Rückkehr unterwegs, nennt <code>update.sh</code> die nötigen Schritte.</li>
+<li><strong>Anmeldewege:</strong> Gleichzeitige Änderungen in der Verwaltung können nicht mehr dazu führen, dass der Link per Mail oder jeder Anmeldeweg fehlt.</li>
+<li><strong>Anmeldewege löschen:</strong> Beim Lösen einer Verknüpfung im Profil und beim Löschen eines Anmeldewegs in der Verwaltung zeigt die App keinen Fehler mehr, obwohl es geklappt hat.</li>
+<li><strong>Vereinslogo:</strong> Ein weißes Logo ist auch auf hellem Grund zu sehen (Kopfzeile, „Minimalistisch“, erster Start).</li>
+<li><strong>Neuigkeiten, Termine und Info-Seiten:</strong> Der Genderstern bleibt stehen. Bisher wurde aus „Läufer\*innen und Trainer\*innen“ teilweise kursiver Text ohne Sterne. Listen behalten ihre Nummern, „3. Januar“ wird nicht mehr zu „1. Januar“.</li>
+<li><strong>Bilder:</strong> Fotos mancher Handykameras (JPEG mit mehreren Bildern in einer Datei) lehnt der Server nicht mehr als unlesbar ab.</li>
+<li><strong>Links:</strong> Adressen mit Klammern (z. B. <code>…/Lauf_(Sport)</code>) werden in Neuigkeiten und Terminen nicht mehr abgeschnitten.</li>
+<li><strong>Chat:</strong> Zeilenumbrüche bleiben beim Einfügen und Schreiben erhalten. Das Eingabefeld wächst mit dem Text. Am Computer sendet Enter, Umschalt+Enter macht einen Umbruch; auf Handy und Tablet macht Enter einen Umbruch.</li>
+<li><strong>Chat:</strong> Zu lange Nachrichten gehen nicht mehr beim Senden verloren. Ab 3.600 Zeichen zeigt das Eingabefeld, wie viel noch passt; über 4.000 Zeichen bleibt der Text stehen und lässt sich erst gekürzt senden. Mehr als 20.000 Zeichen nimmt das Feld nicht an und weist auf den Dateianhang hin.</li>
+</ul>
+</article>
 <article class="release" id="v0.7.0">
 <h2>Version 0.7.0 <small>18.12.2026</small></h2>
 <h3>Neu</h3>
@@ -217,25 +276,6 @@
 <li><strong>Kalender:</strong> Ab Tablet-Breite öffnet sich die Wochenansicht, Liste und Monat bleiben wählbar. Termin- und Neuigkeitsformular nutzen auf breiten Bildschirmen zwei Spalten (#6).</li>
 <li><strong>Mindestversionen:</strong> Die nativen Apps laufen ab iOS/iPadOS 16.4 und Android 10 (#10, #11).</li>
 <li><strong>Datenschutz:</strong> Das Protokoll der Ereignisse (wer wann was geändert hat, Grundlage für Benachrichtigungen und Integrationen) wird nach 13 Monaten gelöscht, sobald der Worker es verarbeitet hat. Die Datenschutzseite nennt die Frist.</li>
-</ul>
-</article>
-<article class="release" id="v0.3.0">
-<h2>Version 0.3.0 <small>24.10.2026</small></h2>
-<h3>Hinzugefügt</h3>
-<ul>
-<li><strong>Farbschema mit Start des Vereins:</strong> Lässt der Verein hell und dunkel wählen, legt er in Verwaltung › Verein › Marke fest, womit alle starten, die nichts gewählt haben (wie das Gerät, hell oder dunkel). Unter Profil › Darstellung heißt die Vorgabe dann „Wie der Verein (Dunkel)“; eine eigene Wahl geht vor. Startwert für Installationen: <code>CLUB_SCHEME_DEFAULT</code>. Ältere Apps folgen weiter dem Gerät.</li>
-<li><strong>Semantische Suche (optional):</strong> Die Suche findet zusätzlich nach Bedeutung („Hauptversammlung“ findet die Mitgliederversammlung, „Flasche verloren“ die Frage nach der Trinkflasche) in Terminen, Nachrichten, Neuigkeiten und Mitfahrten, nur was die Person auch sonst sieht. Ein kleines Sprachmodell läuft auf dem eigenen Server, kein Text geht an Dritte. Einrichten mit <code>deploy/embeddings.sh</code> (Modell rund 130 MB, Arbeitsspeicher rund 550 MB); Vereins-Admins schalten sie unter Verwaltung › Suche ab. <code>check.sh</code> meldet, ob der Dienst rechnet und wie viel noch fehlt (Suche).</li>
-<li><strong>Monatsansicht im Kalender:</strong> Raster Montag bis Sonntag mit farbigen Punkten (am Desktop mit den ersten Terminen je Tag); ein Tipp auf einen Tag zeigt seine Termine darunter. Blättern geht so weit, wie Termine auf dem Gerät liegen. Am Handy über den Knopf im Kopf, am Desktop als dritte Ansicht neben Liste und Woche. „Meine Termine“ und die Vorschau anderer Gruppen gelten auch hier.</li>
-<li><strong>Profilbild in der Einführung:</strong> Nach der Begrüßung kommt der Schritt „Profilbild“ (überspringbar, nur wenn der Server Anhänge annimmt).</li>
-<li><strong>Gäste je Termin:</strong> Unter „Nur diesen Termin bearbeiten“ lassen sich Gäste für einen einzelnen Termin abweichend erlauben (mit eigener Höchstzahl) oder abschalten; „Wie sonst“ nimmt wieder die Einstellung des Events. Schon angemeldete Gäste bleiben.</li>
-<li><strong>Suche findet Mitfahrten und Dateien:</strong> Treffpunkt und Hinweis einer Fahrt (mit Termin und Abfahrt) und Namen von Anhängen an Terminen, Nachrichten und Neuigkeiten, bei Dateien auch Wortteile („plan“ findet „Lageplan.png“). Profilbilder bleiben außen vor, abgeschaltete Module ebenso.</li>
-</ul>
-<h3>Geändert</h3>
-<ul>
-<li><strong>Wochen wechseln im Kalender:</strong> Am Handy lässt sich die Wochenleiste zur Seite wischen (oder mit den Pfeilen blättern), „Oktober KW 43“ öffnet ein Monatsblatt zum Springen mit „Nächste Woche“, „Nächster Samstag“ und „In 4 Wochen“, „Heute“ führt zurück. Ein Tipp auf einen Tag scrollt die Liste dorthin, statt sie zu filtern; Tage ohne Termin stehen als „Nichts geplant“ da. Am Desktop zeigt die Woche den Zeitraum mit Kalenderwoche als Titel, links ein Monatsblatt mit wählbaren Wochen und die Gruppen der Woche; ← → wechseln die Woche, T springt auf heute, Wischen mit zwei Fingern geht auch. Karten tragen die Farbe der Gruppe, die eigene Antwort als Punkt.</li>
-<li><strong>Suchergebnisse neu:</strong> Oben steht der nächste passende Termin groß mit Uhrzeit, Strecke und direkter Antwort. Termine zeigen Datum und Gruppenfarbe, Mitfahrten wer fährt und die freien Plätze, Nachrichten Person, Unterhaltung und Zeit, GPX-Dateien die Linie mit Länge und Höhenmetern, Bilder ein Vorschaubild. Der Ausschnitt zeigt die Stelle mit dem Suchwort (auch Synonyme) und markiert es. Treffer nur nach Bedeutung tragen „ähnlich“, Arten nur mit solchen Treffern rücken nach hinten. Unter „Alle“ je Art drei, „Alle N“ öffnet die Art. Die API liefert dafür <code>terms</code>, bei Nachrichten und Neuigkeiten <code>author_id</code> und <code>at</code>.</li>
-<li><strong>Kleineres Image:</strong> Der Paket-Cache von uv bleibt nicht mehr im Image (rund 300 MB weniger); trotz der neuen Bibliotheken für die semantische Suche ist es kleiner als 0.2.3.</li>
-<li><strong>Suche springt zum Treffer:</strong> Ein Tipp auf einen Termin, eine Mitfahrt oder eine Datei öffnet den Termin, auf eine Nachricht die Unterhaltung. Die API liefert dafür Sprungziele und nimmt <code>types</code> als Filter; <code>limit</code> gilt je Art.</li>
 </ul>
 </article>
   </div>
