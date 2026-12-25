@@ -57,8 +57,9 @@
 
     <h2>What is already there</h2>
     <ul>
-      <li><strong>A privacy page in the app.</strong> The server serves a neutral standard text at <code>/datenschutz</code>, with the controller, purposes, legal bases, recipients, periods, and rights. The app links it under “Me” and on the login page. The person running the server enters the club’s contact and address; the club fills in anything in square brackets (such as the host). Or the page can forward to a privacy notice of the club’s own.</li>
+      <li><strong>A privacy page in the app.</strong> The server serves a neutral standard text at <code>/datenschutz</code>, with the controller, purposes, legal bases, recipients, periods, and rights. The app links it under “Me” and on the login page. Club admins enter the address, contact, hosting provider, and additions of their own under Admin › Privacy and imprint. Or the page can forward to a privacy notice of the club’s own.</li>
       <li><strong>A “delete account and data” page</strong> at <code>/konto-loeschen</code>, public and without signing in.</li>
+      <li><strong>Deleting your own app account</strong>: each member can do that in the app and still stay in the club.</li>
       <li><strong>Access</strong>: each member downloads their own data in the app (Me › Download my data).</li>
     </ul>
     <p>The building blocks below help when you write your own privacy notice or complete the standard page.</p>
@@ -83,7 +84,9 @@
           <tr><td>Events, responses, rides, messages, polls, news</td><td>Organizing practice and club life</td><td>Membership (Art. 6 (1) (b) GDPR)</td></tr>
           <tr><td>Optional profile details (for example phone, birthday)</td><td>Contact among members</td><td>Consent per field, withdrawable at any time (Art. 6 (1) (a) GDPR)</td></tr>
           <tr><td>Push notifications</td><td>Notices on the device</td><td>Consent through the device permission</td></tr>
-          <tr><td>Sessions, devices, log of admin actions</td><td>Security and accountability</td><td>Legitimate interest (Art. 6 (1) (f) GDPR)</td></tr>
+          <tr><td>Sessions, devices (app version, platform, major version of the operating system), log of admin actions</td><td>Security, accountability, planning updates</td><td>Legitimate interest (Art. 6 (1) (f) GDPR)</td></tr>
+          <tr><td>Problem reports a member sends through “Report a problem”</td><td>Finding and fixing faults</td><td>Legitimate interest (Art. 6 (1) (f) GDPR)</td></tr>
+          <tr><td>Attendance at events (only with the module turned on)</td><td>[for example proof of training hours, supervision]</td><td>[for the club to decide]</td></tr>
           <tr><td>Names of guests a member registers for an event</td><td>The event’s participant list</td><td>[for the club to decide]</td></tr>
         </tbody>
       </table>
@@ -124,9 +127,25 @@
       <p><strong>Integrations.</strong> Tools of the club, such as [hall schedule], read events through an interface and, of members, only the profile details released to all members, and show their own data in the app. They do not see private groups. They are run by [club or contractor].</p>
     </div>
 
+    <div class="template">
+      <p><strong>Link previews</strong> (on by default). When you share a link in a chat, including in a direct message, our server fetches the page to show its title and picture. The page’s provider does not learn who shared the link.</p>
+    </div>
+    <div class="template">
+      <p><strong>Videos in chats.</strong> The club’s server converts videos, not an outside service. Place, time, and device are removed; the uploaded file is deleted afterwards.</p>
+    </div>
+    <div class="template">
+      <p><strong>Attendance.</strong> The organizers of an event record who was there, for [purpose, e.g. proof of training hours]. They, the club admins, and the person concerned can see it. The entries are deleted 24 months after the event; a number without names remains.</p>
+    </div>
+    <div class="template">
+      <p><strong>Sign-in with Google, Microsoft, or [your own service].</strong> Whoever signs in this way is sent to that provider, and the provider learns of the sign-in. We store its identifier for the account, the address there, and the last use. The link can be removed in the app.</p>
+    </div>
+    <div class="template">
+      <p><strong>Plugins.</strong> [Name of the plugin] processes [data] for [purpose], run by [club or contractor]. It reads what the club has allowed: [for example events, the member list with the profile details visible to everyone]. [For further personal data, the app asks each person; that consent can be withdrawn under Me › Plugins.] Whatever a plugin may read, it can also pass on to [recipient].</p>
+    </div>
+
     <h3>How long, and your rights</h3>
     <div class="template">
-      <p><strong>How long.</strong> After someone leaves, access is blocked at once and the person is anonymized after 30 days. Messages stay without a name, and without content if that was requested. Further periods: the bell 90 days, deleted messages 30 days, responses 24 months after the event (only counts after that), guest names 3 months after the event, reports 12 months after they are closed, the admin log 2 years, sessions 90 days after they end, backups 30 days.</p>
+      <p><strong>How long.</strong> After someone leaves, access is blocked at once and the person is anonymized after 30 days. Anyone who deletes only their own app account can restore it for 30 days and is then anonymized in the same way. Messages stay without a name, and without content if that was requested. Further periods: the bell 90 days, deleted messages 30 days, responses 24 months after the event (only counts after that), guest names 3 months after the event, reports 12 months after they are closed, the event log 13 months, the admin log 2 years, sessions 90 days after they end, problem reports 90 days, backups 30 days.</p>
       <p><strong>Your rights.</strong> Access and portability: in the app under Me › Download my data. Correction: profile details yourself in the app, name and address through the membership system. Erasure: in the app under Me › Delete account and data, or with the club. Withdrawal: releases and notifications at any time in the app under “Me”. A complaint to a data protection authority, for example the one of the state where the club has its seat.</p>
     </div>
 
@@ -139,9 +158,9 @@
           <tr><th scope="row">Controller</th><td>[club name, address, board members authorized to represent the club]; data protection officer: [if you have one]</td></tr>
           <tr><th scope="row">Purposes</th><td>Organizing practice and club life: events and responses, groups, messages, rides, polls, news, member directory, notifications; security and accountability of operations</td></tr>
           <tr><th scope="row">People concerned</th><td>Members, former members (until anonymization), guests registered by members (name and note only)</td></tr>
-          <tr><th scope="row">Categories of data</th><td>Master data from the membership system (name, email addresses, status, year joined, sections); optional profile details; events, responses, rides; messages, polls, news, attachments; settings; device and push addresses; sessions; log of admin and moderation</td></tr>
+          <tr><th scope="row">Categories of data</th><td>Master data from the membership system (name, email addresses, status, year joined, sections); optional profile details; events, responses, rides; messages, polls, news, attachments; settings; device and push addresses; sessions and sign-in methods; problem reports; [attendance]; log of admin and moderation</td></tr>
           <tr><th scope="row">Legal bases</th><td>Art. 6 (1) (b) (membership), (a) (optional profile details, push), (f) (security, log) GDPR</td></tr>
-          <tr><th scope="row">Recipients</th><td>Hosting provider [name] (processor); email provider [name]; [storage provider for attachments and backup copies]; push services of Apple, Google, Mozilla (device address and short text); [Google Workspace, if you use Google Calendar]; [operator of integrations]</td></tr>
+          <tr><th scope="row">Recipients</th><td>Hosting provider [name] (processor); email provider [name]; [storage provider for attachments and backup copies]; push services of Apple, Google, Mozilla (device address and short text); [Google, Microsoft, or another sign-in service, if turned on]; [Google Workspace, if you use Google Calendar]; [operator of integrations and plugins]</td></tr>
           <tr><th scope="row">Third countries</th><td>[server location, e.g. Germany]. [For US providers: the transfer basis, e.g. standard contractual clauses.] Platform push services: [check and fill in]</td></tr>
           <tr><th scope="row">Deletion periods</th><td>see the <a href="#fristen">overview below</a>; the server applies them itself</td></tr>
           <tr><th scope="row">Technical and organizational measures</th><td>Encrypted transport (HTTPS with HSTS); the server checks permissions on every access; a daily encrypted backup, the key not on the server, kept by two people; server access only by SSH key and for a few named people; firewall; automatic security updates; a log of admin and moderation actions; restore tested regularly [keep a record]. [Disk encryption of the server: the installer does not set this up; add it at the provider or by hand, and record it here.]</td></tr>
@@ -157,7 +176,9 @@
         <tbody>
           <tr><td>Access after leaving (sign-in, push, calendar subscription)</td><td>ends at once</td></tr>
           <tr><td>Former members</td><td>anonymized 30 days after leaving: the person becomes “Former member”; profile, addresses, settings, groups, future responses and rides, devices, and the login account are gone. Messages stay without a name, and without content if that was requested. Anyone who rejoins within the 30 days loses nothing.</td></tr>
+          <tr><td>App accounts people deleted themselves (they stay in the club)</td><td>access ends at once, restorable for 30 days, then anonymized as above. A check value without a name keeps the sync from creating the person again; it stays until they return or have been missing from the membership system for 30 days. Without a member source it stays indefinitely.</td></tr>
           <tr><td>Responses</td><td>24 months after the event; after that only numbers remain, without names</td></tr>
+          <tr><td>Attendance (only with the module turned on)</td><td>24 months after the event; after that a number remains, without names</td></tr>
           <tr><td>Names of guests</td><td>3 months after the event</td></tr>
           <tr><td>Deleted messages</td><td>the text is kept for another 30 days, then deleted</td></tr>
           <tr><td>Earlier versions of edited messages</td><td>readable only by reviewers of a report; deleted with the message, for deleted messages after 30 days</td></tr>
@@ -169,6 +190,12 @@
           <tr><td>Admin log</td><td>2 years</td></tr>
           <tr><td>Event log (basis for notifications and integrations)</td><td>13 months, once it has been processed</td></tr>
           <tr><td>Deletion requests</td><td>2 years after they are done (as a record)</td></tr>
+          <tr><td>Sign-in links and codes</td><td>valid for 15 minutes, deleted one day after they expire</td></tr>
+          <tr><td>Linked sign-in accounts (e.g. Google)</td><td>until the person removes the link or is anonymized</td></tr>
+          <tr><td>Problem reports</td><td>90 days</td></tr>
+          <tr><td>Link previews</td><td>with the message</td></tr>
+          <tr><td>Log of changes sent from the app (who sent which kind of change, and when)</td><td>180 days, the server’s reply 30 days</td></tr>
+          <tr><td>Consents to plugins and their data about the person</td><td>until withdrawn, or until the plugin is removed or the person is anonymized; whatever a plugin’s own service stores, that service has to delete</td></tr>
           <tr><td>Data exports</td><td>the download is available for 48 hours, the entry for 30 days</td></tr>
           <tr><td>Sync with the membership system</td><td>an uploaded CSV file for 7 days, reports for 1 year</td></tr>
           <tr><td>Data from integrations</td><td>gone from devices as soon as it is deleted, gone for good after 30 days</td></tr>
@@ -178,7 +205,6 @@
         </tbody>
       </table>
     </div>
-    <p><strong>Still without a fixed period</strong> is the server’s internal log of events and commands. That is also listed in the known limitations of the current version; mention it in your notes until then.</p>
     <p><strong>A deletion request, step by step:</strong> a member files it in the app, and the club admins are told. They remove the person in the membership system and mark the request done; access ends with the next sync, and 30 days later the server anonymizes on its own.</p>
   </div>
 </section>

@@ -73,7 +73,7 @@
     </details>
     <details>
       <summary>Does it take IT skills?</summary>
-      <p>For the server, a little: someone has to use a rented Linux server over SSH and set three DNS records. The guide is written for volunteers, and there are templates for Hetzner, AWS, and Google Cloud. A contractor can do it instead. The board, coaches, and members do not need any of that.</p>
+      <p>For the server, a little: someone has to use a rented Linux server over SSH and set two DNS records. The guide is written for volunteers, and there are templates for Hetzner, AWS, and Google Cloud. A contractor can do it instead. The board, coaches, and members do not need any of that.</p>
     </details>
     <details>
       <summary>How many members does the small server hold?</summary>
@@ -100,15 +100,15 @@
     <details>
       <summary>Where is our data?</summary>
       <p>On your own server, with a provider and in a location you choose. At Hetzner, the small ARM server (CAX11) runs in Falkenstein, Nuremberg, and Helsinki; AMD cloud servers are also available in Ashburn (Virginia), Hillsboro (Oregon), and Singapore. Object Storage exists only in Germany and Finland. For clubs in the EU, the European locations remain the recommendation. There is no central platform that collects data from several clubs. Photos and files sit in your own storage, maps on your server. The optional search by meaning also runs on your server; no text goes to third parties for it.</p>
-      <p>For push notifications, the services from Apple, Google, or Mozilla receive a device address and a short text. Email goes through the mail provider you enter. A server in Ashburn or Hillsboro is subject to US law; that is not “GDPR by default”.</p>
+      <p>For push notifications, the services from Apple, Google, or Mozilla receive a device address and a short text. Email goes through the mail provider you enter. For the preview of a shared link, your server fetches the page; the page does not learn who shared the link. Previews can be turned off. A server in Ashburn or Hillsboro is subject to US law; that is not “GDPR by default”.</p>
     </details>
     <details>
       <summary>Is this GDPR-compliant?</summary>
       <p>clubforge includes a lot of what you need; the club sets the frame:</p>
       <ul>
-        <li><strong>In the app</strong>: each person chooses, field by field, who sees profile details. Data export and a deletion request are in the app. After someone leaves, access is blocked at once and the person is anonymized after 30 days. The server applies fixed deletion periods itself. No tracking, no ads.</li>
+        <li><strong>In the app</strong>: each person chooses, field by field, who sees profile details. Data export and a deletion request are in the app; each person can delete their own app account, even if they stay in the club. After someone leaves, access is blocked at once and the person is anonymized after 30 days. The server applies fixed deletion periods itself. No tracking, no ads.</li>
         <li><strong>On the server</strong>: connections are encrypted, and so are backups. The server provides a standard text for the privacy page. Club admins maintain the address, the privacy contact, the hosting provider and server location, their own additions, or their own pages for privacy and imprint in admin.</li>
-        <li><strong>At the club</strong>: sign a data processing agreement with the host (and with the mail and storage providers, if you use them), choose a server location in the EU, and update the record of processing activities.Helpers: <a href="../datenschutz-hilfe/">Privacy helpers for clubs</a>.</li>
+        <li><strong>At the club</strong>: sign a data processing agreement with the host (and with the mail and storage providers, if you use them), choose a server location in the EU, and update the record of processing activities. Helpers: <a href="../datenschutz-hilfe/">Privacy helpers for clubs</a>.</li>
       </ul>
       <p>This is not legal advice. If your club has a data protection officer, they belong in the planning.</p>
     </details>
@@ -158,11 +158,15 @@
     <h2>And otherwise</h2>
     <details>
       <summary>How do our members get into the app?</summary>
-      <p>The member list comes from easyVerein, from a CSV file from your membership system, or is created by hand. New members get a welcome email; they connect the club with an invitation link. Step by step on the <a href="../umstieg/">Switching</a> page.</p>
+      <p>The member list comes from easyVerein, from a CSV file from your membership system, or is created by hand. Then you send out the invitation link, and each person signs in with the address the club has on file. Step by step on the <a href="../umstieg/">Switching</a> page.</p>
+    </details>
+    <details>
+      <summary>Do members need a password?</summary>
+      <p>No. They enter their email address and get a link and a six-digit code, valid for 15 minutes. Only people whose address the club has on file get in. Admins can also turn on Google, Microsoft, or a sign-in service of your own.</p>
     </details>
     <details>
       <summary>How is clubforge different from other club apps?</summary>
-      <p>Mainly in that each club runs its own server and the software is open.A neutral overview is under <a href="../vergleich/">Comparison</a>.</p>
+      <p>Mainly in that each club runs its own server and the software is open. A neutral overview is under <a href="../vergleich/">Comparison</a>.</p>
     </details>
 
     <div class="btn-row">

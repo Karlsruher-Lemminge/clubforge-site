@@ -73,7 +73,7 @@
     </details>
     <details>
       <summary>Braucht es dafür IT-Kenntnisse?</summary>
-      <p>Für den Server ja, etwas: Eine Person muss einen gemieteten Linux-Server per SSH bedienen und drei Einträge bei der Domain setzen können. Die Anleitung ist für Ehrenamtliche geschrieben, und es gibt Vorlagen für Hetzner, AWS und Google Cloud. Alternativ übernimmt das ein IT-Dienstleister. Für Vorstand, Trainer und Mitglieder braucht es keine Technik.</p>
+      <p>Für den Server ja, etwas: Eine Person muss einen gemieteten Linux-Server per SSH bedienen und zwei Einträge bei der Domain setzen können. Die Anleitung ist für Ehrenamtliche geschrieben, und es gibt Vorlagen für Hetzner, AWS und Google Cloud. Alternativ übernimmt das ein IT-Dienstleister. Für Vorstand, Trainer und Mitglieder braucht es keine Technik.</p>
     </details>
     <details>
       <summary>Für wie viele Mitglieder reicht der kleine Server?</summary>
@@ -100,15 +100,15 @@
     <details>
       <summary>Wo liegen unsere Daten?</summary>
       <p>Auf eurem eigenen Server, bei einem Anbieter und an einem Standort, den ihr wählt. Bei Hetzner läuft der kleine ARM-Server (CAX11) in Falkenstein, Nürnberg und Helsinki; Cloud-Server mit AMD-Prozessor gibt es zusätzlich in Ashburn (Virginia), Hillsboro (Oregon) und Singapur. Object Storage nur in Deutschland und Finnland. Für Vereine in der EU bleiben die europäischen Standorte die Empfehlung. Es gibt keine zentrale Plattform, die Daten mehrerer Vereine sammelt. Fotos und Dateien liegen in eurem eigenen Speicher, Karten auf eurem Server. Auch die optionale Suche nach Bedeutung rechnet auf eurem Server; kein Text geht dafür an Dritte.</p>
-      <p>Für Push-Mitteilungen bekommen die Dienste von Apple, Google bzw. Mozilla eine Geräteadresse und einen Kurztext. Mails gehen über den Mailanbieter, den ihr eintragt.</p>
+      <p>Für Push-Mitteilungen bekommen die Dienste von Apple, Google bzw. Mozilla eine Geräteadresse und einen Kurztext. Mails gehen über den Mailanbieter, den ihr eintragt. Für die Vorschau eines geteilten Links ruft euer Server die Seite ab; wer den Link geteilt hat, erfährt sie nicht. Die Vorschau lässt sich abschalten.</p>
     </details>
     <details>
       <summary>Ist das DSGVO-konform?</summary>
       <p>clubforge bringt vieles mit, was ihr dafür braucht; den Rahmen setzt der Verein:</p>
       <ul>
-        <li><strong>In der App</strong>: Profilangaben gibt jede Person je Feld selbst frei. Datenexport und Löschanfrage gehen in der App. Nach dem Austritt wird der Zugang sofort gesperrt und die Person nach 30 Tagen anonymisiert. Feste Löschfristen setzt der Server selbst um. Kein Tracking, keine Werbung.</li>
+        <li><strong>In der App</strong>: Profilangaben gibt jede Person je Feld selbst frei. Datenexport und Löschanfrage gehen in der App; das eigene App-Konto löscht jede Person selbst, auch wenn sie im Verein bleibt. Nach dem Austritt wird der Zugang sofort gesperrt und die Person nach 30 Tagen anonymisiert. Feste Löschfristen setzt der Server selbst um. Kein Tracking, keine Werbung.</li>
         <li><strong>Auf dem Server</strong>: Verbindungen sind verschlüsselt, Backups ebenfalls. Der Server liefert einen Standardtext für die Datenschutzseite. Anschrift, Kontakt für Datenschutzfragen, Hosting-Anbieter und Serverstandort, eigene Ergänzungen oder eigene Seiten für Datenschutz und Impressum pflegen Vereins-Admins in der Verwaltung.</li>
-        <li><strong>Beim Verein</strong>: einen Vertrag zur Auftragsverarbeitung mit dem Hoster (und ggf. Mail- und Speicheranbieter) abschließen, einen Serverstandort in der EU wählen, das Verzeichnis der Verarbeitungstätigkeiten ergänzen.Hilfen dazu: <a href="../datenschutz-hilfe/">Datenschutz-Hilfen für Vereine</a>.</li>
+        <li><strong>Beim Verein</strong>: einen Vertrag zur Auftragsverarbeitung mit dem Hoster (und ggf. Mail- und Speicheranbieter) abschließen, einen Serverstandort in der EU wählen, das Verzeichnis der Verarbeitungstätigkeiten ergänzen. Hilfen dazu: <a href="../datenschutz-hilfe/">Datenschutz-Hilfen für Vereine</a>.</li>
       </ul>
       <p>Das ist keine Rechtsberatung. Wenn euer Verein eine Datenschutzbeauftragte oder einen Datenschutzbeauftragten hat, gehört sie oder er in die Planung.</p>
     </details>
@@ -158,11 +158,15 @@
     <h2>Und sonst</h2>
     <details>
       <summary>Wie kommen unsere Mitglieder in die App?</summary>
-      <p>Die Mitgliederliste kommt aus easyVerein, aus einer CSV-Datei eurer Mitgliederverwaltung oder wird von Hand angelegt. Neue Mitglieder bekommen eine Willkommens-Mail; den Verein verbinden sie per Einladungslink. Schritt für Schritt auf der Seite <a href="../umstieg/">Umstieg</a>.</p>
+      <p>Die Mitgliederliste kommt aus easyVerein, aus einer CSV-Datei eurer Mitgliederverwaltung oder wird von Hand angelegt. Dann verschickt ihr den Einladungslink, und jede Person meldet sich mit der Adresse an, die beim Verein hinterlegt ist. Schritt für Schritt auf der Seite <a href="../umstieg/">Umstieg</a>.</p>
+    </details>
+    <details>
+      <summary>Brauchen Mitglieder ein Passwort?</summary>
+      <p>Nein. Sie geben ihre E-Mail-Adresse ein und bekommen einen Link und einen sechsstelligen Code, 15 Minuten gültig. Hinein kommt nur, wessen Adresse beim Verein hinterlegt ist. Admins können zusätzlich Google, Microsoft oder einen eigenen Anmeldedienst einschalten.</p>
     </details>
     <details>
       <summary>Wie unterscheidet sich clubforge von anderen Vereins-Apps?</summary>
-      <p>Vor allem darin, dass jeder Verein seinen eigenen Server betreibt und die Software offen ist.Eine neutrale Übersicht steht unter <a href="../vergleich/">Vergleich</a>.</p>
+      <p>Vor allem darin, dass jeder Verein seinen eigenen Server betreibt und die Software offen ist. Eine neutrale Übersicht steht unter <a href="../vergleich/">Vergleich</a>.</p>
     </details>
 
     <div class="btn-row">

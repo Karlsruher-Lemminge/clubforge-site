@@ -5,8 +5,28 @@
   <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/feed.xml</id>
   <link rel="self" type="application/atom+xml" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/"/>
-  <updated>2026-12-24T12:00:00Z</updated>
+  <updated>2026-12-25T12:00:00Z</updated>
   <author><name>clubforge</name></author>
+  <entry>
+    <title>clubforge 0.8.1</title>
+    <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.8.1</id>
+    <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.8.1"/>
+    <updated>2026-12-25T12:00:00Z</updated>
+    <content type="html">&lt;h2&gt;Neu&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Chat: Videos&lt;/strong&gt; bis 30 Sekunden. Der Vereinsserver wandelt sie um, sodass jedes Gerät sie abspielt, und entfernt den Aufnahmeort; bis dahin steht „Video wird umgewandelt“ an der Nachricht. &lt;strong&gt;Standardmäßig aus&lt;/strong&gt;: Die Technik richtet erst den Dienst dafür ein (Anleitung), dann schalten Vereins-Admins „Videos“ unter Verwaltung › Module ein. Höchstdauer (bis 5 Minuten) und wie viele Videos der Server gleichzeitig umwandelt, stehen unter Verwaltung › Standardwerte. Gemeldete Videos sind wie Bilder ausgeblendet, bis die Moderation entscheidet; auch „erst nach Freigabe zeigen“ gilt für sie. In den Apps für Android und iOS öffnet das Abspielen den Player des Geräts. Wer eine eigene Sync-Konfiguration nutzt, muss die geänderten Abfragen für Anhänge übernehmen.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Bilder durchblättern:&lt;/strong&gt; Die Großansicht geht zum nächsten und vorigen Bild, mit Pfeilen, Wischen oder den Pfeiltasten. Im Chat gehören alle Bilder der Unterhaltung dazu, auch ältere als 90 Tage; „Zur Nachricht springen“ führt zurück zur Stelle im Chat. In Neuigkeiten und Terminen sind es deren Bilder.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Chat: Linkvorschau&lt;/strong&gt; zeigt bei YouTube, Vimeo und PeerTube ein ▶ auf dem Bild.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Sicherheit&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Anmeldewege:&lt;/strong&gt; Ein weiteres Konto verknüpfen geht nur noch mit einer Anmeldung, die höchstens 10 Minuten alt ist; die App führt durch die neue Anmeldung. Nennt der Anbieter den Zeitpunkt seiner letzten Anmeldung, zählt auch der. Über jeden verknüpften oder entfernten Anmeldeweg kommen eine Mail, die sich nicht abbestellen lässt, und ein Eintrag in der Glocke. Das betrifft auch 0.8.0 und älter: Bitte den Server aktualisieren. In Apps bis 0.8.0 erscheint beim Verknüpfen höchstens kurz ein Hinweis. Dort hilft es, die App zu aktualisieren oder sich ab- und mit dem Link per Mail wieder anzumelden; eine neue Anmeldung beim Anbieter reicht dort oft nicht.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Behoben&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Chat:&lt;/strong&gt; Bilder und Dateien an Nachrichten, die älter als 90 Tage sind, erscheinen wieder, wenn man ältere lädt.&lt;/li&gt;
+&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <title>clubforge 0.8.0</title>
     <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.8.0</id>
@@ -226,41 +246,6 @@
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;„Offline“ ohne Grund:&lt;/strong&gt; Die Web-App zeigte alle paar Minuten kurz „offline“, weil der Abgleich bei jeder Erneuerung der Anmeldung neu verbindet. Jetzt erscheint „offline“ erst, wenn die Verbindung länger als 10 Sekunden fehlt, oder sofort, wenn das Gerät selbst kein Netz hat.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Testdaten „triathlon“:&lt;/strong&gt; Die Testpersonen sind in vielen Gruppen, und Verhaltensregeln und Info-Seite dürfen in der Datei so lang sein wie in der Verwaltung.&lt;/li&gt;
-&lt;/ul&gt;</content>
-  </entry>
-  <entry>
-    <title>clubforge 0.4.0</title>
-    <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.4.0</id>
-    <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.4.0"/>
-    <updated>2026-10-24T12:00:00Z</updated>
-    <content type="html">&lt;h2&gt;Hinzugefügt&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Testdaten „triathlon“:&lt;/strong&gt; Ein Seed-Thema für Vorführinstanzen mit rund 190 Mitgliedern, Trainingsgruppen, Liga- und Wettkampfterminen und zwei Jahren Vorlauf. Eigene Namen von Verein, Gruppen, Orten und Wettkämpfen kommen aus einer JSON-Datei auf dem Server (&lt;code&gt;CF_SEED_DATA&lt;/code&gt;, siehe docs/betrieb/testdaten.md).&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Suche verfeinern:&lt;/strong&gt; Treffer vom Gerät stehen sofort da, Älteres liefert der Server darunter nach (offline nur die vom Gerät). Filter für Zeitraum (Heute, Diese Woche, Letzte 30 Tage … oder eigene Tage), Person und Gruppe; beim Tippen schlägt die Suche passende Filter vor („von tom“, „gestern“, „im März“, „Termine“), übernommen werden sie erst per Tipp. „Nach Datum“ ordnet nach Heute, Kommende und Vergangene; bei Terminen zählt der Einzeltermin im Zeitraum. Ohne Treffer bietet die Suche an, einen Filter zu lockern. Am Computer stehen die Filter links und die Vorschau des gewählten Treffers rechts, ↑ ↓ wählt, Enter öffnet. Filter und Sortierung stehen in der Adresse.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Suche springt zur Nachricht:&lt;/strong&gt; Ein Treffer in einem Chat öffnet die Unterhaltung an der gefundenen Nachricht und hebt sie hervor, auch wenn sie älter ist als das, was auf dem Gerät liegt (der Server lädt den Verlauf bis dorthin ohne Lücke). Liegt sie weit zurück, zeigt der Chat ab dort; „Zu den neuesten Nachrichten“ führt zurück.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Tablet-Ansicht:&lt;/strong&gt; Ab 700 px Breite stehen Chats, Gruppen und Mitglieder zweispaltig da, links die Liste, rechts die Unterhaltung, die Gruppe bzw. das Profil. Gilt für iPad, Android-Tablets und breite Browserfenster (#6).&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Web-App installierbar:&lt;/strong&gt; Der Server liefert ein Web-App-Manifest aus der Vereinsmarke (Name, Kurzname, Farbe) mit App-Symbolen aus dem ersten Rasterbild unter Favicon und Logos, ohne Rasterbild das clubforge-Symbol. Damit lässt sich die Web-App in Chrome und Edge installieren, und auf iPhone und iPad öffnet „Zum Home-Bildschirm“ eine eigenständige App mit Push (Vereinsmarke, #4).&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Am Computer als App:&lt;/strong&gt; Die installierte Web-App startet auch ohne Netz mit den zuletzt geladenen Daten, bietet nach einem Update „Neu laden“ an, statt mitten in der Sitzung zu wechseln, und zeigt ungelesene Benachrichtigungen am Symbol. Unter Profil › Geräte gibt es „Installieren“ (Chrome, Edge) bzw. den Hinweis „Zum Dock hinzufügen“ (Safari ab macOS 14). Anleitung: Am Computer installieren (#8).&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Bearbeitungsverlauf für die Moderation:&lt;/strong&gt; Wer eine gemeldete Nachricht prüft, sieht unter „Frühere Fassungen“ jeden Stand vor einer Bearbeitung mit Zeitpunkt. Sonst sieht ihn niemand, auch nicht die Person selbst; im Datenexport stehen die eigenen früheren Fassungen. Gelöscht wird er mit der Nachricht, bei gelöschten Nachrichten nach 30 Tagen.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Neuigkeiten im Kanal der Gruppe:&lt;/strong&gt; Über dem Chat steht die angeheftete oder neueste Neuigkeit an die Gruppe der letzten 14 Tage als schmale Karte; ein Tipp öffnet sie, „Alle N“ die Neuigkeiten der Gruppe. Weggeklickt bleibt sie auf diesem Gerät weg, die nächste Neuigkeit erscheint wieder.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Datenschutzseite aus der Verwaltung:&lt;/strong&gt; Vereins-Admins pflegen die Angaben unter Verwaltung › „Datenschutz und Impressum“: Anschrift, Kontakt für Datenschutzfragen, Hosting-Anbieter und Serverstandort, eigene Seiten für Datenschutz, Impressum und Konto löschen (nur https) und eine Ergänzung zum Standardtext je Sprache. Sie gelten sofort für &lt;code&gt;/datenschutz&lt;/code&gt;, &lt;code&gt;/konto-loeschen&lt;/code&gt; und die Links in der App; &lt;code&gt;CF_PRIVACY_CONTACT&lt;/code&gt;, &lt;code&gt;CF_CLUB_ADDRESS&lt;/code&gt; und &lt;code&gt;CF_LEGAL_*&lt;/code&gt; sind nur noch Startwerte.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Hinweis, wenn eine Zusage nicht geklappt hat:&lt;/strong&gt; Ist der Termin voll, die Anmeldefrist abgelaufen oder der Termin abgesagt, oder landet „Dabei“ auf der Warteliste, kommt eine Benachrichtigung, auch bei offline gesendeten Zusagen: Glocke sofort, Push nach zwei Minuten und nur, wenn der Hinweis in der App nicht gesehen wurde, Mail bei Beginn in weniger als 48 Stunden. In der Ruhezeit nur, wenn der Termin in weniger als 12 Stunden beginnt (#7).&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;HEIC-Fotos:&lt;/strong&gt; Bilder im HEIC-Format, etwa aus der Dateien-App auf dem iPhone, wandelt die App vor dem Hochladen in JPEG um. Kann ein Browser HEIC nicht öffnen, sagt er das, statt mit einem Upload-Fehler abzubrechen.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Info-Mail bei neuer Anmelde-Adresse:&lt;/strong&gt; Ändert die Mitgliederquelle die Login-Adresse in Zitadel, bekommt die Person eine Mail an die alte und die neue Adresse. So fällt eine Änderung auf, die nicht von ihr selbst kam.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;Behoben&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Hostnamen nachträglich ändern:&lt;/strong&gt; Neue Adressen in &lt;code&gt;.env&lt;/code&gt; genügen; &lt;code&gt;zitadel-bootstrap&lt;/code&gt; trägt die Rückleitungen der Web-App nach und zieht Aussteller und Anmeldeseite mit. Bisher landete die Anmeldung danach auf dem alten Namen, und Zitadel musste neu eingerichtet werden (Fehlerbehebung).&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Suche neu indizieren:&lt;/strong&gt; Der Auftrag aus der Verwaltung blieb bei „Läuft gerade …“ stehen, weil der Worker den Suchindex der Mitfahrten nicht neu aufbauen durfte.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Suche zu unscharf:&lt;/strong&gt; Die Tippfehler-Toleranz richtete sich nach der Länge der ganzen Anfrage, fast jede Suche ließ so zwei Fehler je Wort zu, und kurze Wörter wie „zum“ trafen fast jeden Text. Jetzt zählt die Länge jedes Worts: bis 4 Zeichen nur der Wortanfang, bis 8 Zeichen ein Fehler, darüber zwei.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Große Schrift und kleine Bildschirme:&lt;/strong&gt; Die Schriftgröße des Browsers wirkt jetzt auch in der Web-App; bei großer Schrift wird nichts mehr abgeschnitten, und keine Seite scrollt seitlich. Rund 20 Knöpfe (Umschalter, Filter, Reaktionen, Wochenleiste und weitere) haben jetzt mindestens 44 px Tippfläche (#5).&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Anmeldung mit neuer Identität:&lt;/strong&gt; Ist das Mitglied schon mit einer anderen Anmeldung verknüpft, sagt die App das jetzt („Für dein Mitgliedskonto ist schon eine andere Anmeldung hinterlegt“) statt fälschlich „Diese Adresse gehört zu mehreren Mitgliedern“. In Verwaltung › Mitgliederquelle steht der Grund dabei, und „Zuordnen“ hat das Mitglied schon ausgewählt (#3).&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;Geändert&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Kalender:&lt;/strong&gt; Ab Tablet-Breite öffnet sich die Wochenansicht, Liste und Monat bleiben wählbar. Termin- und Neuigkeitsformular nutzen auf breiten Bildschirmen zwei Spalten (#6).&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Mindestversionen:&lt;/strong&gt; Die nativen Apps laufen ab iOS/iPadOS 16.4 und Android 10 (#10, #11).&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Datenschutz:&lt;/strong&gt; Das Protokoll der Ereignisse (wer wann was geändert hat, Grundlage für Benachrichtigungen und Integrationen) wird nach 13 Monaten gelöscht, sobald der Worker es verarbeitet hat. Die Datenschutzseite nennt die Frist.&lt;/li&gt;
 &lt;/ul&gt;</content>
   </entry>
 </feed>

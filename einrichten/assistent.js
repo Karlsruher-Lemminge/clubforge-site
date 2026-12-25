@@ -8,13 +8,13 @@
     missing: 'Still missing or invalid:',
     required: 'required',
     host: 'lowercase letters, digits, dot and hyphen, without https://',
-    distinct: 'app, sync and sign-in need three different names',
+    distinct: 'app, sync and sign-in need different names',
     email: 'not a valid email address',
     text: 'without " $ \\ `',
     textTofu: 'without \' " $ \\ ` (OpenTofu template)',
     s3Tofu: 'letters, digits, . _ - (OpenTofu template)',
     httpsOnly: 'https:// only (OpenTofu template)',
-    version: 'form x.y.z, e.g. 0.2.1',
+    version: 'form x.y.z, e.g. 0.8.1',
     logo: 'https address ending in .svg, .png, .webp or .jpg',
     color: 'color of the form #rrggbb',
     both: 'first and last name belong together',
@@ -25,6 +25,12 @@
     age: 'form age1… (62 characters, from age-keygen)',
     sshkey: 'a public key such as ssh-ed25519 AAAA… name@computer',
     cidr: 'addresses with prefix, e.g. 203.0.113.7/32',
+    zone: 'works in the template only with Zitadel; leave empty and set the records yourself',
+    firstLast: 'FIRST_NAME LAST_NAME',
+    cLink: 'sign-in link for the first admin',
+    cPw: 'one-time password of the first admin',
+    cAdmin: 'create the first admin',
+    cKey: 'into the password manager',
     smtppw: 'SMTP password: ',
     s3pw: 'S3 secret key: ',
     cloudinitErr: 'The cloud-init template could not be loaded. It is at /cloud-init.yaml on this website; reload the page and try again.',
@@ -34,13 +40,13 @@
     missing: 'Noch offen oder ungültig:',
     required: 'fehlt',
     host: 'Kleinbuchstaben, Ziffern, Punkt und Bindestrich, ohne https://',
-    distinct: 'App, Synchronisation und Anmeldung brauchen drei verschiedene Namen',
+    distinct: 'App, Synchronisation und Anmeldung brauchen verschiedene Namen',
     email: 'keine gültige E-Mail-Adresse',
     text: 'ohne " $ \\ `',
     textTofu: 'ohne \' " $ \\ ` (OpenTofu-Vorlage)',
     s3Tofu: 'Buchstaben, Ziffern, . _ - (OpenTofu-Vorlage)',
     httpsOnly: 'nur https:// (OpenTofu-Vorlage)',
-    version: 'Form x.y.z, z. B. 0.2.1',
+    version: 'Form x.y.z, z. B. 0.8.1',
     logo: 'https-Adresse auf .svg, .png, .webp oder .jpg',
     color: 'Farbe der Form #rrggbb',
     both: 'Vor- und Nachname gehören zusammen',
@@ -51,6 +57,12 @@
     age: 'Form age1… (62 Zeichen, aus age-keygen)',
     sshkey: 'ein öffentlicher Schlüssel wie ssh-ed25519 AAAA… name@rechner',
     cidr: 'Adressen mit Präfix, z. B. 203.0.113.7/32',
+    zone: 'geht in der Vorlage nur mit Zitadel; leer lassen und die Einträge selbst setzen',
+    firstLast: 'VORNAME NACHNAME',
+    cLink: 'Anmelde-Link der ersten Admin-Person',
+    cPw: 'Einmalpasswort der ersten Admin-Person',
+    cAdmin: 'erste Admin-Person anlegen',
+    cKey: 'in den Passwortmanager',
     smtppw: 'SMTP-Passwort: ',
     s3pw: 'S3 Secret Key: ',
     cloudinitErr: 'Die cloud-init-Vorlage ließ sich nicht laden. Sie liegt unter /cloud-init.yaml auf dieser Webseite; Seite neu laden und noch einmal versuchen.',
@@ -83,12 +95,14 @@
 
   function val(id) { var el = $(id); return el ? el.value.trim() : ''; }
   function route() { var r = form.querySelector('input[name="route"]:checked'); return r ? r.value : 'ssh'; }
+  // Zitadel ist seit 0.7.0 optional: Ohne Haken bleibt der Name der Anmeldung leer und --login entfällt
+  function zitadel() { return $('zitadel').checked; }
   function hosts() {
     var d = val('domain');
     return {
       app: val('app') || (d ? 'app.' + d : ''),
       sync: val('sync') || (d ? 'sync.' + d : ''),
-      login: val('login') || (d ? 'login.' + d : '')
+      login: zitadel() ? val('login') || (d ? 'login.' + d : '') : ''
     };
   }
   function cidrs() { return val('ssh_cidrs').split(/[\s,]+/).filter(Boolean); }
@@ -109,8 +123,8 @@
     var isText = function (v) { return !(tofu ? RE.badTofu : RE.bad).test(v); };
     var textMsg = tofu ? T.textTofu : T.text;
     need('domain', isHost, T.host);
-    ['app', 'sync', 'login'].forEach(function (k) { may(k, isHost, T.host); });
-    if (h.app && (h.app === h.sync || h.app === h.login || h.sync === h.login)) errs.push({ id: 'app', msg: T.distinct });
+    ['app', 'sync'].concat(zitadel() ? ['login'] : []).forEach(function (k) { may(k, isHost, T.host); });
+    if (h.app && (h.app === h.sync || h.app === h.login || (h.sync && h.sync === h.login))) errs.push({ id: 'app', msg: T.distinct });
     need('email', function (v) { return RE.email.test(v); }, T.email);
     need('club', isText, textMsg);
     may('version', function (v) { return RE.version.test(v); }, T.version);
@@ -146,6 +160,8 @@
       need('ssh_key', function (v) { return RE.sshkey.test(v); }, T.sshkey);
       if (cidrs().some(function (c) { return !RE.cidr.test(c); })) errs.push({ id: 'ssh_cidrs', msg: T.cidr });
       may('dns_zone', isHost, T.host);
+      // Die Vorlage legt je Name einen Eintrag an, mit leerem login_host einen ohne Namen
+      if (val('dns_zone') && !zitadel()) errs.push({ id: 'dns_zone', msg: T.zone });
     }
     return errs;
   }
@@ -161,7 +177,9 @@
 
   // Gemeinsame Angaben als Liste [Option, Wert] in der Reihenfolge von install.sh
   function options() {
-    var h = hosts(), o = [['--app', h.app], ['--sync', h.sync], ['--login', h.login], ['--email', val('email')], ['--club', val('club')]];
+    var h = hosts(), o = [['--app', h.app], ['--sync', h.sync]];
+    if (h.login) o.push(['--login', h.login]);
+    o.push(['--email', val('email')], ['--club', val('club')]);
     [['version', '--version'], ['logo', '--logo'], ['logo_light', '--logo-light'], ['primary', '--primary'], ['dark', '--dark'],
       ['accent', '--accent'], ['group_one', '--group-one'], ['group_other', '--group-other']].forEach(function (p) {
       if (val(p[0])) o.push([p[1], val(p[0])]);
@@ -248,6 +266,21 @@
     return lines.join('\n');
   }
 
+  // Erster Zugang und Backup-Schlüssel nach cloud-init: Der Link in clubforge-erste-anmeldung.txt gilt nur 15 Minuten,
+  // deshalb ohne Zitadel gleich einen neuen erzeugen
+  function credentials(ip) {
+    var ssh = 'ssh root@' + ip + ' ', admin = 'sudo -u clubforge /opt/clubforge/deploy/admin.sh ', files = [], out = [];
+    function line(cmd, note) { out.push(ssh + cmd + '     # ' + note); }
+    if (!val('admin_first')) line(admin + val('email') + ' ' + T.firstLast, T.cAdmin);
+    else {
+      files.push('/root/clubforge-erste-anmeldung.txt');
+      if (zitadel()) line('cat ' + files[0], T.cPw); else line(admin + '--link ' + val('email'), T.cLink);
+    }
+    if (!val('age')) { files.push('/root/clubforge-backup-key.txt'); line('cat /root/clubforge-backup-key.txt', T.cKey); }
+    if (files.length) out.push(ssh + 'rm ' + files.join(' '));
+    return out.join('\n');
+  }
+
   function set(id, text) { var el = $(id); if (el) el.textContent = text; }
   function show(id, on) { var el = $(id); if (el) el.hidden = !on; }
 
@@ -284,7 +317,12 @@
     show('outputs', errs.length === 0);
     if (errs.length) return;
 
-    var dig = ['app', 'sync', 'login'].map(function (k) { return 'dig +short ' + h[k]; }).join('\n');
+    show('nomail', !zitadel() && !val('smtp_host'));
+    document.querySelectorAll('[data-if]').forEach(function (el) { el.hidden = (el.dataset.if === 'zitadel') !== zitadel(); });
+    show('ssh-admin', !val('admin_first'));
+    set('o-ssh-admin', 'sudo -u clubforge /opt/clubforge/deploy/admin.sh ' + val('email') + ' ' + T.firstLast);
+    set('o-cred-console', credentials('<ipv4>')); set('o-cred-tofu', credentials('$(tofu output -raw ipv4)'));
+    var dig = ['app', 'sync', 'login'].filter(function (k) { return h[k]; }).map(function (k) { return 'dig +short ' + h[k]; }).join('\n');
     set('o-dig-console', dig); set('o-dig-tofu', dig);
     var sec = secretsBlock();
     show('ssh-secrets', !!sec); set('o-ssh-secrets', sec);
@@ -307,8 +345,12 @@
     try {
       var data = {};
       form.querySelectorAll('input, select, textarea').forEach(function (el) {
-        if (el.type === 'radio') { if (el.checked) data[el.name] = el.value; } else if (el.id) data[el.id] = el.value;
+        if (el.type === 'radio') { if (el.checked) data[el.name] = el.value; } else if (el.type === 'checkbox') data[el.id] = el.checked;
+        else if (el.id) data[el.id] = el.value;
       });
+      // Die vorgegebene Version nicht merken, sonst bliebe nach einem Release die alte stehen
+      if (data.version === current) data.version = '';
+      data.v = 2;
       localStorage.setItem(KEY, JSON.stringify(data));
     } catch (e) { /* ohne Speicher geht es auch */ }
   }
@@ -316,13 +358,16 @@
     try {
       var data = JSON.parse(localStorage.getItem(KEY) || 'null');
       if (!data) return;
+      if (!data.v) delete data.version;  // Stand vor 0.8.1: womöglich nur die damalige Vorgabe
       Object.keys(data).forEach(function (k) {
         if (k === 'route') { var r = form.querySelector('input[name="route"][value="' + data[k] + '"]'); if (r) r.checked = true; }
+        else if ($(k) && $(k).type === 'checkbox') $(k).checked = !!data[k];
         else if ($(k)) $(k).value = data[k];
       });
     } catch (e) { /* ohne Speicher geht es auch */ }
   }
 
+  var current = '';
   load();
   form.addEventListener('input', function (ev) { if (ev.target.id) ev.target.dataset.touched = '1'; render(); save(); });
   form.addEventListener('change', function () { render(); save(); });
@@ -336,7 +381,6 @@
 
   // Vorgabe für die Version: die aktuelle aus version.json (wie version.js), nur wenn das Feld leer ist
   var base = (document.currentScript && document.currentScript.src || '').replace(/einrichten\/[^/]*$/, '');
-  var current = '';
   function fillVersion() { if (current && !val('version')) $('version').value = current; }
   fetch(base + 'version.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (v) {
     if (v && RE.version.test(v.version)) { current = v.version; fillVersion(); render(); }

@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="clubforge">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Run clubforge yourself">
-<meta property="og:description" content="A small server, three DNS names, one command: requirements, cost, install, backups, and updates.">
+<meta property="og:description" content="A small server, two DNS names, mail access, one command: requirements, cost, install, backups, and updates.">
 <meta property="og:image" content="https://karlsruher-lemminge.github.io/clubforge-site/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -51,7 +51,7 @@
   <div class="wrap">
     <div>
       <h1>Operations: <em>your server</em> in one evening</h1>
-      <p class="lead">A small server, three DNS names, one command: with the club name, logo, and colors, and the first admin at the end. The certificate comes from Let’s Encrypt automatically, backups are encrypted, and security updates run on their own.</p>
+      <p class="lead">A small server, two DNS names, mail access, one command: with the club name, logo, and colors, and the first admin at the end. The certificate comes from Let’s Encrypt automatically, backups are encrypted, and security updates run on their own.</p>
       <div class="btn-row">
         <a class="btn" href="../einrichten/">To the setup assistant</a>
         <a class="btn ghost" href="../anleitung/">To the guide</a>
@@ -61,15 +61,16 @@
 curl -fsSLO https://karlsruher-lemminge.github.io/clubforge-site/install.sh
 curl -fsSL https://karlsruher-lemminge.github.io/clubforge-site/install.sh.sha256
 sha256sum install.sh   <span class="c"># compare the two checksums</span>
-sudo bash install.sh \
-  --app app.mein-verein.example \
-  --sync sync.mein-verein.example \
-  --login login.mein-verein.example \
-  --email vorstand@mein-verein.example \
-  --club "Mein Verein" --version 0.4.0 \
-  --logo https://mein-verein.example/logo-weiss.svg \
+read -rsp 'SMTP password: ' CF_SMTP_PASSWORD; echo; export CF_SMTP_PASSWORD
+sudo --preserve-env=CF_SMTP_PASSWORD bash install.sh \
+  --app app.your-club.example \
+  --sync sync.your-club.example \
+  --email board@your-club.example \
+  --club "Your Club" --version 0.8.1 \
+  --logo https://your-club.example/logo-white.svg \
   --primary '#117733' --dark '#0a2a14' \
-  --admin-first Vera --admin-last Vorstand</pre>
+  --smtp-host smtp.example.org --smtp-user noreply@your-club.example \
+  --admin-first Vera --admin-last Board</pre>
   </div>
 </section>
 
@@ -77,13 +78,13 @@ sudo bash install.sh \
   <div class="wrap">
     <div class="sec-head">
       <h2>The steps</h2>
-      <p class="lead">Five steps. The server pulls a finished image and builds nothing; the first start (certificate, login service) takes a few minutes.</p>
+      <p class="lead">Five steps. The server pulls a finished image and builds nothing; the first start (certificate, sync) takes a few minutes.</p>
     </div>
     <ol class="roadmap">
       <li class="done"><small>1</small><strong>Rent a server</strong><span>4 GB of memory. At Hetzner from about 5 € a month. For clubs in the EU, pick a location there. Clubs whose members are in the US can use Ashburn or Hillsboro (AMD cloud only; CAX11 is not available).</span></li>
-      <li class="done"><small>2</small><strong>Set three names</strong><span><code>app.</code>, <code>sync.</code>, and <code>login.</code> on your domain point at the server’s IP address.</span></li>
+      <li class="done"><small>2</small><strong>Set two names</strong><span><code>app.</code> and <code>sync.</code> on your domain point at the server’s IP address.</span></li>
       <li class="done"><small>3</small><strong>Install</strong><span>Installer over SSH, cloud-init, or an OpenTofu template for Hetzner, AWS, or Google Cloud.</span></li>
-      <li class="done"><small>4</small><strong>Create the first person</strong><span><code>admin.sh</code> creates the member and the login. The one-time password is changed at the first login.</span></li>
+      <li class="done"><small>4</small><strong>Sign in the first person</strong><span>The installer prints a sign-in link for the first admin, valid for 15 minutes. After that, the link comes by email.</span></li>
       <li class="done"><small>5</small><strong>Save the backup key</strong><span>Into the club’s password manager, for two people. Without it, backups cannot be read.</span></li>
     </ol>
   </div>
@@ -96,12 +97,14 @@ sudo bash install.sh \
     </div>
     <div class="grid">
       <div class="card"><h3>A server</h3><p>Linux (Debian 12/13 or Ubuntu 24.04), x86_64 or arm64, at least 2 vCPU and 4 GB RAM, 40 GB disk, a fixed IPv4 address.</p></div>
-      <div class="card"><h3>A domain</h3><p>You need to be able to set three records. The names are yours to choose and can be changed later; everyone then signs in again.</p></div>
+      <div class="card"><h3>A domain</h3><p>You need to be able to set two records, three with Zitadel. The names are yours to choose and can be changed later; everyone then signs in again.</p></div>
       <div class="card"><h3>Open ports</h3><p>22 (SSH), 80, and 443. Port 80 is what Let’s Encrypt uses to check the certificate.</p></div>
-      <div class="card"><h3>Mail <span class="opt">optional</span></h3><p>An SMTP account for email notifications. Without it, the app and push still work.</p></div>
+      <div class="card"><h3>Mail access</h3><p>SMTP at your mail provider, for the sign-in link and for notifications. Without it, you need another sign-in method, such as Google or Microsoft.</p></div>
       <div class="card"><h3>Storage for copies <span class="opt">optional</span></h3><p>S3-compatible object storage (Hetzner, AWS, Google) for backup copies off the server.</p></div>
       <div class="card"><h3>Storage for attachments <span class="opt">optional</span></h3><p>A separate S3 bucket for photos, files, and GPX tracks, for example Hetzner Object Storage. Without it everything still runs, just without attachments. PDF previews are rendered by an isolated service with no network, on your server.</p></div>
       <div class="card"><h3>Room for maps <span class="opt">optional</span></h3><p>The map tiles for your region sit on the server: Baden-Württemberg about 1&nbsp;GB, all of Germany about 7.4&nbsp;GB. One command downloads them, and updates leave them alone; without them the app shows tracks as a line.</p></div>
+      <div class="card"><h3>Your own sign-in service <span class="opt">optional</span></h3><p>Zitadel for accounts with a password or passkey, as one more service on the server with a third name. A service you already have (Authentik, Keycloak) is connected in the admin area.</p></div>
+      <div class="card"><h3>Videos in chats <span class="opt">optional</span></h3><p>A service on your server converts them, set up with one command. Needs the storage for attachments, and up to two cores and 2&nbsp;GB of memory while converting.</p></div>
       <div class="card"><h3>Search by meaning <span class="opt">optional</span></h3><p>A small language model on the server (about 130&nbsp;MB, about 550&nbsp;MB of memory while catching up), set up with one command. No text goes to third parties; without it, search finds by words.</p></div>
       <div class="card"><h3>Member list <span class="opt">optional</span></h3><p>An API key for easyVerein, or a CSV file. Without one, you add members by hand.</p></div>
       <div class="card"><h3>A password manager</h3><p>For the backup key and the <code>.env</code>, with access for two people.</p></div>
@@ -131,10 +134,10 @@ sudo bash install.sh \
       <p class="lead">Tested on real hardware, not only described.</p>
     </div>
     <div class="grid">
-      <div class="card"><h3>Hetzner CAX11, 14 Oct 2026</h3><p>2 vCPU arm64, 4 GB RAM, Ubuntu 24.04, Falkenstein, with the OpenTofu template and image 0.1.1 from Docker Hub. From <code>tofu apply</code> to a green check, about 2.5 minutes, real Let’s Encrypt certificates for all three names, no manual steps on the server.</p></div>
+      <div class="card"><h3>Hetzner CAX11, 14 Oct 2026</h3><p>2 vCPU arm64, 4 GB RAM, Ubuntu 24.04, Falkenstein, with the OpenTofu template and image 0.1.1 from Docker Hub. From <code>tofu apply</code> to a green check, about 2.5 minutes, real Let’s Encrypt certificates for all names (three at the time, with Zitadel), no manual steps on the server.</p></div>
       <div class="card"><h3>Backup and restore test</h3><p>Encrypted backup under 1 MB for a fresh club; the restore test passed in a throwaway container.</p></div>
       <div class="card"><h3>While running</h3><p>About 1.3 of 3.8 GB of memory and 16% of a 40 GB disk in use.</p></div>
-      <div class="card"><h3>Your own look</h3><p>Tested with a fictional club: name, logos by URL, colors, and a custom word for groups came along with the install; the web app and the login page followed the club, and the first admin was there at once.</p></div>
+      <div class="card"><h3>Your own look</h3><p>Tested with a fictional club: name, logos by URL, colors, and a custom word for groups came along with the install; the web app and the login page (Zitadel at the time) followed the club, and the first admin was there at once.</p></div>
     </div>
   </div>
 </section>
@@ -149,7 +152,8 @@ sudo bash install.sh \
       <div class="card"><h3>Updates</h3><p>System security updates run automatically. New clubforge versions with <code>update.sh</code>: backup, pull the new image, migration, check, way back. If you want, it announces the maintenance in the app beforehand; settings and map tiles stay.</p></div>
       <div class="card"><h3>Monitoring</h3><p><code>check.sh</code> checks DNS, the certificate, every endpoint, and the latest backup. Plus an external check and a backup heartbeat.</p></div>
       <div class="card"><h3>Privacy</h3><p>A data processing agreement with the host, a server location in the EU when the club needs the GDPR, encrypted backups. Deletion requests and data exports come through the app; the server applies the periods itself. Admins maintain the details for the privacy page in admin. The guide has the checklist. US locations are a choice, not “GDPR by default”.</p></div>
-      <div class="card"><h3>Settings in the club</h3><p>Admins look after features, words, logo, colors, and fonts, the code of conduct, info pages, and privacy and imprint details in the app’s admin area, without touching the server.</p></div>
+      <div class="card"><h3>When something is stuck</h3><p>Members send problem reports from the app to the club admins; before sending, they see exactly what goes along. Admin › System shows which app versions are in use, without names.</p></div>
+      <div class="card"><h3>Settings in the club</h3><p>Admins look after features, sign-in methods, words, logo, colors, and fonts, the code of conduct, info pages, and privacy and imprint details in the app’s admin area, without touching the server.</p></div>
     </div>
     <div class="btn-row">
       <a class="btn" href="../anleitung/">Step by step: the installation guide</a>
@@ -168,11 +172,8 @@ sudo bash install.sh \
         <table>
           <thead><tr><th scope="col">Server version</th><th scope="col">Web app</th><th scope="col">Requires at least app</th></tr></thead>
           <tbody>
-            <tr><td>0.4.0</td><td>0.4.0, served by your own server</td><td>0.1.0</td></tr>
-            <tr><td>0.3.0</td><td>0.3.0, served by your own server</td><td>0.1.0</td></tr>
-            <tr><td>0.2.1 to 0.2.4</td><td>the same version, served by your own server</td><td>0.1.0</td></tr>
-            <tr><td>0.2.0</td><td>0.2.0, served by your own server</td><td>0.1.0</td></tr>
-            <tr><td>0.1.0, 0.1.1</td><td>the same version, served by your own server</td><td>0.1.0</td></tr>
+            <tr><td>0.7.0 to 0.8.1</td><td>the same version, served by your own server</td><td>0.7.0 (new sign-in)</td></tr>
+            <tr><td>0.1.0 to 0.6.1</td><td>the same version, served by your own server</td><td>0.1.0</td></tr>
           </tbody>
         </table>
       </div>
@@ -195,9 +196,9 @@ sudo bash install.sh \
     <figure>
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../../img/architektur-dunkel.svg">
-        <img class="arch" src="../../img/architektur-hell.svg" width="1300" height="570" alt="Architecture: the Expo app, with a local SQLite database, talks through Caddy to the FastAPI API, PowerSync, and Zitadel; the worker and PostgreSQL sit on the club server. Mail, web push, and later a push gateway are external services." loading="lazy" decoding="async">
+        <img class="arch" src="../../img/architektur-hell.svg" width="1300" height="570" alt="Architecture: the Expo app, with a local SQLite database, talks through Caddy to the FastAPI API and PowerSync, and optionally Zitadel; the worker and PostgreSQL sit on the club server. Mail, web push, and the push gateway are external services." loading="lazy" decoding="async">
       </picture>
-      <figcaption>Device, club server, and external services. Dashed: comes later.</figcaption>
+      <figcaption>Device, club server, and external services. Zitadel has been optional since 0.7.0. Dashed: the project’s push gateway for the apps, in use only once the store apps are out.</figcaption>
     </figure>
   </div>
 </section>

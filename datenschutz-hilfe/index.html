@@ -57,8 +57,9 @@
 
     <h2>Was schon da ist</h2>
     <ul>
-      <li><strong>Datenschutzseite in der App.</strong> Der Server liefert unter <code>/datenschutz</code> einen neutralen Standardtext mit Verantwortlichem, Zwecken, Rechtsgrundlagen, Empfängern, Fristen und Rechten. Die App verlinkt ihn unter „Ich“ und auf der Anmeldeseite. Kontakt und Anschrift des Vereins trägt die Server-Betreuung ein; Angaben in eckigen Klammern (etwa der Hoster) ergänzt der Verein. Alternativ leitet die Seite auf eine eigene Datenschutzerklärung des Vereins weiter.</li>
+      <li><strong>Datenschutzseite in der App.</strong> Der Server liefert unter <code>/datenschutz</code> einen neutralen Standardtext mit Verantwortlichem, Zwecken, Rechtsgrundlagen, Empfängern, Fristen und Rechten. Die App verlinkt ihn unter „Ich“ und auf der Anmeldeseite. Anschrift, Kontakt, Hosting-Anbieter und eigene Ergänzungen tragen Vereins-Admins unter Verwaltung › Datenschutz und Impressum ein. Alternativ leitet die Seite auf eine eigene Datenschutzerklärung des Vereins weiter.</li>
       <li><strong>Seite „Konto und Daten löschen“</strong> unter <code>/konto-loeschen</code>, öffentlich und ohne Anmeldung.</li>
+      <li><strong>App-Konto selbst löschen</strong>: Jedes Mitglied kann das in der App tun und trotzdem im Verein bleiben.</li>
       <li><strong>Auskunft</strong>: Jedes Mitglied lädt seine Daten in der App selbst herunter (Ich › Meine Daten herunterladen).</li>
     </ul>
     <p>Die Bausteine unten helfen, wenn ihr eine eigene Datenschutzerklärung schreibt oder die Standardseite ergänzt.</p>
@@ -83,7 +84,9 @@
           <tr><td>Termine, Zusagen, Mitfahrten, Nachrichten, Umfragen, Neuigkeiten</td><td>Training und Vereinsleben organisieren</td><td>Mitgliedschaft (Art. 6 Abs. 1 lit. b DSGVO)</td></tr>
           <tr><td>Freiwillige Profilangaben (z. B. Telefon, Geburtstag)</td><td>Austausch unter Mitgliedern</td><td>Einwilligung je Feld, jederzeit widerrufbar (Art. 6 Abs. 1 lit. a DSGVO)</td></tr>
           <tr><td>Push-Benachrichtigungen</td><td>Hinweise aufs Gerät</td><td>Einwilligung über die Berechtigung des Geräts</td></tr>
-          <tr><td>Sitzungen, Geräte, Protokoll von Verwaltungsaktionen</td><td>Sicherheit und Nachvollziehbarkeit</td><td>Berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO)</td></tr>
+          <tr><td>Sitzungen, Geräte (App-Version, Plattform, Hauptversion des Betriebssystems), Protokoll von Verwaltungsaktionen</td><td>Sicherheit, Nachvollziehbarkeit, Planung von Aktualisierungen</td><td>Berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO)</td></tr>
+          <tr><td>Fehlerberichte, die ein Mitglied über „Fehler melden“ selbst sendet</td><td>Fehler finden und beheben</td><td>Berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO)</td></tr>
+          <tr><td>Anwesenheit bei Terminen (nur mit eingeschaltetem Modul)</td><td>[z. B. Nachweis von Trainingsstunden, Aufsicht]</td><td>[vom Verein festzulegen]</td></tr>
           <tr><td>Namen von Gästen, die ein Mitglied zu einem Termin anmeldet</td><td>Teilnehmerliste des Termins</td><td>[vom Verein festzulegen]</td></tr>
         </tbody>
       </table>
@@ -124,9 +127,25 @@
       <p><strong>Anbindungen.</strong> Werkzeuge des Vereins, etwa [Hallenbelegung], lesen über eine Schnittstelle Termine und von Mitgliedern nur die Profilangaben, die für alle Mitglieder freigegeben sind, und zeigen eigene Daten in der App an. Private Gruppen sehen sie nicht. Betrieben werden sie von [Verein bzw. Dienstleister].</p>
     </div>
 
+    <div class="template">
+      <p><strong>Linkvorschau</strong> (ab Werk an). Teilst du im Chat einen Link, auch in einer Direktnachricht, ruft unser Server die Seite ab, um Titel und Bild anzuzeigen. Der Anbieter der Seite erfährt dabei nicht, wer den Link geteilt hat.</p>
+    </div>
+    <div class="template">
+      <p><strong>Videos im Chat.</strong> Videos wandelt der Server des Vereins um, kein fremder Dienst. Aufnahmeort, Zeit und Gerät fallen dabei weg; die hochgeladene Datei wird danach gelöscht.</p>
+    </div>
+    <div class="template">
+      <p><strong>Anwesenheit.</strong> Verantwortliche eines Termins halten fest, wer da war, für [Zweck, z. B. den Nachweis von Trainingsstunden]. Das sehen sie, die Vereins-Admins und die Person selbst. Die Einträge werden 24 Monate nach dem Termin gelöscht; es bleibt eine Zahl ohne Namen.</p>
+    </div>
+    <div class="template">
+      <p><strong>Anmeldung mit Google, Microsoft oder [eigener Dienst].</strong> Wer sich so anmeldet, wird zu diesem Anbieter weitergeleitet; der Anbieter erfährt von der Anmeldung. Gespeichert werden seine Kennung für das Konto, die Adresse dort und die letzte Nutzung. Die Verknüpfung lässt sich in der App lösen.</p>
+    </div>
+    <div class="template">
+      <p><strong>Plugins.</strong> [Name des Plugins] verarbeitet [Daten] für [Zweck], betrieben von [Verein bzw. Dienstleister]. Es liest, was der Verein freigegeben hat: [z. B. Termine, Mitgliederliste mit den für alle sichtbaren Profilangaben]. [Für weitere persönliche Daten fragt die App jede Person; diese Zustimmung lässt sich unter Ich › Plugins widerrufen.] Was ein Plugin lesen darf, kann es auch an [Empfänger] weitergeben.</p>
+    </div>
+
     <h3>Speicherdauer und Rechte</h3>
     <div class="template">
-      <p><strong>Wie lange.</strong> Nach dem Austritt wird der Zugang sofort gesperrt und die Person nach 30 Tagen anonymisiert. Nachrichten bleiben ohne Namen erhalten, auf Wunsch auch ohne Inhalt. Weitere Fristen: Glocke 90 Tage, gelöschte Nachrichten 30 Tage, Zusagen 24 Monate nach dem Termin (danach nur noch Zählungen), Gästenamen 3 Monate nach dem Termin, Meldungen 12 Monate nach Abschluss, Protokoll der Verwaltung 2 Jahre, Sitzungen 90 Tage nach Ablauf, Datensicherungen 30 Tage.</p>
+      <p><strong>Wie lange.</strong> Nach dem Austritt wird der Zugang sofort gesperrt und die Person nach 30 Tagen anonymisiert. Wer nur das eigene App-Konto löscht, kann es 30 Tage lang zurückholen und wird dann ebenso anonymisiert. Nachrichten bleiben ohne Namen erhalten, auf Wunsch auch ohne Inhalt. Weitere Fristen: Glocke 90 Tage, gelöschte Nachrichten 30 Tage, Zusagen 24 Monate nach dem Termin (danach nur noch Zählungen), Gästenamen 3 Monate nach dem Termin, Meldungen 12 Monate nach Abschluss, Protokoll der Ereignisse 13 Monate, Protokoll der Verwaltung 2 Jahre, Sitzungen 90 Tage nach Ablauf, Fehlerberichte 90 Tage, Datensicherungen 30 Tage.</p>
       <p><strong>Deine Rechte.</strong> Auskunft und Datenübertragbarkeit: in der App unter Ich › Meine Daten herunterladen. Berichtigung: Profilangaben selbst in der App, Name und Adresse über die Mitgliederverwaltung. Löschung: in der App unter Ich › Konto und Daten löschen oder beim Verein. Widerruf: Freigaben und Benachrichtigungen jederzeit in der App unter „Ich“. Beschwerde bei einer Aufsichtsbehörde für den Datenschutz, z. B. der des Bundeslandes, in dem der Verein seinen Sitz hat.</p>
     </div>
 
@@ -139,9 +158,9 @@
           <tr><th scope="row">Verantwortlich</th><td>[Vereinsname, Anschrift, vertretungsberechtigter Vorstand]; Datenschutzbeauftragte(r): [falls vorhanden]</td></tr>
           <tr><th scope="row">Zwecke</th><td>Organisation von Training und Vereinsleben: Termine und Zusagen, Gruppen, Nachrichten, Mitfahrten, Umfragen, Neuigkeiten, Mitgliederverzeichnis, Benachrichtigungen; Sicherheit und Nachvollziehbarkeit des Betriebs</td></tr>
           <tr><th scope="row">Betroffene Personen</th><td>Mitglieder, ehemalige Mitglieder (bis zur Anonymisierung), von Mitgliedern angemeldete Gäste (nur Name und Notiz)</td></tr>
-          <tr><th scope="row">Datenkategorien</th><td>Stammdaten aus der Mitgliederverwaltung (Name, E-Mail-Adressen, Status, Eintrittsjahr, Abteilungen); freiwillige Profilangaben; Termine, Zusagen, Mitfahrten; Nachrichten, Umfragen, Neuigkeiten, Anhänge; Einstellungen; Geräte- und Push-Adressen; Sitzungen; Protokoll der Verwaltung und Moderation</td></tr>
+          <tr><th scope="row">Datenkategorien</th><td>Stammdaten aus der Mitgliederverwaltung (Name, E-Mail-Adressen, Status, Eintrittsjahr, Abteilungen); freiwillige Profilangaben; Termine, Zusagen, Mitfahrten; Nachrichten, Umfragen, Neuigkeiten, Anhänge; Einstellungen; Geräte- und Push-Adressen; Sitzungen und Anmeldewege; Fehlerberichte; [Anwesenheit]; Protokoll der Verwaltung und Moderation</td></tr>
           <tr><th scope="row">Rechtsgrundlagen</th><td>Art. 6 Abs. 1 lit. b (Mitgliedschaft), lit. a (freiwillige Profilangaben, Push), lit. f (Sicherheit, Protokoll) DSGVO</td></tr>
-          <tr><th scope="row">Empfänger</th><td>Hosting-Anbieter [Name] (Auftragsverarbeitung); Mailanbieter [Name]; [Speicheranbieter für Anhänge und Sicherungskopien]; Push-Dienste von Apple, Google, Mozilla (Geräteadresse und Kurztext); [Google Workspace, falls Google-Kalender genutzt]; [Betreiber von Anbindungen]</td></tr>
+          <tr><th scope="row">Empfänger</th><td>Hosting-Anbieter [Name] (Auftragsverarbeitung); Mailanbieter [Name]; [Speicheranbieter für Anhänge und Sicherungskopien]; Push-Dienste von Apple, Google, Mozilla (Geräteadresse und Kurztext); [Google, Microsoft oder anderer Anmeldedienst, falls eingeschaltet]; [Google Workspace, falls Google-Kalender genutzt]; [Betreiber von Anbindungen und Plugins]</td></tr>
           <tr><th scope="row">Drittländer</th><td>[Serverstandort, z. B. Deutschland]. [Bei US-Anbietern: Grundlage der Übermittlung, z. B. Standardvertragsklauseln.] Push-Dienste der Plattformen: [prüfen und eintragen]</td></tr>
           <tr><th scope="row">Löschfristen</th><td>siehe <a href="#fristen">Übersicht unten</a>; der Server setzt sie selbst um</td></tr>
           <tr><th scope="row">Technische und organisatorische Maßnahmen</th><td>Verschlüsselte Übertragung (HTTPS mit HSTS); Rechte prüft der Server bei jedem Zugriff; tägliche verschlüsselte Datensicherung, Schlüssel nicht auf dem Server, aufbewahrt bei zwei Personen; Server-Zugang nur per SSH-Schlüssel und für wenige benannte Personen; Firewall; automatische Sicherheitsupdates; Protokoll der Verwaltungs- und Moderationsaktionen; Wiederherstellung regelmäßig getestet [Protokoll ablegen]. [Datenträgerverschlüsselung des Servers: richtet der Installer nicht ein; beim Anbieter bzw. von Hand ergänzen und hier eintragen.]</td></tr>
@@ -157,7 +176,9 @@
         <tbody>
           <tr><td>Zugang nach dem Austritt (Anmeldung, Push, Kalender-Abo)</td><td>endet sofort</td></tr>
           <tr><td>Ehemalige Mitglieder</td><td>30 Tage nach dem Austritt anonymisiert: aus der Person wird „Ehemaliges Mitglied“; Profil, Adressen, Einstellungen, Gruppen, künftige Zusagen und Mitfahrten, Geräte und Anmeldekonto sind weg. Nachrichten bleiben ohne Namen, auf Wunsch ohne Inhalt. Wer innerhalb der 30 Tage wieder eintritt, verliert nichts.</td></tr>
+          <tr><td>Selbst gelöschte App-Konten (die Person bleibt im Verein)</td><td>Zugang endet sofort, 30 Tage wiederherstellbar, dann anonymisiert wie oben. Ein Prüfwert ohne Namen verhindert, dass der Abgleich die Person neu anlegt; er bleibt, bis sie zurückkehrt oder 30 Tage in der Mitgliederverwaltung fehlt. Ohne Mitgliederquelle bleibt er unbefristet.</td></tr>
           <tr><td>Zusagen</td><td>24 Monate nach dem Termin; danach bleiben nur Zahlen, ohne Namen</td></tr>
+          <tr><td>Anwesenheit (nur mit eingeschaltetem Modul)</td><td>24 Monate nach dem Termin; danach bleibt eine Zahl, ohne Namen</td></tr>
           <tr><td>Namen von Gästen</td><td>3 Monate nach dem Termin</td></tr>
           <tr><td>Gelöschte Nachrichten</td><td>der Text wird noch 30 Tage vorgehalten, dann gelöscht</td></tr>
           <tr><td>Frühere Fassungen bearbeiteter Nachrichten</td><td>nur für Prüfende einer Meldung lesbar; gelöscht mit der Nachricht, bei gelöschten Nachrichten nach 30 Tagen</td></tr>
@@ -169,6 +190,12 @@
           <tr><td>Protokoll der Verwaltung</td><td>2 Jahre</td></tr>
           <tr><td>Protokoll der Ereignisse (Grundlage für Benachrichtigungen und Anbindungen)</td><td>13 Monate, sobald es verarbeitet ist</td></tr>
           <tr><td>Löschanfragen</td><td>2 Jahre nach Erledigung (als Nachweis)</td></tr>
+          <tr><td>Anmelde-Links und -Codes</td><td>15 Minuten gültig, einen Tag nach Ablauf gelöscht</td></tr>
+          <tr><td>Verknüpfte Anmeldekonten (z. B. Google)</td><td>bis die Person die Verknüpfung löst oder anonymisiert wird</td></tr>
+          <tr><td>Fehlerberichte</td><td>90 Tage</td></tr>
+          <tr><td>Linkvorschau</td><td>mit der Nachricht</td></tr>
+          <tr><td>Protokoll der Änderungen aus der App (wer wann welche Art von Änderung geschickt hat)</td><td>180 Tage, die Antwort des Servers 30 Tage</td></tr>
+          <tr><td>Zustimmungen zu Plugins und deren Daten zur Person</td><td>bis zum Widerruf bzw. bis das Plugin entfernt oder die Person anonymisiert wird; was der Dienst eines Plugins selbst speichert, muss er löschen</td></tr>
           <tr><td>Datenexporte</td><td>Download 48 Stunden abrufbar, der Eintrag 30 Tage</td></tr>
           <tr><td>Abgleich mit der Mitgliederverwaltung</td><td>hochgeladene CSV-Datei 7 Tage, Berichte 1 Jahr</td></tr>
           <tr><td>Daten von Anbindungen</td><td>nach dem Löschen sofort weg von den Geräten, endgültig nach 30 Tagen</td></tr>
@@ -178,7 +205,6 @@
         </tbody>
       </table>
     </div>
-    <p><strong>Noch ohne feste Frist</strong> ist das interne Protokoll der Ereignisse und Befehle des Servers. Das steht so auch in den bekannten Einschränkungen der aktuellen Version; nehmt es bis dahin in eure Hinweise auf.</p>
     <p><strong>Löschanfrage im Ablauf:</strong> Ein Mitglied stellt sie in der App, die Vereins-Admins bekommen Bescheid. Sie tragen die Person in der Mitgliederverwaltung aus und markieren die Anfrage als erledigt; der Zugang endet mit dem nächsten Abgleich, 30 Tage später anonymisiert der Server von selbst.</p>
   </div>
 </section>

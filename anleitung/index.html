@@ -58,35 +58,36 @@
   <div class="wrap prose">
 <div class="callout">
 <p><strong>Zwei Wege:</strong> Auf einem schon gemieteten Server installiert ihr per SSH (Schritte 2 bis 4). Bei Hetzner Cloud kann stattdessen eine <a href="#hetzner">OpenTofu-Vorlage</a> Server, Firewall und DNS gleich mit anlegen. Danach geht es für beide mit Schritt 5 weiter. Die Befehle mit euren Angaben stellt der <a href="../einrichten/">Einrichtungs-Assistent</a> zusammen.</p>
-<p>Die Beispiele nutzen die Namen <code>app.</code>, <code>sync.</code> und <code>login.mein-verein.example</code>. Setzt überall eure eigenen Namen ein. Was ihr an Server, Domain und Diensten braucht und was es kostet, steht auf der Seite <a href="../betrieb/#voraussetzungen">Betrieb</a>.</p>
+<p>Die Beispiele nutzen die Namen <code>app.mein-verein.example</code> und <code>sync.mein-verein.example</code>. Setzt überall eure eigenen Namen ein. Was ihr an Server, Domain und Diensten braucht und was es kostet, steht auf der Seite <a href="../betrieb/#voraussetzungen">Betrieb</a>.</p>
 </div>
 
 <h2 id="vorbereiten">1. Vorbereiten</h2>
 <p>Ein frischer Server mit Debian 12/13 oder Ubuntu 24.04 (x86_64 oder arm64), mindestens 2 vCPU, 4 GB Arbeitsspeicher und 40 GB Platte, mit fester IPv4-Adresse und Standort in der EU. Bei Hetzner reicht ein CAX11 oder CX22. Den Vertrag zur Auftragsverarbeitung schließt ihr in der Konsole des Anbieters ab.</p>
 <p>Vorher im Verein entscheiden:</p>
 <ul>
-<li><strong>Die drei Namen.</strong> Ein Wechsel nach der Installation geht ohne Datenverlust, meldet aber alle Geräte ab, und installierte Apps brauchen eine Weiterleitung vom alten Namen.</li>
+<li><strong>Die zwei Namen</strong> für App und Synchronisation. Ein Wechsel nach der Installation geht ohne Datenverlust, meldet aber alle Geräte ab, und installierte Apps brauchen eine Weiterleitung vom alten Namen.</li>
+<li><strong>Wie sich Mitglieder anmelden.</strong> Ab Werk mit einem Link oder Code aus einer Mail; dafür braucht der Server einen Mailzugang (SMTP). Google, Microsoft oder einen eigenen Anmeldedienst (Authentik, Keycloak) richten Admins danach in der Verwaltung ein. Wer eigene Konten mit Passwort oder Passkey will, installiert Zitadel mit; das braucht einen dritten Namen, etwa <code>login.mein-verein.example</code>.</li>
 <li><strong>Wer den Server betreut</strong> (SSH-Zugang) und <strong>wer den Backup-Schlüssel hat</strong>: zwei Personen, über einen gemeinsamen Passwortmanager.</li>
 <li><strong>Die Vereinsmarke</strong>: Name, Logo als SVG oder PNG unter einer https-Adresse, zwei bis drei Farben (<code>#rrggbb</code>) und auf Wunsch ein eigener Begriff für Gruppen. Alles lässt sich später in der App ändern.</li>
-<li><strong>Die Version.</strong> Für den Vereinsbetrieb eine feste Version wählen, aktuell <code>0.4.0</code>. Was sich je Version ändert, steht unter <a href="../versionen/">Versionen</a>.</li>
+<li><strong>Die Version.</strong> Für den Vereinsbetrieb eine feste Version wählen, aktuell <code>0.8.1</code>. Was sich je Version ändert, steht unter <a href="../versionen/">Versionen</a>.</li>
 </ul>
 
 <h2 id="dns">2. DNS-Einträge setzen</h2>
-<p>Bei der Domain des Vereins drei A-Einträge setzen, alle auf die IPv4-Adresse des Servers, während der Einrichtung mit TTL 300:</p>
+<p>Bei der Domain des Vereins zwei A-Einträge setzen, beide auf die IPv4-Adresse des Servers, während der Einrichtung mit TTL 300:</p>
 <div class="table-wrap">
 <table>
 <thead><tr><th scope="col">Name (Typ A)</th><th scope="col">Inhalt</th></tr></thead>
 <tbody>
 <tr><td><code>app.mein-verein.example</code></td><td>Web-App und API</td></tr>
 <tr><td><code>sync.mein-verein.example</code></td><td>Synchronisation</td></tr>
-<tr><td><code>login.mein-verein.example</code></td><td>Anmeldung</td></tr>
+<tr><td><code>login.mein-verein.example</code></td><td>nur mit Zitadel</td></tr>
 </tbody>
 </table>
 </div>
 <p>Vom eigenen Rechner prüfen; jede Zeile muss die IP des Servers zeigen (neue Einträge brauchen einige Minuten, selten bis zu einer Stunde):</p>
 <pre>dig +short app.mein-verein.example
 dig +short sync.mein-verein.example
-dig +short login.mein-verein.example</pre>
+dig +short login.mein-verein.example     <span class="c"># nur mit Zitadel</span></pre>
 <ul>
 <li><strong>Keinen AAAA-Eintrag</strong> setzen, solange ihr nicht sicher seid. Let's Encrypt prüft bevorzugt über IPv6; zeigt der Eintrag ins Leere, kommt kein Zertifikat. Alles funktioniert über IPv4.</li>
 <li>Ein <strong>CAA-Eintrag</strong> auf der Domain muss Let's Encrypt erlauben (<code>0 issue "letsencrypt.org"</code>), falls es einen gibt.</li>
@@ -102,16 +103,19 @@ less install.sh          <span class="c"># wer will: lesen, es ist ein Shell-Skr
 <p>Die Prüfsumme erkennt Übertragungsfehler, schützt aber nicht vor einer manipulierten Webseite. Wer mehr Sicherheit will, liest das Skript oder vergleicht mit der Prüfsumme am Release. Der Server baut nichts und braucht kein Git: Der Installer zieht ein fertiges Image (<code>docker.io/clubforgeapp/clubforge</code>, alternativ <code>ghcr.io/karlsruher-lemminge/clubforge</code>).</p>
 
 <h2 id="installieren">4. Installieren</h2>
-<p>Ein Befehl richtet alles ein, gleich mit Vereinsmarke und erster Admin-Person. Mit <code>--dry-run</code> davor zeigt er nur, was er tun würde:</p>
-<pre>sudo bash install.sh \
+<p>Zuerst das SMTP-Passwort verdeckt eingeben, damit es nicht in der Befehlszeile steht:</p>
+<pre>read -rsp 'SMTP-Passwort: ' CF_SMTP_PASSWORD; echo; export CF_SMTP_PASSWORD</pre>
+<p>Dann richtet ein Befehl alles ein, gleich mit Vereinsmarke und erster Admin-Person. Mit <code>--dry-run</code> davor zeigt er nur, was er tun würde:</p>
+<pre>sudo --preserve-env=CF_SMTP_PASSWORD bash install.sh \
   --app app.mein-verein.example \
   --sync sync.mein-verein.example \
-  --login login.mein-verein.example \
   --email vorstand@mein-verein.example \
-  --club "Mein Verein" --version 0.4.0 \
+  --club "Mein Verein" --version 0.8.1 \
   --logo https://mein-verein.example/logo-weiss.svg \
   --logo-light https://mein-verein.example/logo-dunkel.svg \
   --primary '#117733' --dark '#0a2a14' --accent '#88ccaa' \
+  --smtp-host smtp.example.org --smtp-user noreply@mein-verein.example \
+  --smtp-from "Mein Verein &lt;noreply@mein-verein.example&gt;" \
   --admin-first Vera --admin-last Vorstand</pre>
 <p>Ohne weitere Angaben fragt <code>sudo bash install.sh</code> alles Schritt für Schritt im Terminal ab und zeigt am Ende denselben Aufruf ohne Rückfragen zum Aufheben.</p>
 <p>Was der Installer tut, jeweils nur, wenn es noch nicht so ist (ein zweiter Aufruf ist gefahrlos):</p>
@@ -123,13 +127,13 @@ less install.sh          <span class="c"># wer will: lesen, es ist ein Shell-Skr
 <li>Legt den Benutzer <code>clubforge</code> an, zieht das Image und entpackt die Betriebsdateien nach <code>/opt/clubforge/deploy</code>.</li>
 <li>Erzeugt die Einstellungen mit Zufalls-Geheimnissen (<code>/opt/clubforge/deploy/.env</code>) und einen Schlüssel für die Backups.</li>
 <li>Richtet das tägliche Backup ein (03:15 Uhr).</li>
-<li>Startet alles und prüft das Ergebnis. Der erste Start dauert einige Minuten, vor allem die Anmeldung und das Zertifikat.</li>
+<li>Startet alles und prüft das Ergebnis. Der erste Start dauert einige Minuten, vor allem die Synchronisation und das Zertifikat.</li>
 </ol>
-<p>Weitere Angaben, alle optional: <code>--favicon</code>, ein eigener Begriff für Gruppen (<code>--group-one Team --group-other Teams --group-gender n</code>), Mail (<code>--smtp-host</code>, <code>--smtp-port</code>, <code>--smtp-user</code>, <code>--smtp-security</code>, <code>--smtp-from</code>; das Passwort in der Umgebungsvariablen <code>CF_SMTP_PASSWORD</code>), ein selbst erzeugter Backup-Schlüssel (<code>--age-recipient</code>, siehe unten) und Speicher für Anhänge (<code>--s3-*</code>, siehe <a href="#danach">Danach</a>). <code>bash install.sh --help</code> listet alle.</p>
+<p>Weitere Angaben, alle optional: <code>--favicon</code>, ein eigener Begriff für Gruppen (<code>--group-one Team --group-other Teams --group-gender n</code>), Zitadel als eigener Anmeldedienst (<code>--login login.mein-verein.example</code>), Port und Verschlüsselung für Mail (<code>--smtp-port</code>, <code>--smtp-security</code>; Standard 587 mit STARTTLS), ein selbst erzeugter Backup-Schlüssel (<code>--age-recipient</code>, siehe unten) und Speicher für Anhänge (<code>--s3-*</code>, siehe <a href="#danach">Danach</a>). <code>bash install.sh --help</code> listet alle.</p>
 <p>Die <code>.env</code> enthält alle Geheimnisse des Servers. Sie ist Teil jedes Backups; nie weitergeben, nie einchecken.</p>
 
 <h2 id="hetzner">Oder: Hetzner Cloud mit OpenTofu</h2>
-<p>Statt die Schritte 2 bis 4 von Hand zu machen, legt eine OpenTofu-Vorlage bei Hetzner alles in einem Zug an: Server, Firewall (22, 80, 443), feste IPv4- und IPv6-Adresse und auf Wunsch die DNS-Einträge. Der Server installiert sich beim ersten Start selbst, mit Vereinsmarke und erster Admin-Person. Erprobt auf einem CAX11: von <code>tofu apply</code> bis zum grünen Check etwa 2,5 Minuten. Auf dem eigenen Rechner braucht ihr ein Terminal, einen SSH-Schlüssel (<code>ssh-keygen -t ed25519</code>), <a href="https://opentofu.org/docs/intro/install/">OpenTofu</a> und Docker, um die Vorlage aus dem Image zu holen.</p>
+<p>Statt die Schritte 2 bis 4 von Hand zu machen, legt eine OpenTofu-Vorlage bei Hetzner alles in einem Zug an: Server, Firewall (22, 80, 443), feste IPv4- und IPv6-Adresse und, wenn Zitadel dabei ist, auf Wunsch die DNS-Einträge. Der Server installiert sich beim ersten Start selbst, mit Vereinsmarke und erster Admin-Person. Erprobt auf einem CAX11: von <code>tofu apply</code> bis zum grünen Check etwa 2,5 Minuten. Auf dem eigenen Rechner braucht ihr ein Terminal, einen SSH-Schlüssel (<code>ssh-keygen -t ed25519</code>), <a href="https://opentofu.org/docs/intro/install/">OpenTofu</a> und Docker, um die Vorlage aus dem Image zu holen.</p>
 <h3>Konto, Projekt, API-Token</h3>
 <ol>
 <li>Bei <a href="https://console.hetzner.cloud/">console.hetzner.cloud</a> ein Konto anlegen und ein <strong>eigenes Projekt</strong> für clubforge erstellen. Object Storage für Backup-Kopien später am besten in einem zweiten Projekt.</li>
@@ -138,7 +142,7 @@ less install.sh          <span class="c"># wer will: lesen, es ist ein Shell-Skr
 </ol>
 <pre>export TF_VAR_hcloud_token='…'     <span class="c"># nur im Terminal, nicht in eine Datei schreiben</span></pre>
 <h3>Vorlage holen und ausfüllen</h3>
-<pre>cid=$(docker create docker.io/clubforgeapp/clubforge:0.4.0)
+<pre>cid=$(docker create docker.io/clubforgeapp/clubforge:0.8.1)
 docker cp "$cid:/opt/clubforge/deploy/cloud" ./clubforge-cloud &amp;&amp; docker rm "$cid"
 cd clubforge-cloud/hetzner
 cp terraform.tfvars.example terraform.tfvars
@@ -146,13 +150,13 @@ $EDITOR terraform.tfvars</pre>
 <p>Ein ausgefülltes Beispiel:</p>
 <pre>app_host          = "app.mein-verein.example"
 sync_host         = "sync.mein-verein.example"
-login_host        = "login.mein-verein.example"
+login_host        = ""                         <span class="c"># mit Zitadel: "login.mein-verein.example"</span>
 admin_email       = "vorstand@mein-verein.example"
 club_name         = "Mein Verein"
 ssh_public_key    = "ssh-ed25519 AAAA… name@rechner"
 ssh_allowed_cidrs = ["203.0.113.7/32"]       <span class="c"># nur eure Adresse darf per SSH</span>
-clubforge_version = "0.4.0"
-<span class="c"># server_type = "cax11"   location = "fsn1"   dns_zone = "mein-verein.example"</span>
+clubforge_version = "0.8.1"
+<span class="c"># server_type = "cax11"   location = "fsn1"</span>
 <span class="c"># age_recipient = "age1…"  (selbst erzeugter Backup-Schlüssel, siehe Schritt 5)</span>
 
 logo          = "https://mein-verein.example/logo-weiss.svg"
@@ -168,17 +172,18 @@ admin_last    = "Vorstand"</pre>
 <pre>tofu init
 tofu apply -target=hcloud_primary_ip.v4
 tofu output ipv4</pre>
-<p>Die drei A-Einträge wie in <a href="#dns">Schritt 2</a> auf diese IP setzen und mit <code>dig</code> prüfen. Liegt die Domain in Hetzner DNS im selben Projekt, setzt ihr stattdessen <code>dns_zone</code>; dann legt der nächste Schritt die Einträge selbst an.</p>
+<p>Die A-Einträge wie in <a href="#dns">Schritt 2</a> auf diese IP setzen und mit <code>dig</code> prüfen. Mit Zitadel und einer Domain in Hetzner DNS im selben Projekt setzt ihr stattdessen <code>dns_zone</code>; dann legt der nächste Schritt die Einträge selbst an. Ohne Zitadel <code>dns_zone</code> leer lassen.</p>
 <h3>Server anlegen</h3>
 <pre>tofu plan                                 <span class="c"># in Ruhe lesen: Server, Firewall, IPs</span>
 tofu apply
 $(tofu output -raw installationsprotokoll)   <span class="c"># Fortschritt verfolgen</span></pre>
 <p>Der Server lädt <code>install.sh</code> von dieser Webseite, prüft die Prüfsumme, zieht das Image und richtet alles ein. Am Ende des Protokolls steht der Bericht von <code>check.sh</code>. Bricht die Installation wegen DNS ab: Einträge korrigieren und auf dem Server <code>sudo /root/clubforge-install.sh</code> erneut starten.</p>
 <h3>Zugangsdaten abholen</h3>
-<pre>ssh root@&lt;ipv4&gt; cat /root/clubforge-erste-anmeldung.txt   <span class="c"># Einmalpasswort der ersten Admin-Person</span>
+<pre><span class="c"># Anmelde-Link der ersten Admin-Person, 15 Minuten gültig</span>
+ssh root@&lt;ipv4&gt; sudo -u clubforge /opt/clubforge/deploy/admin.sh --link vorstand@mein-verein.example
 ssh root@&lt;ipv4&gt; cat /root/clubforge-backup-key.txt        <span class="c"># ohne age_recipient: in den Passwortmanager</span>
 ssh root@&lt;ipv4&gt; rm /root/clubforge-erste-anmeldung.txt /root/clubforge-backup-key.txt</pre>
-<p><code>tofu output naechste_schritte</code> fasst das zusammen. Weiter geht es mit <a href="#schluessel">Schritt 5</a> und <a href="#anmelden">Schritt 6</a>. Ein späteres <code>tofu apply</code> baut den laufenden Server nicht neu; Einstellungen ändert ihr danach in der <code>.env</code> auf dem Server. <code>tofu destroy</code> entfernt Server, IPs, Firewall, Volume und DNS-Einträge der Vorlage, vorher die Backups sichern.</p>
+<p>In <code>clubforge-erste-anmeldung.txt</code> steht der Link aus der Installation, der meist schon abgelaufen ist, mit Zitadel das Einmalpasswort. Den Mailzugang nimmt die Vorlage nicht mit, damit das Passwort nicht beim Anbieter lesbar ist: danach in die <code>.env</code> eintragen (<a href="#mail">Mail</a>). <code>tofu output naechste_schritte</code> fasst die Schritte zusammen. Weiter geht es mit <a href="#schluessel">Schritt 5</a> und <a href="#anmelden">Schritt 6</a>. Ein späteres <code>tofu apply</code> baut den laufenden Server nicht neu; Einstellungen ändert ihr danach in der <code>.env</code> auf dem Server. <code>tofu destroy</code> entfernt Server, IPs, Firewall, Volume und DNS-Einträge der Vorlage, vorher die Backups sichern.</p>
 
 <h2 id="schluessel">5. Backup-Schlüssel sichern</h2>
 <p>Backups werden verschlüsselt. Der Server kennt nur den öffentlichen Schlüssel; er kann Backups schreiben, aber nicht lesen. Den <strong>geheimen</strong> Schlüssel (<code>AGE-SECRET-KEY-1…</code>) braucht ihr, um ein Backup zurückzuspielen. Ohne ihn sind alle Backups wertlos.</p>
@@ -192,12 +197,12 @@ age-keygen -o schluessel.txt     <span class="c"># zeigt "Public key: age1…"; 
 sudo bash install.sh … --age-recipient age1…</pre>
 
 <h2 id="anmelden">6. Anmelden und prüfen</h2>
-<p>Mit <code>--admin-first</code> und <code>--admin-last</code> gibt es die erste Admin-Person schon. Ihr Einmalpasswort steht am Ende der Ausgabe, ohne Rückfrage in <code>/root/clubforge-erste-anmeldung.txt</code> (nach dem Weitergeben löschen). Ohne diese Angaben legt ihr sie jetzt an:</p>
+<p>Mit <code>--admin-first</code> und <code>--admin-last</code> gibt es die erste Admin-Person schon. Ihr Anmelde-Link steht am Ende der Ausgabe, ohne Rückfrage in <code>/root/clubforge-erste-anmeldung.txt</code> (nach dem Weitergeben löschen). Ohne diese Angaben legt ihr sie jetzt an:</p>
 <pre>sudo -u clubforge /opt/clubforge/deploy/admin.sh vorstand@mein-verein.example Vera Vorstand</pre>
 <ol>
-<li><code>https://app.mein-verein.example</code> öffnen: Name, Farben und Logo des Vereins sind schon da.</li>
-<li>Mit E-Mail-Adresse und Einmalpasswort anmelden; die Anmeldung verlangt sofort ein neues Passwort.</li>
-<li>Die Person ist Vereins-Admin und richtet alles Weitere in der Web-App ein, unter <strong>Verein › Verwaltung</strong>: Gruppen, Funktionen, Begriffe, Marke, Verhaltensregeln, Datenschutz und Impressum, Mitgliederquelle (easyVerein oder CSV).</li>
+<li>Den Link öffnen und „Anmelden“ drücken; Name, Farben und Logo des Vereins sind schon da. Er gilt 15 Minuten und einmal. Danach geht es unter <code>https://app.mein-verein.example</code> mit „Link per Mail“ weiter.</li>
+<li>Ohne Mailzugang oder bei Mail-Problemen gibt <code>sudo -u clubforge /opt/clubforge/deploy/admin.sh --link vorstand@mein-verein.example</code> einen neuen Link aus. Mit Zitadel zeigt die Ausgabe stattdessen ein Einmalpasswort, das beim ersten Login geändert wird.</li>
+<li>Die Person ist Vereins-Admin und richtet alles Weitere in der Web-App ein, unter <strong>Verein › Verwaltung</strong>: Gruppen, Funktionen, Begriffe, Marke, weitere Anmeldewege, Verhaltensregeln, Datenschutz und Impressum, Mitgliederquelle (easyVerein oder CSV).</li>
 </ol>
 <p>Den Zustand des Servers prüft jederzeit ein Befehl. Erwartet sind <code>OK</code> bei Diensten, DNS, Zertifikat, Endpunkten, Backup und Platte:</p>
 <pre>sudo -u clubforge /opt/clubforge/deploy/check.sh</pre>
@@ -215,11 +220,11 @@ shred -u /dev/shm/age-key.txt</pre>
 <h3>Updates</h3>
 <p>Sicherheitsupdates des Systems laufen von allein; steht <code>/var/run/reboot-required</code> da, in einem ruhigen Moment neu starten. Neue clubforge-Versionen spielt ein Befehl ein: Backup, neues Image, Datenbank aktualisieren, Prüfung. Mit <code>--announce</code> sehen die Mitglieder die Wartung vorher in der App.</p>
 <pre>cd /opt/clubforge/deploy
-sudo -u clubforge ./update.sh --version 0.4.0 --announce 10m</pre>
+sudo -u clubforge ./update.sh --version 0.8.1 --announce 10m</pre>
 <p>Hinweise zu jeder Version stehen unter <a href="../versionen/">Versionen</a>.</p>
 
-<h3>Mail</h3>
-<p>Ohne SMTP-Zugang verschickt der Server keine Mails; App und Push funktionieren trotzdem. Die Werte <code>CF_SMTP_HOST</code>, <code>CF_SMTP_PORT</code>, <code>CF_SMTP_USER</code>, <code>CF_SMTP_PASSWORD</code>, <code>CF_SMTP_SECURITY</code> (<code>starttls</code> oder <code>ssl</code>) und <code>CF_MAIL_FROM</code> in die <code>.env</code> eintragen, dann <code>docker compose up -d api worker</code> in <code>/opt/clubforge/deploy</code>. Port 587 nehmen: Viele Cloud-Anbieter sperren Port 25 (teils auch 465), bei Hetzner sind beide für neue Konten gesperrt.</p>
+<h3 id="mail">Mail</h3>
+<p>Der Link zum Anmelden kommt per Mail. Ohne SMTP-Zugang und ohne einen anderen Anmeldeweg (Google, Microsoft, eigener Dienst, Zitadel) kommt nur hinein, wer einen Link von <code>admin.sh --link</code> bekommt. Nachträglich: die Werte <code>CF_SMTP_HOST</code>, <code>CF_SMTP_PORT</code>, <code>CF_SMTP_USER</code>, <code>CF_SMTP_PASSWORD</code>, <code>CF_SMTP_SECURITY</code> (<code>starttls</code> oder <code>ssl</code>) und <code>CF_MAIL_FROM</code> in die <code>.env</code> eintragen, dann <code>docker compose up -d api worker</code> in <code>/opt/clubforge/deploy</code>. Port 587 nehmen: Viele Cloud-Anbieter sperren Port 25 (teils auch 465), bei Hetzner sind beide für neue Konten gesperrt.</p>
 
 <h3>Anhänge (optional)</h3>
 <p>Für Fotos, Dateien und GPX-Strecken braucht es einen eigenen, privaten Bucket bei einem S3-Anbieter, z. B. Hetzner Object Storage, getrennt von den Backups. Ohne ihn läuft alles, nur ohne Anhänge.</p>
@@ -232,6 +237,11 @@ CF_S3_SECRET_KEY=…</pre>
 <pre>cd /opt/clubforge/deploy
 docker compose up -d --force-recreate api worker
 sudo -u clubforge ./check.sh                       <span class="c"># Abschnitt "Anhänge"</span></pre>
+
+<h3>Videos im Chat (optional)</h3>
+<p>Kurze Videos (Standard: bis 30 Sekunden) wandelt der eigene Server um, damit jedes Gerät sie abspielt. Das braucht den Speicher für Anhänge, ein weiteres Image (rund 450 MB) und beim Umwandeln bis zu zwei Kerne und 2 GB Arbeitsspeicher. Der Befehl richtet den Dienst ein; danach schaltet ein Admin <strong>Verwaltung › Module › Videos</strong> ein.</p>
+<pre>cd /opt/clubforge/deploy
+sudo -u clubforge ./videos.sh</pre>
 
 <h3>Karten (optional)</h3>
 <p>Die Kartenkacheln eurer Region liegen auf dem eigenen Server. Ein Befehl lädt sie und schaltet die Karten ein; <code>--dry-run</code> zeigt nur die Größe. Baden-Württemberg (<code>bw</code>) braucht etwa 1 GB, Deutschland (<code>de</code>) etwa 7,4 GB, mit Alpenraum (<code>de-alpen</code>) etwa 9,9 GB; mit <code>--maxzoom 14</code> gut die Hälfte.</p>
@@ -258,11 +268,12 @@ sudo -u clubforge ./check.sh                       <span class="c"># Abschnitt "
 <tr><td>Dienste werden beendet („Killed“)</td><td>Weniger als 4 GB Arbeitsspeicher: größeren Server wählen.</td></tr>
 <tr><td>„Image … nicht abrufbar“</td><td>Version prüfen; mit <code>--image ghcr.io/karlsruher-lemminge/clubforge</code> die andere Registry nehmen.</td></tr>
 <tr><td>Anmeldung: „Kein aktives Mitglied mit dieser Adresse“</td><td><code>admin.sh</code> (bzw. <code>admin.sh --member</code>) mit derselben Adresse aufrufen.</td></tr>
-<tr><td>Passwort vergessen</td><td>In der Verwaltung der Anmeldung (<code>https://login.mein-verein.example/ui/console</code>, Benutzer <code>zitadel-admin</code>, Passwort <code>ZITADEL_ADMIN_PASSWORD</code> aus der <code>.env</code>) ein neues setzen.</td></tr>
+<tr><td>„Gerade keine Anmeldung eingerichtet“ oder keine Mail</td><td>SMTP-Werte in der <code>.env</code> prüfen. Bis dahin mit <code>admin.sh --link &lt;adresse&gt;</code> einen Link erzeugen.</td></tr>
+<tr><td>Passwort vergessen (nur mit Zitadel)</td><td>In der Verwaltung von Zitadel (<code>https://login.mein-verein.example/ui/console</code>, Benutzer <code>zitadel-admin</code>, Passwort <code>ZITADEL_ADMIN_PASSWORD</code> aus der <code>.env</code>) ein neues setzen.</td></tr>
 </tbody>
 </table>
 </div>
-<p>Weitere Wege führen zum selben Ergebnis: cloud-init (der Server richtet sich beim ersten Start selbst ein, bei jedem Anbieter) und OpenTofu-Vorlagen wie die für Hetzner auch für AWS und Google Cloud. Beide stecken im Image, unter <code>/opt/clubforge/deploy/cloud/</code> und <code>/opt/clubforge/deploy/cloud-init.yaml</code>; auf den eigenen Rechner holt sie <code>docker create docker.io/clubforgeapp/clubforge:0.4.0</code> mit <code>docker cp</code>.</p>
+<p>Weitere Wege führen zum selben Ergebnis: cloud-init (der Server richtet sich beim ersten Start selbst ein, bei jedem Anbieter) und OpenTofu-Vorlagen wie die für Hetzner auch für AWS und Google Cloud. Beide stecken im Image, unter <code>/opt/clubforge/deploy/cloud/</code> und <code>/opt/clubforge/deploy/cloud-init.yaml</code>; auf den eigenen Rechner holt sie <code>docker create docker.io/clubforgeapp/clubforge:0.8.1</code> mit <code>docker cp</code>.</p>
 <div class="btn-row">
   <span class="btn off" data-repo="/blob/main/docs/betrieb/README.md" data-label="Die ausführliche Betriebsanleitung">Die ausführliche Betriebsanleitung folgt mit dem Quellcode</span>
   <a class="btn ghost" href="../betrieb/">Zurück zu Betrieb</a>

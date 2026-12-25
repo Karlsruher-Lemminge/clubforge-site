@@ -47,11 +47,28 @@
   <div class="wrap">
     <h1>Versionen</h1>
     <p class="lead">Was sich mit jeder Version geändert hat, aus Sicht der Mitglieder und Admins. Hinweise für die Server-Betreuung stehen bei jedem Update in der Betriebsanleitung; welche App zu welchem Server passt, steht unter <a href="../betrieb/#versionen">Betrieb</a>.</p>
-    <p class="meta-row"><a href="#v0.8.0">0.8.0</a> · <a href="#v0.7.0">0.7.0</a> · <a href="#v0.6.1">0.6.1</a> · <a href="#v0.6.0">0.6.0</a> · <a href="#v0.5.2">0.5.2</a> · <a href="#v0.5.1">0.5.1</a> · <a href="#v0.5.0">0.5.0</a> · <a href="#v0.4.2">0.4.2</a> · <a href="#v0.4.1">0.4.1</a> · <a href="#v0.4.0">0.4.0</a> · <a href="feed.xml">Feed abonnieren (Atom)</a></p>
+    <p class="meta-row"><a href="#v0.8.1">0.8.1</a> · <a href="#v0.8.0">0.8.0</a> · <a href="#v0.7.0">0.7.0</a> · <a href="#v0.6.1">0.6.1</a> · <a href="#v0.6.0">0.6.0</a> · <a href="#v0.5.2">0.5.2</a> · <a href="#v0.5.1">0.5.1</a> · <a href="#v0.5.0">0.5.0</a> · <a href="#v0.4.2">0.4.2</a> · <a href="#v0.4.1">0.4.1</a> · <a href="feed.xml">Feed abonnieren (Atom)</a></p>
   </div>
 </section>
 <section class="prose-sec">
   <div class="wrap prose">
+<article class="release" id="v0.8.1">
+<h2>Version 0.8.1 <small>25.12.2026</small></h2>
+<h3>Neu</h3>
+<ul>
+<li><strong>Chat: Videos</strong> bis 30 Sekunden. Der Vereinsserver wandelt sie um, sodass jedes Gerät sie abspielt, und entfernt den Aufnahmeort; bis dahin steht „Video wird umgewandelt“ an der Nachricht. <strong>Standardmäßig aus</strong>: Die Technik richtet erst den Dienst dafür ein (Anleitung), dann schalten Vereins-Admins „Videos“ unter Verwaltung › Module ein. Höchstdauer (bis 5 Minuten) und wie viele Videos der Server gleichzeitig umwandelt, stehen unter Verwaltung › Standardwerte. Gemeldete Videos sind wie Bilder ausgeblendet, bis die Moderation entscheidet; auch „erst nach Freigabe zeigen“ gilt für sie. In den Apps für Android und iOS öffnet das Abspielen den Player des Geräts. Wer eine eigene Sync-Konfiguration nutzt, muss die geänderten Abfragen für Anhänge übernehmen.</li>
+<li><strong>Bilder durchblättern:</strong> Die Großansicht geht zum nächsten und vorigen Bild, mit Pfeilen, Wischen oder den Pfeiltasten. Im Chat gehören alle Bilder der Unterhaltung dazu, auch ältere als 90 Tage; „Zur Nachricht springen“ führt zurück zur Stelle im Chat. In Neuigkeiten und Terminen sind es deren Bilder.</li>
+<li><strong>Chat: Linkvorschau</strong> zeigt bei YouTube, Vimeo und PeerTube ein ▶ auf dem Bild.</li>
+</ul>
+<h3>Sicherheit</h3>
+<ul>
+<li><strong>Anmeldewege:</strong> Ein weiteres Konto verknüpfen geht nur noch mit einer Anmeldung, die höchstens 10 Minuten alt ist; die App führt durch die neue Anmeldung. Nennt der Anbieter den Zeitpunkt seiner letzten Anmeldung, zählt auch der. Über jeden verknüpften oder entfernten Anmeldeweg kommen eine Mail, die sich nicht abbestellen lässt, und ein Eintrag in der Glocke. Das betrifft auch 0.8.0 und älter: Bitte den Server aktualisieren. In Apps bis 0.8.0 erscheint beim Verknüpfen höchstens kurz ein Hinweis. Dort hilft es, die App zu aktualisieren oder sich ab- und mit dem Link per Mail wieder anzumelden; eine neue Anmeldung beim Anbieter reicht dort oft nicht.</li>
+</ul>
+<h3>Behoben</h3>
+<ul>
+<li><strong>Chat:</strong> Bilder und Dateien an Nachrichten, die älter als 90 Tage sind, erscheinen wieder, wenn man ältere lädt.</li>
+</ul>
+</article>
 <article class="release" id="v0.8.0">
 <h2>Version 0.8.0 <small>24.12.2026</small></h2>
 <h3>Neu</h3>
@@ -244,38 +261,6 @@
 <ul>
 <li><strong>„Offline“ ohne Grund:</strong> Die Web-App zeigte alle paar Minuten kurz „offline“, weil der Abgleich bei jeder Erneuerung der Anmeldung neu verbindet. Jetzt erscheint „offline“ erst, wenn die Verbindung länger als 10 Sekunden fehlt, oder sofort, wenn das Gerät selbst kein Netz hat.</li>
 <li><strong>Testdaten „triathlon“:</strong> Die Testpersonen sind in vielen Gruppen, und Verhaltensregeln und Info-Seite dürfen in der Datei so lang sein wie in der Verwaltung.</li>
-</ul>
-</article>
-<article class="release" id="v0.4.0">
-<h2>Version 0.4.0 <small>24.10.2026</small></h2>
-<h3>Hinzugefügt</h3>
-<ul>
-<li><strong>Testdaten „triathlon“:</strong> Ein Seed-Thema für Vorführinstanzen mit rund 190 Mitgliedern, Trainingsgruppen, Liga- und Wettkampfterminen und zwei Jahren Vorlauf. Eigene Namen von Verein, Gruppen, Orten und Wettkämpfen kommen aus einer JSON-Datei auf dem Server (<code>CF_SEED_DATA</code>, siehe docs/betrieb/testdaten.md).</li>
-<li><strong>Suche verfeinern:</strong> Treffer vom Gerät stehen sofort da, Älteres liefert der Server darunter nach (offline nur die vom Gerät). Filter für Zeitraum (Heute, Diese Woche, Letzte 30 Tage … oder eigene Tage), Person und Gruppe; beim Tippen schlägt die Suche passende Filter vor („von tom“, „gestern“, „im März“, „Termine“), übernommen werden sie erst per Tipp. „Nach Datum“ ordnet nach Heute, Kommende und Vergangene; bei Terminen zählt der Einzeltermin im Zeitraum. Ohne Treffer bietet die Suche an, einen Filter zu lockern. Am Computer stehen die Filter links und die Vorschau des gewählten Treffers rechts, ↑ ↓ wählt, Enter öffnet. Filter und Sortierung stehen in der Adresse.</li>
-<li><strong>Suche springt zur Nachricht:</strong> Ein Treffer in einem Chat öffnet die Unterhaltung an der gefundenen Nachricht und hebt sie hervor, auch wenn sie älter ist als das, was auf dem Gerät liegt (der Server lädt den Verlauf bis dorthin ohne Lücke). Liegt sie weit zurück, zeigt der Chat ab dort; „Zu den neuesten Nachrichten“ führt zurück.</li>
-<li><strong>Tablet-Ansicht:</strong> Ab 700 px Breite stehen Chats, Gruppen und Mitglieder zweispaltig da, links die Liste, rechts die Unterhaltung, die Gruppe bzw. das Profil. Gilt für iPad, Android-Tablets und breite Browserfenster (#6).</li>
-<li><strong>Web-App installierbar:</strong> Der Server liefert ein Web-App-Manifest aus der Vereinsmarke (Name, Kurzname, Farbe) mit App-Symbolen aus dem ersten Rasterbild unter Favicon und Logos, ohne Rasterbild das clubforge-Symbol. Damit lässt sich die Web-App in Chrome und Edge installieren, und auf iPhone und iPad öffnet „Zum Home-Bildschirm“ eine eigenständige App mit Push (Vereinsmarke, #4).</li>
-<li><strong>Am Computer als App:</strong> Die installierte Web-App startet auch ohne Netz mit den zuletzt geladenen Daten, bietet nach einem Update „Neu laden“ an, statt mitten in der Sitzung zu wechseln, und zeigt ungelesene Benachrichtigungen am Symbol. Unter Profil › Geräte gibt es „Installieren“ (Chrome, Edge) bzw. den Hinweis „Zum Dock hinzufügen“ (Safari ab macOS 14). Anleitung: Am Computer installieren (#8).</li>
-<li><strong>Bearbeitungsverlauf für die Moderation:</strong> Wer eine gemeldete Nachricht prüft, sieht unter „Frühere Fassungen“ jeden Stand vor einer Bearbeitung mit Zeitpunkt. Sonst sieht ihn niemand, auch nicht die Person selbst; im Datenexport stehen die eigenen früheren Fassungen. Gelöscht wird er mit der Nachricht, bei gelöschten Nachrichten nach 30 Tagen.</li>
-<li><strong>Neuigkeiten im Kanal der Gruppe:</strong> Über dem Chat steht die angeheftete oder neueste Neuigkeit an die Gruppe der letzten 14 Tage als schmale Karte; ein Tipp öffnet sie, „Alle N“ die Neuigkeiten der Gruppe. Weggeklickt bleibt sie auf diesem Gerät weg, die nächste Neuigkeit erscheint wieder.</li>
-<li><strong>Datenschutzseite aus der Verwaltung:</strong> Vereins-Admins pflegen die Angaben unter Verwaltung › „Datenschutz und Impressum“: Anschrift, Kontakt für Datenschutzfragen, Hosting-Anbieter und Serverstandort, eigene Seiten für Datenschutz, Impressum und Konto löschen (nur https) und eine Ergänzung zum Standardtext je Sprache. Sie gelten sofort für <code>/datenschutz</code>, <code>/konto-loeschen</code> und die Links in der App; <code>CF_PRIVACY_CONTACT</code>, <code>CF_CLUB_ADDRESS</code> und <code>CF_LEGAL_*</code> sind nur noch Startwerte.</li>
-<li><strong>Hinweis, wenn eine Zusage nicht geklappt hat:</strong> Ist der Termin voll, die Anmeldefrist abgelaufen oder der Termin abgesagt, oder landet „Dabei“ auf der Warteliste, kommt eine Benachrichtigung, auch bei offline gesendeten Zusagen: Glocke sofort, Push nach zwei Minuten und nur, wenn der Hinweis in der App nicht gesehen wurde, Mail bei Beginn in weniger als 48 Stunden. In der Ruhezeit nur, wenn der Termin in weniger als 12 Stunden beginnt (#7).</li>
-<li><strong>HEIC-Fotos:</strong> Bilder im HEIC-Format, etwa aus der Dateien-App auf dem iPhone, wandelt die App vor dem Hochladen in JPEG um. Kann ein Browser HEIC nicht öffnen, sagt er das, statt mit einem Upload-Fehler abzubrechen.</li>
-<li><strong>Info-Mail bei neuer Anmelde-Adresse:</strong> Ändert die Mitgliederquelle die Login-Adresse in Zitadel, bekommt die Person eine Mail an die alte und die neue Adresse. So fällt eine Änderung auf, die nicht von ihr selbst kam.</li>
-</ul>
-<h3>Behoben</h3>
-<ul>
-<li><strong>Hostnamen nachträglich ändern:</strong> Neue Adressen in <code>.env</code> genügen; <code>zitadel-bootstrap</code> trägt die Rückleitungen der Web-App nach und zieht Aussteller und Anmeldeseite mit. Bisher landete die Anmeldung danach auf dem alten Namen, und Zitadel musste neu eingerichtet werden (Fehlerbehebung).</li>
-<li><strong>Suche neu indizieren:</strong> Der Auftrag aus der Verwaltung blieb bei „Läuft gerade …“ stehen, weil der Worker den Suchindex der Mitfahrten nicht neu aufbauen durfte.</li>
-<li><strong>Suche zu unscharf:</strong> Die Tippfehler-Toleranz richtete sich nach der Länge der ganzen Anfrage, fast jede Suche ließ so zwei Fehler je Wort zu, und kurze Wörter wie „zum“ trafen fast jeden Text. Jetzt zählt die Länge jedes Worts: bis 4 Zeichen nur der Wortanfang, bis 8 Zeichen ein Fehler, darüber zwei.</li>
-<li><strong>Große Schrift und kleine Bildschirme:</strong> Die Schriftgröße des Browsers wirkt jetzt auch in der Web-App; bei großer Schrift wird nichts mehr abgeschnitten, und keine Seite scrollt seitlich. Rund 20 Knöpfe (Umschalter, Filter, Reaktionen, Wochenleiste und weitere) haben jetzt mindestens 44 px Tippfläche (#5).</li>
-<li><strong>Anmeldung mit neuer Identität:</strong> Ist das Mitglied schon mit einer anderen Anmeldung verknüpft, sagt die App das jetzt („Für dein Mitgliedskonto ist schon eine andere Anmeldung hinterlegt“) statt fälschlich „Diese Adresse gehört zu mehreren Mitgliedern“. In Verwaltung › Mitgliederquelle steht der Grund dabei, und „Zuordnen“ hat das Mitglied schon ausgewählt (#3).</li>
-</ul>
-<h3>Geändert</h3>
-<ul>
-<li><strong>Kalender:</strong> Ab Tablet-Breite öffnet sich die Wochenansicht, Liste und Monat bleiben wählbar. Termin- und Neuigkeitsformular nutzen auf breiten Bildschirmen zwei Spalten (#6).</li>
-<li><strong>Mindestversionen:</strong> Die nativen Apps laufen ab iOS/iPadOS 16.4 und Android 10 (#10, #11).</li>
-<li><strong>Datenschutz:</strong> Das Protokoll der Ereignisse (wer wann was geändert hat, Grundlage für Benachrichtigungen und Integrationen) wird nach 13 Monaten gelöscht, sobald der Worker es verarbeitet hat. Die Datenschutzseite nennt die Frist.</li>
 </ul>
 </article>
   </div>

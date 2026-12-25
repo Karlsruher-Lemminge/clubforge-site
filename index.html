@@ -84,7 +84,7 @@
       <div class="badges" aria-label="Eckdaten"><span>kostenlos · Open Source</span><span>im Browser auf jedem Gerät, installierbar</span><span>offline-fähig</span><span>Pilotphase</span></div>
     </div>
     <div class="phones" aria-label="Beispielansichten der App">
-      <div class="phone"><img src="img/app-kalender-hell.webp" width="560" height="1212" alt="Startseite der App: der nächste eigene Termin mit großer Startzeit, Wochenleiste, Neuigkeiten und die Termine des Tages (Beispieldaten)" fetchpriority="high" decoding="async"></div>
+      <div class="phone"><img src="img/app-heute-hell.webp" width="560" height="1212" alt="Startseite „Heute“ der App: eine wichtige Neuigkeit, der nächste eigene Termin mit großer Startzeit und darunter Termine, auf die noch eine Antwort fehlt (Beispieldaten)" fetchpriority="high" decoding="async"></div>
       <div class="phone"><img src="img/app-termin-dunkel.webp" width="560" height="1212" alt="Termin im dunklen Design mit großer Startzeit, Treffpunkt auf der Karte und der eigenen Antwort" decoding="async"></div>
       <div class="phone"><img src="img/app-chats-hell.webp" width="560" height="1212" alt="Chatliste mit Direktnachricht, Thema einer Gruppe und Chats zu Terminen" loading="lazy" decoding="async"></div>
     </div>
@@ -115,7 +115,7 @@
         <p>Im Termin mit einem Tipp zusagen, absagen oder „vielleicht“ sagen. Ist er voll, rückt ihr von der Warteliste automatisch nach.</p>
       </li>
       <li>
-        <div class="phone"><picture><source media="(prefers-color-scheme: dark)" srcset="img/tour-mitfahrt-dunkel.webp"><img src="img/tour-mitfahrt-hell.webp" width="560" height="1212" alt="Mitfahrten zu einem Termin: Du fährst bei Hilda mit, ab Bahnhof Musterstadt; eine zweite Fahrt hat noch vier freie Plätze" loading="lazy" decoding="async"></picture></div>
+        <div class="phone"><picture><source media="(prefers-color-scheme: dark)" srcset="img/tour-mitfahrt-dunkel.webp"><img src="img/tour-mitfahrt-hell.webp" width="560" height="1212" alt="Mitfahrten zu einem Termin: Du fährst bei Hilda mit, ab Bahnhof Musterstadt; eine zweite Fahrt hat noch einen freien Platz" loading="lazy" decoding="async"></picture></div>
         <h3>Mitfahren</h3>
         <p>Wer fährt, bietet freie Plätze an. Ihr steigt mit einem Tipp zu und sprecht euch im Fahrt-Chat ab.</p>
       </li>
@@ -127,7 +127,7 @@
       <li>
         <div class="phone"><picture><source media="(prefers-color-scheme: dark)" srcset="img/tour-neuigkeit-dunkel.webp"><img src="img/tour-neuigkeit-hell.webp" width="560" height="1212" alt="Neuigkeiten: eine angeheftete, als wichtig markierte Einladung zur Mitgliederversammlung mit Bild, darunter Ankündigungen der Gruppen" loading="lazy" decoding="async"></picture></div>
         <h3>Auf dem Laufenden bleiben</h3>
-        <p>Neuigkeiten des Vereins und der eigenen Gruppen stehen oben auf der Startseite. Was der Vorstand als wichtig markiert, kommt zusätzlich per Mail.</p>
+        <p>Neues aus dem Verein und den eigenen Gruppen steht auf der Startseite, alles Ältere unter „Verein“. Was der Vorstand als wichtig markiert, kommt zusätzlich per Mail.</p>
       </li>
     </ol>
   </div>
@@ -137,36 +137,38 @@
   <div class="wrap">
     <div class="sec-head">
       <h2>Alles, was ein Verein im Alltag braucht</h2>
-      <p class="lead">Was mit <span class="opt">optional</span> markiert ist, braucht etwas Einrichtung. Ohne läuft alles andere genauso; einzelne Funktionen schalten Admins für den Verein ein und aus.</p>
+      <p class="lead">Was mit <span class="opt">optional</span> markiert ist, ist ab Werk aus oder braucht etwas Einrichtung. Ohne läuft alles andere genauso; einzelne Funktionen schalten Admins für den Verein ein und aus.</p>
     </div>
     <h3 class="group-title">Im Vereinsleben</h3>
     <div class="grid">
+      <article class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20"><use href="#i-hand"/></svg></div><h4>Startseite „Heute“</h4><p>Zeigt zuerst, wo noch eine Antwort fehlt und was als Nächstes ansteht. Zu- oder absagen geht gleich dort, mit „Rückgängig“ bei einem Vertipper.</p></article>
       <article class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20"><use href="#i-cal"/></svg></div><h4>Termine und Serien</h4><p>Einzeltermine und Wiederholungen, im Kalender als Liste, Woche oder Monat. Mitglieder sagen mit einem Tipp zu, ab oder „vielleicht“, wo erlaubt auch mit Gast. Ist ein Termin voll, rückt die Warteliste automatisch nach.</p></article>
       <article class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20"><use href="#i-grp"/></svg></div><h4>Gruppen und Abteilungen</h4><p>Trainingsgruppen, Abteilungen oder Orga-Teams: offen, auf Anfrage oder privat. Jede Gruppe hat ihre Termine, Mitglieder, einen Kanal und Themen.</p></article>
-      <article class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20"><use href="#i-chat"/></svg></div><h4>Chats</h4><p>Direktnachrichten, Gruppen- und Terminchats mit Erwähnungen. Nachrichten können sich nach einer festgelegten Zeit selbst löschen.</p></article>
+      <article class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20"><use href="#i-chat"/></svg></div><h4>Chats</h4><p>Direktnachrichten, Gruppen- und Terminchats mit Erwähnungen, fett, kursiv und Listen. Links zeigen eine Vorschau, die euer Server holt. Nachrichten können sich nach einer festgelegten Zeit selbst löschen.</p></article>
       <article class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20"><use href="#i-car"/></svg></div><h4>Mitfahrten</h4><p>Wer zum Termin fährt, bietet freie Plätze an. Andere steigen mit einem Tipp zu, die Fahrt hat ihren eigenen Chat.</p></article>
       <article class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20"><use href="#i-poll"/></svg></div><h4>Umfragen und Terminfindung</h4><p>Abstimmen direkt im Chat, auch anonym oder mit Frist. Bei der Terminfindung wird aus der besten Option gleich ein Termin.</p></article>
       <article class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20"><use href="#i-news"/></svg></div><h4>Neuigkeiten</h4><p>Ankündigungen an den ganzen Verein oder einzelne Gruppen, geplant oder angeheftet. Wichtiges geht auf Wunsch an alle auch per Mail.</p></article>
+      <article class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20"><use href="#i-hand"/></svg></div><h4>Anwesenheit abhaken <span class="opt">optional</span></h4><p>Verantwortliche haken im Termin ab, wer da war, auch ohne Netz. Das sehen nur sie, die Vereins-Admins und die Person selbst.</p></article>
     </div>
     <h3 class="group-title">Unterwegs und auf dem Laufenden</h3>
     <div class="grid">
       <article class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20"><use href="#i-bell"/></svg></div><h4>Benachrichtigungen</h4><p>Push, E-Mail und Glocke. Jede Person stellt selbst ein, was sie wann bekommt, mit Ruhezeiten, Erinnerungen und einer Mail-Zusammenfassung täglich oder wöchentlich. Klappt eine Zusage nicht, etwa weil der Termin voll ist, sagt die App Bescheid.</p></article>
       <article class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20"><use href="#i-off"/></svg></div><h4>Auch ohne Netz</h4><p>Termine und Chats liegen auf dem Gerät und sind sofort da; im Funkloch arbeitet die App weiter. Zusagen und Nachrichten gehen automatisch raus, sobald es wieder Verbindung gibt.</p></article>
-      <article class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20"><use href="#i-clip"/></svg></div><h4>Fotos, Dateien und Strecken <span class="opt">optional</span></h4><p>Fotos (auch HEIC vom iPhone), PDFs und GPX-Strecken an Nachrichten, Terminen und Neuigkeiten; Strecken mit Distanz und Höhenprofil, Fotos ohne Ortsangaben. Braucht einen Online-Speicher für Dateien.</p></article>
+      <article class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20"><use href="#i-clip"/></svg></div><h4>Fotos, Videos und Strecken <span class="opt">optional</span></h4><p>Fotos, PDFs und GPX-Strecken an Nachrichten, Terminen und Neuigkeiten; Strecken mit Distanz und Höhenprofil, Fotos ohne Ortsangaben. Braucht einen Online-Speicher für Dateien. Kurze Videos im Chat brauchen zusätzlich einen Dienst auf eurem Server.</p></article>
       <article class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20"><use href="#i-map"/></svg></div><h4>Karten <span class="opt">optional</span></h4><p>Strecken und Treffpunkte auf einer Karte, mit „Route planen“. Die Karte eurer Region liegt auf dem eigenen Server, kein fremder Kartendienst schaut mit.</p></article>
       <article class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20"><use href="#i-search"/></svg></div><h4>Suche</h4><p>Findet Termine, Nachrichten, Neuigkeiten, Mitfahrten und Dateien, nur was die Person sehen darf; Treffer vom Gerät auch ohne Netz. Filter nach Zeitraum, Person und Gruppe, ein Treffer im Chat öffnet die Unterhaltung an der Nachricht. Auf Wunsch sucht sie auch nach Bedeutung, berechnet auf eurem Server.</p></article>
       <article class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20"><use href="#i-dev"/></svg></div><h4>Handy, Tablet, Computer</h4><p>Im Browser auf jedem Gerät, am Tablet zweispaltig. Die Web-App lässt sich installieren (Chrome und Edge, Safari am Mac, auf iPhone und iPad „Zum Home-Bildschirm“) und läuft dann wie eine eigene App, mit Push.</p></article>
-      <article class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20"><use href="#i-hand"/></svg></div><h4>Guter Einstieg</h4><p>Beim ersten Login führt eine kurze Einführung durch Gruppen zum Mitmachen, Mitteilungen und Verhaltensregeln. Überspringen geht jederzeit.</p></article>
+      <article class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20"><use href="#i-hand"/></svg></div><h4>Einstieg und Hilfe</h4><p>Beim ersten Login führt eine kurze Einführung durch Gruppen, Mitteilungen und Verhaltensregeln. Klemmt später etwas, geht „Fehler melden“ an eure Admins; vorher steht da, was mitgeschickt wird.</p></article>
       <article class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20"><use href="#i-cal"/></svg></div><h4>Kalender abonnieren <span class="opt">optional</span></h4><p>Mitglieder holen ihre Termine in Apple-, Google- oder Outlook-Kalender. Mit Google Workspace landen Vereinstermine auf Wunsch automatisch im Google-Kalender des Vereins.</p></article>
     </div>
     <h3 class="group-title">Für Vorstand und Admins</h3>
     <div class="grid">
       <article class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20"><use href="#i-gear"/></svg></div><h4>Verwaltung in der App</h4><p>Funktionen ein- und ausschalten, eigene Begriffe, Logo, Farben und Schrift, Profilfelder, Infoseiten, Angaben für Datenschutz und Impressum und Standardwerte für Termine. Jede Änderung steht im Protokoll.</p></article>
-      <article class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20"><use href="#i-flag"/></svg></div><h4>Moderation und Regeln</h4><p>Mitglieder melden Inhalte, Gruppen- und Vereins-Admins entscheiden: entfernen, verwarnen, Schreibsperre. Verhaltensregeln bestätigt jede Person vor dem ersten Schreiben. Bei gemeldeten Nachrichten sehen Prüfende auch frühere Fassungen.</p></article>
+      <article class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20"><use href="#i-flag"/></svg></div><h4>Moderation und Regeln</h4><p>Mitglieder melden Inhalte, Gruppen- und Vereins-Admins entscheiden: entfernen, verwarnen, sperren. Gemeldete Bilder sind bis dahin ausgeblendet, ein Wortfilter lässt sich zuschalten. Verhaltensregeln bestätigt jede Person vor dem ersten Schreiben.</p></article>
       <article class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20"><use href="#i-tool"/></svg></div><h4>Hinweise und Wartung</h4><p>Hinweise an alle, mit Ablaufdatum. Eine Wartung erscheint vorher auf allen Geräten; währenddessen arbeitet die App ohne Netz weiter.</p></article>
-      <article class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20"><use href="#i-sync"/></svg></div><h4>Mitgliederliste übernehmen <span class="opt">optional</span></h4><p>Die Mitglieder kommen aus easyVerein oder einer CSV-Datei, mit Probelauf und Schutz vor versehentlichem Massen-Austritt. Neue Mitglieder bekommen ihren Zugang per Mail.</p></article>
-      <article class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20"><use href="#i-lock"/></svg></div><h4>Datenschutz eingebaut</h4><p>Profilangaben gibt jede Person selbst frei. Löschanfrage und Datenexport gehen in der App, nach dem Austritt wird anonymisiert. Keine Werbung, keine Tracker.</p></article>
-      <article class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20"><use href="#i-link"/></svg></div><h4>Eigene Werkzeuge anbinden <span class="opt">optional</span></h4><p>Was der Verein schon hat, etwa eine Hallenbelegung, kann Daten in der App zeigen: auf der Startseite, im Termin oder im Menü. Das richtet jemand mit Programmierkenntnissen ein.</p></article>
+      <article class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20"><use href="#i-sync"/></svg></div><h4>Mitgliederliste übernehmen <span class="opt">optional</span></h4><p>Die Mitglieder kommen aus easyVerein oder einer CSV-Datei, mit Probelauf und Schutz vor versehentlichem Massen-Austritt. Wer dazukommt, kann sich gleich anmelden; wer austritt, verliert den Zugang.</p></article>
+      <article class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20"><use href="#i-lock"/></svg></div><h4>Datenschutz eingebaut</h4><p>Profilangaben gibt jede Person selbst frei. Daten herunterladen und das eigene App-Konto löschen geht in der App, auch wenn man im Verein bleibt. Nach dem Austritt wird anonymisiert. Keine Werbung, keine Tracker.</p></article>
+      <article class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20"><use href="#i-link"/></svg></div><h4>Eigene Werkzeuge und Plugins <span class="opt">optional</span></h4><p>Was der Verein schon hat, etwa eine Hallenbelegung, zeigt Daten auf der Startseite, im Termin oder im Menü. Neu ist die Grundlage für Plugins mit eigenen Seiten; die öffnet man bisher nur über einen Link. Beides braucht jemanden, der programmieren kann.</p></article>
     </div>
   </div>
 </section>
@@ -183,7 +185,7 @@
       </ul>
     </div>
     <figure>
-      <div class="shot"><img src="img/web-woche-hell.webp" width="1600" height="1000" alt="Kalender am Rechner: Wochenansicht mit Monatsblatt und Farben der Gruppen, darüber die Neuigkeiten, links die Seitenleiste" loading="lazy" decoding="async"></div>
+      <div class="shot"><img src="img/web-woche-hell.webp" width="1600" height="1000" alt="Kalender am Rechner: Wochenansicht mit Monatsblatt und Farben der Gruppen, links die Seitenleiste" loading="lazy" decoding="async"></div>
       <figcaption>Am Rechner mit Seitenleiste, am Tablet zweispaltig, am Handy mit Tab-Leiste. Hell oder dunkel folgt dem Gerät, der Vorgabe des Vereins oder der eigenen Wahl.</figcaption>
     </figure>
   </div>
@@ -213,8 +215,8 @@
     </div>
     <div class="grid three">
       <article class="card"><h4>Einstellungen</h4><p>Name, Logo, Farben, Begriffe, Profilfelder, Sportarten, Infoseiten, Links und Standardwerte pflegen Admins in der Verwaltung.</p></article>
-      <article class="card"><h4>Module</h4><p>Mitfahrten, Umfragen, Neuigkeiten, Anhänge, Gäste, Direktnachrichten, Verzeichnis und Kalender sind dabei und je Verein schaltbar. Neues kommt mit dem nächsten Update zu allen.</p></article>
-      <article class="card"><h4>Anbindungen</h4><p>Eigene Werkzeuge laufen beim Verein oder einem Dienstleister und zeigen ihre Daten an festen Stellen in der App.</p></article>
+      <article class="card"><h4>Module</h4><p>Mitfahrten, Umfragen, Neuigkeiten, Anhänge, Gäste, Direktnachrichten, Linkvorschau, Verzeichnis und Kalender-Abo sind dabei und je Verein schaltbar. Anwesenheit, Videos, Google-Kalender und Integrationen schaltet ihr bei Bedarf ein. Neues kommt mit dem nächsten Update zu allen.</p></article>
+      <article class="card"><h4>Anbindungen und Plugins</h4><p>Eigene Werkzeuge laufen beim Verein oder einem Dienstleister und zeigen ihre Daten an festen Stellen in der App. Plugins installiert ein Admin; sie dürfen nur, was der Verein freigibt.</p></article>
     </div>
   </div>
 </section>
@@ -226,8 +228,8 @@
       <p class="lead">clubforge steht unter der Open-Source-Lizenz AGPL-3.0. Ihr dürft es nutzen, anpassen und weitergeben; Änderungen an betriebenen Versionen müssen offen bleiben.</p>
     </div>
     <div class="grid three">
-      <article class="card"><h3>Keine Fremdanbieter nötig</h3><p>Anmeldung, Datenbank, Suche und Abgleich laufen auf eurem Server. Für Push-Mitteilungen werden nur die Dienste der Browser- und Gerätehersteller genutzt.</p></article>
-      <article class="card"><h3>Sichere Anmeldung</h3><p>Mit Passkey oder Passwort, Passwort zurücksetzen per Mail. Die Anmeldeseite trägt Logo und Farben des Vereins.</p></article>
+      <article class="card"><h3>Keine Fremdanbieter nötig</h3><p>Anmeldung, Datenbank, Suche und Abgleich laufen auf eurem Server; Mails verschickt der Anbieter, den ihr eintragt. Für Push-Mitteilungen werden nur die Dienste der Browser- und Gerätehersteller genutzt.</p></article>
+      <article class="card"><h3>Anmelden ohne Passwort</h3><p>Mit einem Link oder Code aus einer Mail. Auf Wunsch auch mit Google, Microsoft oder eurem eigenen Anmeldedienst; mit Zitadel gibt es auch Passkey und Passwort.</p></article>
       <article class="card"><h3>Daten bleiben beim Verein</h3><p>Wer was sehen darf, prüft der Server bei jedem Zugriff. Dateien und Karten liegen in eurem Speicher, Sicherungen sind verschlüsselt. Google-Kalender und Anbindungen sind freiwillig.</p></article>
     </div>
   </div>
@@ -237,10 +239,10 @@
   <div class="wrap split">
     <div>
       <h2>So fangt ihr an</h2>
-      <p class="lead">Ihr braucht einen kleinen Server, eine Domain und eine Person, die sich mit Servern auskennt, etwa aus dem Verein oder von einem IT-Dienstleister.</p>
+      <p class="lead">Ihr braucht einen kleinen Server, eine Domain, einen Mailzugang und eine Person, die sich mit Servern auskennt, etwa aus dem Verein oder von einem IT-Dienstleister.</p>
       <ol class="steps">
         <li><strong>Server mieten</strong> in der EU, ab etwa 5&nbsp;€ im Monat.</li>
-        <li><strong>Drei Adressen</strong> eurer Domain auf den Server zeigen lassen.</li>
+        <li><strong>Zwei Adressen</strong> eurer Domain auf den Server zeigen lassen.</li>
         <li><strong>Installieren</strong> mit einem Befehl: Vereinsname, Logo, Farben und erste Admin-Person kommen gleich mit. Sicherungen und Updates richtet der Installer ein.</li>
         <li><strong>Mitglieder einladen</strong>, von Hand, per CSV oder aus easyVerein. Wie der Umstieg gelingt, steht unter <a href="umstieg/">Umstieg</a>.</li>
       </ol>
@@ -287,6 +289,7 @@
       <li class="done"><small>Fertig in 0.1</small><strong>Kern</strong><span>Termine, Zusagen, Warteliste, Gruppen, Chats, Benachrichtigungen, Arbeiten ohne Netz; eine App für mehrere Vereine mit Einladungslinks.</span></li>
       <li class="done"><small>Fertig in 0.2</small><strong>Vereinsalltag</strong><span>Mitfahrten, Umfragen, Neuigkeiten, Gäste, Anhänge und Karten, Moderation, Verwaltung, Mitgliederliste, Datenschutz, Anbindungen; App, Mails und Push auf Deutsch und Englisch.</span></li>
       <li class="done"><small>Fertig in 0.3 und 0.4</small><strong>Suche und Geräte</strong><span>Suche mit Filtern und nach Bedeutung, Monatsansicht im Kalender, Tablet-Ansicht, installierbare Web-App für Handy und Computer.</span></li>
+      <li class="done"><small>Fertig in 0.5 bis 0.8</small><strong>Startseite und Anmeldung</strong><span>Startseite „Heute“, Anmeldung ohne Passwort, Anwesenheit, Videos und Linkvorschau im Chat, App-Konto selbst löschen, Fehler melden, Grundlage für Plugins.</span></li>
       <li class="now"><small>In Arbeit</small><strong>Apps in den Stores</strong><span>Apps für iPhone, iPad und Android aus demselben Code, ab iOS/iPadOS 16.4 und Android 10; Store-Builds und Tests auf echten Geräten stehen noch aus. Bis dahin läuft clubforge im Browser oder als installierte Web-App, am Handy wie am Rechner.</span></li>
       <li><small>Geplant</small><strong>Danach</strong><span>Verbesserungen aus dem Pilot.</span></li>
     </ol>

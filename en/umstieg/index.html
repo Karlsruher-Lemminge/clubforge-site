@@ -63,7 +63,8 @@
     <ul>
       <li><strong>Words</strong>: Do you call groups “team”, “squad”, or “section”, and events “practice”? Set it here, and the app uses your words.</li>
       <li><strong>Features</strong>: Turn rides, polls, news, guests, direct messages, and more on or off one by one.</li>
-      <li><strong>Code of conduct and info pages</strong>, for example hall rules or who to contact.</li>
+      <li><strong>Sign-in</strong>: Out of the box with a link from an email. Add Google, Microsoft, or a sign-in service of your own here.</li>
+      <li><strong>Code of conduct and info pages</strong>: A code of conduct is already there for you to adapt; add, for example, hall rules or who to contact.</li>
       <li><strong>Defaults for events</strong>, such as a usual signup deadline.</li>
       <li><strong>Privacy and imprint</strong>: address, privacy contact, and hosting provider for the privacy page.</li>
     </ul>
@@ -71,7 +72,7 @@
     <h2>3. Import members</h2>
     <p>Your membership system decides who is a member in clubforge. Set that up in the web app under <strong>Admin › Member source</strong>:</p>
     <ul>
-      <li><strong>From easyVerein</strong>: In easyVerein, create an API key with read access to members, enter it in clubforge, and map the easyVerein groups to your sections. clubforge then syncs every hour: new people are added, people who have left lose access.</li>
+      <li><strong>From easyVerein</strong>: In easyVerein, create an API key with read access to members, enter it in clubforge, and map the easyVerein groups to your sections. clubforge then syncs daily, or every six hours or hourly if you prefer: new people are added, people who have left lose access.</li>
       <li><strong>From a CSV file</strong>: Download the template, fill it with your member list (required: a unique number, first and last name, and email address; plus status, year joined, a second address, and sections), and upload it. The file is always the full list.</li>
       <li><strong>By hand</strong>: For a small club or a trial, the person running the server adds people one by one.</li>
     </ul>
@@ -87,10 +88,10 @@
     </ul>
 
     <h2>5. Invite everyone</h2>
-    <p>Two ways, and they work together:</p>
     <ul>
-      <li><strong>Welcome email</strong>: “Invite new members” on the member source sends each new member an email with a link. They set a passkey or password from there. The server needs mail access for that.</li>
       <li><strong>Invitation link</strong>: The link <code>…/clubforge-site/join/?host=app.your-club.example</code> shows your club’s name and logo and opens the app or the club’s web app. On a computer, the page shows a QR code to scan with a phone. Put the link in the old WhatsApp group, in an email, or as a QR code on the hall door.</li>
+      <li><strong>Signing in</strong>: Each person enters the email address the club has on file and gets a link and a code. Nobody needs a password.</li>
+      <li><strong>With Zitadel only</strong>: “Invite new members” on the member source sends new members a welcome email where they set a passkey or password.</li>
     </ul>
     <p>Until the store apps exist, “Open in the browser” goes straight to your club’s web app, on a phone and on a computer. It can be installed from there, on iPhone and iPad with “Add to Home Screen”.</p>
 
