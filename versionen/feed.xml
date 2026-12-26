@@ -5,8 +5,43 @@
   <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/feed.xml</id>
   <link rel="self" type="application/atom+xml" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/"/>
-  <updated>2026-12-25T12:00:00Z</updated>
+  <updated>2026-12-26T12:00:00Z</updated>
   <author><name>clubforge</name></author>
+  <entry>
+    <title>clubforge 0.8.3</title>
+    <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.8.3</id>
+    <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.8.3"/>
+    <updated>2026-12-26T12:00:00Z</updated>
+    <content type="html">&lt;h2&gt;Neu&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Plugins benachrichtigen Personen und Rollen:&lt;/strong&gt; Ein Plugin kann einzelne Personen benachrichtigen, die ihm zugestimmt haben, und alle mit einer seiner Rollen, etwa „Neuer Beleg“ an die Kasse. Es steht immer als Absender davor. Aus einer Seite heraus geht das nur mit festem Text aus dem Plugin. Wer von einem Plugin nichts hören will, schaltet es unter Ich › Plugins stumm; die Art „Nachricht eines Plugins“ steht auch in den Benachrichtigungen.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Plugins und Dienste lesen Verantwortliche:&lt;/strong&gt; Mit den Rechten für Termine und Mitglieder steht bei jedem Termin, wer ihn verantwortet, für Dienste auch der Grund einer Absage.&lt;/li&gt;
+&lt;li&gt;**&lt;code&gt;url&lt;/code&gt; bei Benachrichtigungen von Integrationen** nimmt nur noch Pfade zu Seiten der App an, nichts unter &lt;code&gt;/api&lt;/code&gt; und &lt;code&gt;/plugins&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Plugins lesen Zu- und Absagen&lt;/strong&gt;, aber nur von Mitgliedern freigegebener Gruppen, die dem eigens zugestimmt haben. Termine, deren Teilnehmerliste nur Verantwortliche sehen oder die auch an eine private Gruppe gehen, bleiben außen vor.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Plugin-Seiten im Menü:&lt;/strong&gt; Seiten eines Plugins stehen unter „Apps“ in der Seitenleiste, unter „Verein“ und im Profil, dazu feste Karten unter „Verein“ und am Termin. Zu sehen bekommt sie nur, wer die Seite öffnen darf; ohne Netz bleiben die Einträge stehen. Vereins-Admins blenden sie je Plugin aus („Einträge in der App zeigen“).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Plugin-Seiten vom Handy aus:&lt;/strong&gt; Die Apps für iOS, Android und Desktop öffnen eine Plugin-Seite mit einem Knopf im Browser des Geräts, ohne neue Anmeldung. Der Link gilt einmal und zwei Minuten lang.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Hinweise für Vereins-Admins:&lt;/strong&gt; Fehlt einem aktiven Plugin eine Pflichtangabe, steht das an seiner Karte und auf der Übersicht der Verwaltung. Bei „Öffentlich“ steht der Link zum Weitergeben oder dass das Plugin keine eigene Seite hat.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Plugins zeigen Termine des ganzen Vereins&lt;/strong&gt;, etwa der Kasse beim Prüfen einer Rechnung: mit dem Recht &lt;code&gt;events:read:club&lt;/code&gt; und nur, solange das Plugin nicht für alle freigegeben ist. Termine privater Gruppen bleiben außen vor.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Plugins, feste Obergrenzen:&lt;/strong&gt; Mit &lt;code&gt;limits&lt;/code&gt; im Manifest hält clubforge selbst ein, dass es höchstens zehn Plätze je Schicht, ein Boot nur einmal je Zeit oder eine Stimme je Person gibt, auch wenn mehrere im selben Moment speichern (Anleitung).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Plugins ausprobieren:&lt;/strong&gt; &lt;code&gt;python3 scripts/plugin.py serve &amp;lt;ordner&amp;gt;&lt;/code&gt; liest mit &lt;code&gt;--termine &amp;lt;datei.json&amp;gt;&lt;/code&gt; eigene Termine.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;„Wichtig“ mit Ende:&lt;/strong&gt; Wer eine wichtige Neuigkeit schreibt, kann festlegen, bis wann sie oben auf „Heute“ steht. Ohne Datum sind es 14 Tage ab der Veröffentlichung. Danach steht sie wie jede andere unter den Neuigkeiten. Das Ende lässt sich auch später ändern.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Geändert&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Neue Oberfläche:&lt;/strong&gt; Jede Art von Bedienung hat jetzt ihre eigene Form: Aktionen sind Knöpfe, Auswahlen eine Schiene, Zu- und Absagen ein breites Antwortfeld und Einstellungen Schalter. Die Vereinsfarbe zeigt nur noch, wo man etwas tun kann oder etwas fehlt. „Minimalistisch“ behält sein Aussehen.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Gruppenfarben&lt;/strong&gt;, die sich kaum unterscheiden, zeigt die App in deutlich verschiedenen Tönen. Die eingestellte Farbe ändert sich dadurch nicht.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Lange Wörter&lt;/strong&gt; werden im Web, in der Desktop-App und auf Android an der Silbe getrennt.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Plugins:&lt;/strong&gt; Ist ein Plugin nur für Gruppen freigegeben und seine Seite will etwas für den ganzen Verein speichern, meldet clubforge jetzt genau das (&lt;code&gt;limited_to_groups&lt;/code&gt;) statt „nicht erlaubt“.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Behoben&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Abmelden:&lt;/strong&gt; Was die App dabei nicht vom Gerät löschen kann, löscht sie beim nächsten Start.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Neue Termine&lt;/strong&gt; schlagen spätabends und nachts den nächsten Abend um 18 Uhr vor statt Mitternacht. Was beim Anlegen noch fehlt, steht nicht mehr in Rot da.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Verwaltung:&lt;/strong&gt; „Orte“ und „Protokoll“ passen auf schmale Bildschirme, und im Menü ist nur noch der offene Bereich markiert.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Unbekannte Adressen&lt;/strong&gt; zeigen einen Hinweis in der Sprache der App und den Weg zurück statt einer englischen Fehlerseite.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Dunkle Ansicht:&lt;/strong&gt; Eingabefelder haben wieder einen sichtbaren Rahmen.&lt;/li&gt;
+&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <title>clubforge 0.8.2</title>
     <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.8.2</id>
@@ -252,28 +287,6 @@
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;Filter über Chats und Suche im Browser:&lt;/strong&gt; Die kompakten Filter hatten dort nur eine 34 px hohe Tippfläche; sie ist wieder 44 px hoch, sichtbar bleiben sie so klein wie in 0.4.2.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Verwaltung › Verein am Handy:&lt;/strong&gt; Die Spalte „Name und Farben“ ragte bei schmalem Bildschirm über den Rand.&lt;/li&gt;
-&lt;/ul&gt;</content>
-  </entry>
-  <entry>
-    <title>clubforge 0.4.2</title>
-    <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.4.2</id>
-    <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.4.2"/>
-    <updated>2026-10-24T12:00:00Z</updated>
-    <content type="html">&lt;h2&gt;Geändert&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Schnellerer erster Abgleich auf neuen Geräten:&lt;/strong&gt; Der Server verdichtet den Sync-Speicher täglich nach dem Backup (&lt;code&gt;deploy/powersync-compact.sh&lt;/code&gt;); ein neues Gerät lädt nur noch den aktuellen Stand statt aller früheren Änderungen. &lt;code&gt;check.sh&lt;/code&gt; meldet, wenn das länger nicht gelaufen ist.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Datum mit Jahr:&lt;/strong&gt; Das Termindetail nennt das Jahr immer, Listen, Chat und Benachrichtigungen bei Tagen außerhalb des laufenden Jahres.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Chats und Suche übersichtlicher:&lt;/strong&gt; Personen erscheinen in der Chat-Liste rund mit Profilbild, Gruppen eckig, Themen mit Raute in der Farbe ihrer Gruppe. Die Filter über Chats und Suche sind kompakter, Art und Reihenfolge der Suchergebnisse stehen in einer Zeile. Ältere Termine aus der Suche zeigen ihr Datum mit Jahr.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Suche genauer:&lt;/strong&gt; Bei mehreren Wörtern findet die Suche nur noch, was alle enthält („baden marathon“ also nicht mehr alles mit „baden“ oder „marathon“), wie schon die Suche auf dem Gerät. Tippfehler gleicht sie nur noch aus, wenn es keine genauen Treffer gibt, und erst ab sechs Buchstaben.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Mehr Suchergebnisse:&lt;/strong&gt; Statt einer festen Grenze von 20 je Art lädt „Weitere laden“ die nächsten nach (bis 100). Wo eine Zahl nur eine Grenze ist, steht sie als „20+“ statt als Gesamtzahl.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Karte am Ort:&lt;/strong&gt; Die kleine Karte zeigt mehr Umgebung und öffnet sich zum Zoomen und Verschieben im Vollbild.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;Behoben&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Ältere Termine zeigen, wer dabei war:&lt;/strong&gt; Termine vor dem Abgleich-Zeitraum nennen wieder die Teilnehmenden und Gäste, nicht nur die Zahl. Ist die Teilnehmerliste nur für Verantwortliche, bleibt es wie im Termin bei den Zahlen.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Kalender springt nicht mehr auf heute:&lt;/strong&gt; Aus einem Termin zurück stehen Ansicht, Woche bzw. Monat, der gewählte Tag und die Scrollposition wieder da.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Kalender in Farbe:&lt;/strong&gt; Monatsblatt, Monatsansicht und Wochenleiste zeigen die Punkte in den Farben der Gruppen wie die Wochenansicht. „Heute“ steht neben den Pfeilen immer da (die Pfeile springen beim Blättern nicht mehr), und das Blatt „Zu einem Datum springen“ hat immer sechs Wochen.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Chat blieb ungelesen:&lt;/strong&gt; Stand nach der Nachricht der anderen schon die eigene Antwort, wurde die Unterhaltung beim Öffnen nicht als gelesen markiert.&lt;/li&gt;
 &lt;/ul&gt;</content>
   </entry>
 </feed>

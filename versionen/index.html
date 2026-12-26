@@ -47,11 +47,43 @@
   <div class="wrap">
     <h1>Versionen</h1>
     <p class="lead">Was sich mit jeder Version geändert hat, aus Sicht der Mitglieder und Admins. Hinweise für die Server-Betreuung stehen bei jedem Update in der Betriebsanleitung; welche App zu welchem Server passt, steht unter <a href="../betrieb/#versionen">Betrieb</a>.</p>
-    <p class="meta-row"><a href="#v0.8.2">0.8.2</a> · <a href="#v0.8.1">0.8.1</a> · <a href="#v0.8.0">0.8.0</a> · <a href="#v0.7.0">0.7.0</a> · <a href="#v0.6.1">0.6.1</a> · <a href="#v0.6.0">0.6.0</a> · <a href="#v0.5.2">0.5.2</a> · <a href="#v0.5.1">0.5.1</a> · <a href="#v0.5.0">0.5.0</a> · <a href="#v0.4.2">0.4.2</a> · <a href="feed.xml">Feed abonnieren (Atom)</a></p>
+    <p class="meta-row"><a href="#v0.8.3">0.8.3</a> · <a href="#v0.8.2">0.8.2</a> · <a href="#v0.8.1">0.8.1</a> · <a href="#v0.8.0">0.8.0</a> · <a href="#v0.7.0">0.7.0</a> · <a href="#v0.6.1">0.6.1</a> · <a href="#v0.6.0">0.6.0</a> · <a href="#v0.5.2">0.5.2</a> · <a href="#v0.5.1">0.5.1</a> · <a href="#v0.5.0">0.5.0</a> · <a href="feed.xml">Feed abonnieren (Atom)</a></p>
   </div>
 </section>
 <section class="prose-sec">
   <div class="wrap prose">
+<article class="release" id="v0.8.3">
+<h2>Version 0.8.3 <small>26.12.2026</small></h2>
+<h3>Neu</h3>
+<ul>
+<li><strong>Plugins benachrichtigen Personen und Rollen:</strong> Ein Plugin kann einzelne Personen benachrichtigen, die ihm zugestimmt haben, und alle mit einer seiner Rollen, etwa „Neuer Beleg“ an die Kasse. Es steht immer als Absender davor. Aus einer Seite heraus geht das nur mit festem Text aus dem Plugin. Wer von einem Plugin nichts hören will, schaltet es unter Ich › Plugins stumm; die Art „Nachricht eines Plugins“ steht auch in den Benachrichtigungen.</li>
+<li><strong>Plugins und Dienste lesen Verantwortliche:</strong> Mit den Rechten für Termine und Mitglieder steht bei jedem Termin, wer ihn verantwortet, für Dienste auch der Grund einer Absage.</li>
+<li>**<code>url</code> bei Benachrichtigungen von Integrationen** nimmt nur noch Pfade zu Seiten der App an, nichts unter <code>/api</code> und <code>/plugins</code>.</li>
+<li><strong>Plugins lesen Zu- und Absagen</strong>, aber nur von Mitgliedern freigegebener Gruppen, die dem eigens zugestimmt haben. Termine, deren Teilnehmerliste nur Verantwortliche sehen oder die auch an eine private Gruppe gehen, bleiben außen vor.</li>
+<li><strong>Plugin-Seiten im Menü:</strong> Seiten eines Plugins stehen unter „Apps“ in der Seitenleiste, unter „Verein“ und im Profil, dazu feste Karten unter „Verein“ und am Termin. Zu sehen bekommt sie nur, wer die Seite öffnen darf; ohne Netz bleiben die Einträge stehen. Vereins-Admins blenden sie je Plugin aus („Einträge in der App zeigen“).</li>
+<li><strong>Plugin-Seiten vom Handy aus:</strong> Die Apps für iOS, Android und Desktop öffnen eine Plugin-Seite mit einem Knopf im Browser des Geräts, ohne neue Anmeldung. Der Link gilt einmal und zwei Minuten lang.</li>
+<li><strong>Hinweise für Vereins-Admins:</strong> Fehlt einem aktiven Plugin eine Pflichtangabe, steht das an seiner Karte und auf der Übersicht der Verwaltung. Bei „Öffentlich“ steht der Link zum Weitergeben oder dass das Plugin keine eigene Seite hat.</li>
+<li><strong>Plugins zeigen Termine des ganzen Vereins</strong>, etwa der Kasse beim Prüfen einer Rechnung: mit dem Recht <code>events:read:club</code> und nur, solange das Plugin nicht für alle freigegeben ist. Termine privater Gruppen bleiben außen vor.</li>
+<li><strong>Plugins, feste Obergrenzen:</strong> Mit <code>limits</code> im Manifest hält clubforge selbst ein, dass es höchstens zehn Plätze je Schicht, ein Boot nur einmal je Zeit oder eine Stimme je Person gibt, auch wenn mehrere im selben Moment speichern (Anleitung).</li>
+<li><strong>Plugins ausprobieren:</strong> <code>python3 scripts/plugin.py serve &lt;ordner&gt;</code> liest mit <code>--termine &lt;datei.json&gt;</code> eigene Termine.</li>
+<li><strong>„Wichtig“ mit Ende:</strong> Wer eine wichtige Neuigkeit schreibt, kann festlegen, bis wann sie oben auf „Heute“ steht. Ohne Datum sind es 14 Tage ab der Veröffentlichung. Danach steht sie wie jede andere unter den Neuigkeiten. Das Ende lässt sich auch später ändern.</li>
+</ul>
+<h3>Geändert</h3>
+<ul>
+<li><strong>Neue Oberfläche:</strong> Jede Art von Bedienung hat jetzt ihre eigene Form: Aktionen sind Knöpfe, Auswahlen eine Schiene, Zu- und Absagen ein breites Antwortfeld und Einstellungen Schalter. Die Vereinsfarbe zeigt nur noch, wo man etwas tun kann oder etwas fehlt. „Minimalistisch“ behält sein Aussehen.</li>
+<li><strong>Gruppenfarben</strong>, die sich kaum unterscheiden, zeigt die App in deutlich verschiedenen Tönen. Die eingestellte Farbe ändert sich dadurch nicht.</li>
+<li><strong>Lange Wörter</strong> werden im Web, in der Desktop-App und auf Android an der Silbe getrennt.</li>
+<li><strong>Plugins:</strong> Ist ein Plugin nur für Gruppen freigegeben und seine Seite will etwas für den ganzen Verein speichern, meldet clubforge jetzt genau das (<code>limited_to_groups</code>) statt „nicht erlaubt“.</li>
+</ul>
+<h3>Behoben</h3>
+<ul>
+<li><strong>Abmelden:</strong> Was die App dabei nicht vom Gerät löschen kann, löscht sie beim nächsten Start.</li>
+<li><strong>Neue Termine</strong> schlagen spätabends und nachts den nächsten Abend um 18 Uhr vor statt Mitternacht. Was beim Anlegen noch fehlt, steht nicht mehr in Rot da.</li>
+<li><strong>Verwaltung:</strong> „Orte“ und „Protokoll“ passen auf schmale Bildschirme, und im Menü ist nur noch der offene Bereich markiert.</li>
+<li><strong>Unbekannte Adressen</strong> zeigen einen Hinweis in der Sprache der App und den Weg zurück statt einer englischen Fehlerseite.</li>
+<li><strong>Dunkle Ansicht:</strong> Eingabefelder haben wieder einen sichtbaren Rahmen.</li>
+</ul>
+</article>
 <article class="release" id="v0.8.2">
 <h2>Version 0.8.2 <small>25.12.2026</small></h2>
 <h3>Neu</h3>
@@ -270,25 +302,6 @@
 <ul>
 <li><strong>Filter über Chats und Suche im Browser:</strong> Die kompakten Filter hatten dort nur eine 34 px hohe Tippfläche; sie ist wieder 44 px hoch, sichtbar bleiben sie so klein wie in 0.4.2.</li>
 <li><strong>Verwaltung › Verein am Handy:</strong> Die Spalte „Name und Farben“ ragte bei schmalem Bildschirm über den Rand.</li>
-</ul>
-</article>
-<article class="release" id="v0.4.2">
-<h2>Version 0.4.2 <small>24.10.2026</small></h2>
-<h3>Geändert</h3>
-<ul>
-<li><strong>Schnellerer erster Abgleich auf neuen Geräten:</strong> Der Server verdichtet den Sync-Speicher täglich nach dem Backup (<code>deploy/powersync-compact.sh</code>); ein neues Gerät lädt nur noch den aktuellen Stand statt aller früheren Änderungen. <code>check.sh</code> meldet, wenn das länger nicht gelaufen ist.</li>
-<li><strong>Datum mit Jahr:</strong> Das Termindetail nennt das Jahr immer, Listen, Chat und Benachrichtigungen bei Tagen außerhalb des laufenden Jahres.</li>
-<li><strong>Chats und Suche übersichtlicher:</strong> Personen erscheinen in der Chat-Liste rund mit Profilbild, Gruppen eckig, Themen mit Raute in der Farbe ihrer Gruppe. Die Filter über Chats und Suche sind kompakter, Art und Reihenfolge der Suchergebnisse stehen in einer Zeile. Ältere Termine aus der Suche zeigen ihr Datum mit Jahr.</li>
-<li><strong>Suche genauer:</strong> Bei mehreren Wörtern findet die Suche nur noch, was alle enthält („baden marathon“ also nicht mehr alles mit „baden“ oder „marathon“), wie schon die Suche auf dem Gerät. Tippfehler gleicht sie nur noch aus, wenn es keine genauen Treffer gibt, und erst ab sechs Buchstaben.</li>
-<li><strong>Mehr Suchergebnisse:</strong> Statt einer festen Grenze von 20 je Art lädt „Weitere laden“ die nächsten nach (bis 100). Wo eine Zahl nur eine Grenze ist, steht sie als „20+“ statt als Gesamtzahl.</li>
-<li><strong>Karte am Ort:</strong> Die kleine Karte zeigt mehr Umgebung und öffnet sich zum Zoomen und Verschieben im Vollbild.</li>
-</ul>
-<h3>Behoben</h3>
-<ul>
-<li><strong>Ältere Termine zeigen, wer dabei war:</strong> Termine vor dem Abgleich-Zeitraum nennen wieder die Teilnehmenden und Gäste, nicht nur die Zahl. Ist die Teilnehmerliste nur für Verantwortliche, bleibt es wie im Termin bei den Zahlen.</li>
-<li><strong>Kalender springt nicht mehr auf heute:</strong> Aus einem Termin zurück stehen Ansicht, Woche bzw. Monat, der gewählte Tag und die Scrollposition wieder da.</li>
-<li><strong>Kalender in Farbe:</strong> Monatsblatt, Monatsansicht und Wochenleiste zeigen die Punkte in den Farben der Gruppen wie die Wochenansicht. „Heute“ steht neben den Pfeilen immer da (die Pfeile springen beim Blättern nicht mehr), und das Blatt „Zu einem Datum springen“ hat immer sechs Wochen.</li>
-<li><strong>Chat blieb ungelesen:</strong> Stand nach der Nachricht der anderen schon die eigene Antwort, wurde die Unterhaltung beim Öffnen nicht als gelesen markiert.</li>
 </ul>
 </article>
   </div>
