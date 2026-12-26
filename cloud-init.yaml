@@ -1,7 +1,7 @@
 #cloud-config
 # clubforge auf einem frischen Server einrichten (cloud-init user-data, für alle Anbieter nutzbar).
 # Debian 12/13 oder Ubuntu 24.04. Die Werte im Block "Einstellungen" anpassen, den Rest unverändert lassen.
-# Vor dem Start: DNS-Einträge für die drei Namen auf die öffentliche IP des Servers setzen (siehe docs/betrieb/dns.md);
+# Vor dem Start: DNS-Einträge für alle Namen (app., sync., mit Zitadel auch login.) auf die öffentliche IP des Servers setzen (siehe docs/betrieb/dns.md);
 # sonst bricht die Installation bei der DNS-Prüfung ab (Protokoll: /var/log/clubforge-install.log).
 #
 # Der Server holt das Installationsskript von der Projektwebseite und das fertige Image aus der Registry; er braucht
@@ -43,7 +43,7 @@ write_files:
       GROUP_ONE=""       # z. B. Gruppe
       GROUP_OTHER=""     # z. B. Gruppen
       GROUP_GENDER=""    # m, f oder n
-      # Erste Admin-Person gleich anlegen (E-Mail = ADMIN_EMAIL); das Einmalpasswort steht danach in /root/clubforge-erste-anmeldung.txt
+      # Erste Admin-Person gleich anlegen (E-Mail = ADMIN_EMAIL); der Anmelde-Link (mit Zitadel ein Einmalpasswort) steht danach in /root/clubforge-erste-anmeldung.txt
       ADMIN_FIRST=""
       ADMIN_LAST=""
       # Öffentlicher age-Schlüssel (age1…) für Backups; leer = ein Schlüsselpaar wird erzeugt und liegt in /root/clubforge-backup-key.txt

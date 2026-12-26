@@ -14,7 +14,7 @@
     textTofu: 'without \' " $ \\ ` (OpenTofu template)',
     s3Tofu: 'letters, digits, . _ - (OpenTofu template)',
     httpsOnly: 'https:// only (OpenTofu template)',
-    version: 'form x.y.z, e.g. 0.8.1',
+    version: 'form x.y.z, e.g. 0.8.2',
     logo: 'https address ending in .svg, .png, .webp or .jpg',
     color: 'color of the form #rrggbb',
     both: 'first and last name belong together',
@@ -25,7 +25,6 @@
     age: 'form age1… (62 characters, from age-keygen)',
     sshkey: 'a public key such as ssh-ed25519 AAAA… name@computer',
     cidr: 'addresses with prefix, e.g. 203.0.113.7/32',
-    zone: 'works in the template only with Zitadel; leave empty and set the records yourself',
     firstLast: 'FIRST_NAME LAST_NAME',
     cLink: 'sign-in link for the first admin',
     cPw: 'one-time password of the first admin',
@@ -46,7 +45,7 @@
     textTofu: 'ohne \' " $ \\ ` (OpenTofu-Vorlage)',
     s3Tofu: 'Buchstaben, Ziffern, . _ - (OpenTofu-Vorlage)',
     httpsOnly: 'nur https:// (OpenTofu-Vorlage)',
-    version: 'Form x.y.z, z. B. 0.8.1',
+    version: 'Form x.y.z, z. B. 0.8.2',
     logo: 'https-Adresse auf .svg, .png, .webp oder .jpg',
     color: 'Farbe der Form #rrggbb',
     both: 'Vor- und Nachname gehören zusammen',
@@ -57,7 +56,6 @@
     age: 'Form age1… (62 Zeichen, aus age-keygen)',
     sshkey: 'ein öffentlicher Schlüssel wie ssh-ed25519 AAAA… name@rechner',
     cidr: 'Adressen mit Präfix, z. B. 203.0.113.7/32',
-    zone: 'geht in der Vorlage nur mit Zitadel; leer lassen und die Einträge selbst setzen',
     firstLast: 'VORNAME NACHNAME',
     cLink: 'Anmelde-Link der ersten Admin-Person',
     cPw: 'Einmalpasswort der ersten Admin-Person',
@@ -160,8 +158,6 @@
       need('ssh_key', function (v) { return RE.sshkey.test(v); }, T.sshkey);
       if (cidrs().some(function (c) { return !RE.cidr.test(c); })) errs.push({ id: 'ssh_cidrs', msg: T.cidr });
       may('dns_zone', isHost, T.host);
-      // Die Vorlage legt je Name einen Eintrag an, mit leerem login_host einen ohne Namen
-      if (val('dns_zone') && !zitadel()) errs.push({ id: 'dns_zone', msg: T.zone });
     }
     return errs;
   }

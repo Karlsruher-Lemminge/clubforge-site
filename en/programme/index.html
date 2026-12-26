@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programs and plugins – clubforge</title>
+<meta name="description" content="Connecting your own programs, AI assistants, and plugins to clubforge: the ways there are, who allows them, and what happens to the data.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f1e9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14110f" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://karlsruher-lemminge.github.io/clubforge-site/en/programme/">
+<link rel="alternate" hreflang="de" href="https://karlsruher-lemminge.github.io/clubforge-site/programme/">
+<link rel="alternate" hreflang="en" href="https://karlsruher-lemminge.github.io/clubforge-site/en/programme/">
+<link rel="alternate" hreflang="x-default" href="https://karlsruher-lemminge.github.io/clubforge-site/programme/">
+<script src="../../lang.js"></script>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../config.js" defer></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="clubforge">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="clubforge: programs and plugins">
+<meta property="og:description" content="Keys, AI assistants, service accounts, and plugins: ways, approval, and privacy.">
+<meta property="og:image" content="https://karlsruher-lemminge.github.io/clubforge-site/og.png">
+<meta property="og:url" content="https://karlsruher-lemminge.github.io/clubforge-site/en/programme/">
+</head>
+<body>
+<a class="skip" href="#inhalt">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../../favicon.svg" alt="" width="28" height="28">clubforge</a>
+    <nav class="main" aria-label="Main">
+      <a class="hide-s" href="../#funktionen">Features</a>
+      <a class="hide-s" href="../fragen/">Questions</a>
+      <a class="hide-s" href="../umstieg/">Switching</a>
+      <a class="hide-s" href="../betrieb/">Operations</a>
+      <a class="show-s" href="#seiten">Menu</a>
+      <a class="nav-cta" href="../#anfangen">Get started</a>
+      <span class="lang" role="group" aria-label="Language"><a href="../../programme/" hreflang="de" lang="de">DE</a> <span aria-current="page" lang="en">EN</span></span>
+    </nav>
+  </div>
+</header>
+
+<main id="inhalt">
+<section class="hero page-head">
+  <div class="wrap">
+    <h1>Programs and plugins</h1>
+    <p class="lead">For whatever your club needs beyond clubforge: your own programs, AI assistants, and plugins. All of it is off by default, and day-to-day club life works without it.</p>
+  </div>
+</section>
+
+<section class="prose-sec">
+  <div class="wrap prose">
+    <h2 id="wege">Which way fits?</h2>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="The ways compared">
+      <table>
+        <thead><tr><th scope="col">You want to …</th><th scope="col">Way</th><th scope="col">Module to turn on</th></tr></thead>
+        <tbody>
+          <tr><td>get your own events into a script, or respond from a program</td><td><a href="#keys">Personal key</a></td><td>Access for programs</td></tr>
+          <tr><td>ask an AI assistant about events and news</td><td><a href="#assistenten">AI assistant (MCP)</a></td><td>Access for programs</td></tr>
+          <tr><td>connect one of the club’s tools, such as the hall schedule</td><td><a href="#werkzeuge">Service account and webhooks</a></td><td>Integrations</td></tr>
+          <tr><td>have pages of your own with forms and results</td><td><a href="#plugins">Plugin</a></td><td>Integrations</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Club admins turn on both modules under <strong>Admin › Modules</strong>. You can turn them off at any time.</p>
+
+    <h2 id="keys">Personal keys</h2>
+    <p>A key gives one of your own programs access. The program acts in the name of the person who created the key and may never do more than that person. It does not get to see private groups, private events, or chats.</p>
+    <ol>
+      <li><strong>Allow</strong>: Under Admin › Access for programs, club admins decide for each permission who may use it. There are four: Read, Write, Members and participants, and Publish news. At first, only club admins may read, and nobody may do anything else.</li>
+      <li><strong>Create</strong>: Under Me › Access for programs, you choose a name, permissions, and how long the key is valid (30, 90, or 365 days). The key is shown only once, and an email reports every new one.</li>
+      <li><strong>Revoke</strong>: The person and any club admin can do this, with immediate effect.</li>
+    </ol>
+    <p>A key is like a password: whoever has it can use it.</p>
+
+    <h2 id="assistenten">AI assistants</h2>
+    <p>Assistants such as Claude connect through the open protocol MCP, at the address <code>https://verein.example.org/mcp</code>. Then you can ask “When is practice this week?” or, with the Write permission, say “Accept for Tuesday”.</p>
+    <ul>
+      <li><strong>Connecting</strong>: You enter the address in the assistant, sign in to the club, and choose what it may do. Only Read is preselected. Programs such as Claude Code use a key.</li>
+      <li><strong>The club decides who may connect.</strong> At first, only Claude is allowed through the sign-in page. This list does not apply to keys.</li>
+      <li><strong>Changes</strong>: Anything that affects others, such as a cancellation, is shown as a preview first and carried out after a confirmation. The server cannot check whether a human read the preview. Every change is in the audit log.</li>
+      <li><strong>Not possible</strong>: deleting, reading or writing chats, administering the club.</li>
+    </ul>
+    <div class="callout">
+      <p><strong>Settle this first:</strong> Whatever an assistant reads goes to its provider and is processed there, including other people’s names if you allow the “Members and participants” permission. Assistants can be wrong, or fall for instructions planted in texts. The <a href="../datenschutz-hilfe/">privacy helpers</a> include a text block for this.</p>
+    </div>
+
+    <h2 id="werkzeuge">The club’s tools</h2>
+    <p>A service account belongs to the club, not to a person. With one, a hall schedule, for example, reads the events and shows a card on the home screen or in an event. Webhooks tell the tool when something changes. The tool runs at the club or with a contractor; it does not see private groups.</p>
+
+    <h2 id="plugins">Plugins</h2>
+    <p>A plugin brings pages of its own: a survey with results, an equipment list, a notice board. Usually a few people in the club write it for their own club. There is no marketplace.</p>
+    <h3>Uploading and approving</h3>
+    <ol>
+      <li>A club admin uploads the plugin in the browser under <strong>Admin › Plugins</strong>. Nothing runs until it is approved.</li>
+      <li>The approval shows which permissions it asks for, whether it recognizes members, and whether it sends data to other servers.</li>
+      <li>The admin chooses who may use it: everyone, club admins, club roles, groups, or individual people.</li>
+      <li>If a new version asks for more permissions, the old one keeps running until someone approves the new one.</li>
+      <li>Permissions and who may use it can be changed later, and an admin can turn the plugin off at any time.</li>
+    </ol>
+    <h3>Good to know</h3>
+    <ul>
+      <li><strong>Pages open in the browser</strong>, through their link. You can put it in a news post, for example.</li>
+      <li><strong>Choosing who may use a plugin does not fence off data</strong>: It controls who opens the pages. For everyone else, the app only hides the cards. And whatever a plugin may read, it reads across the whole club, except in private groups.</li>
+      <li><strong>Responsibility</strong> lies with the authors and your club. clubforge limits what a plugin may do but does not check its code. Whatever it may read, it can also pass on.</li>
+      <li><strong>Upkeep</strong>: Settle beforehand who fixes problems and who takes over when someone stops.</li>
+    </ul>
+
+    <h2 id="entwickeln">For people who program</h2>
+    <p>A simple plugin consists of a description (the manifest), HTML, and JavaScript, and needs no server of its own. There are templates for a form, a web app, and a service. You can try it without a test club, with Python and a browser:</p>
+    <pre>python3 scripts/plugin.py serve my-plugin</pre>
+    <p>The documentation sits with the source code and is in German:</p>
+    <ul>
+      <li><span data-repo="/blob/main/docs/plugins/README.md" data-label="Plugins">Plugins (follows with the source code)</span>: quick start, recipes, and reference</li>
+      <li><span data-repo="/blob/main/docs/plugins/betrieb.md" data-label="Running plugins">Running plugins (follows with the source code)</span>: uploading, approving, updating, removing</li>
+      <li><span data-repo="/blob/main/docs/api/README.md" data-label="Interfaces">Interfaces (follows with the source code)</span>: keys, service accounts, and webhooks with examples</li>
+      <li><span data-repo="/blob/main/docs/mcp/README.md" data-label="AI assistants">AI assistants (follows with the source code)</span>: connecting, managing, security</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav class="foot" id="seiten" aria-label="All pages">
+      <div><p class="foot-h">Discover</p><ul><li><a href="../">Overview</a></li><li><a href="../#tour">See it</a></li><li><a href="../#funktionen">Features</a></li><li><a href="../#stand">Status</a></li></ul></div>
+      <div><p class="foot-h">Decide</p><ul><li><a href="../fragen/">Questions</a></li><li><a href="../umstieg/">Switching</a></li><li><a href="../vergleich/">Comparison</a></li><li><a href="../datenschutz-hilfe/">Privacy helpers</a></li></ul></div>
+      <div><p class="foot-h">Run it</p><ul><li><a href="../#anfangen">Get started</a></li><li><a href="../betrieb/">Operations</a></li><li><a href="../anleitung/">Installation guide</a></li><li><a href="../einrichten/">Setup assistant</a></li><li><a href="../programme/" aria-current="page">Programs and plugins</a></li><li><a href="../versionen/">Versions</a></li><li><span data-repo="" data-label="Source code">Source code follows</span></li></ul></div>
+      <div><p class="foot-h">For members</p><ul><li><a href="../join/">Invitation page</a></li><li><a href="../konto-loeschen/">Delete account</a></li></ul></div>
+    </nav>
+    <span class="foot-meta">clubforge · AGPL-3.0-or-later</span>
+  </div>
+</footer>
+</body>
+</html>

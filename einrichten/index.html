@@ -70,7 +70,7 @@
   <fieldset>
     <legend>2. Namen</legend>
     <p class="hint">Zwei Adressen eurer Domain zeigen auf den Server. Ein späterer Wechsel meldet alle Geräte ab, also vorher festlegen.</p>
-    <div class="field"><label for="domain">Domain des Vereins</label><input id="domain" autocomplete="off" spellcheck="false" placeholder="mein-verein.de"><small class="field-err" id="domain_err"></small></div>
+    <div class="field"><label for="domain">Domain des Vereins</label><input id="domain" autocomplete="off" spellcheck="false" placeholder="mein-verein.example"><small class="field-err" id="domain_err"></small></div>
     <details>
       <summary>Namen anpassen (Standard: app., sync.)</summary>
       <div class="cols2">
@@ -84,7 +84,7 @@
     <legend>3. Verein</legend>
     <div class="cols2">
       <div class="field"><label for="club">Name des Vereins</label><input id="club" autocomplete="organization" placeholder="Mein Verein"><small class="field-err" id="club_err"></small></div>
-      <div class="field"><label for="email">E-Mail der Administration</label><input id="email" type="email" autocomplete="email" placeholder="vorstand@mein-verein.de"><small class="field-err" id="email_err"></small></div>
+      <div class="field"><label for="email">E-Mail der Administration</label><input id="email" type="email" autocomplete="email" placeholder="vorstand@mein-verein.example"><small class="field-err" id="email_err"></small></div>
       <div class="field"><label for="admin_first">Erste Admin-Person: Vorname</label><input id="admin_first" autocomplete="given-name" placeholder="leer = später anlegen"><small class="field-err" id="admin_first_err"></small></div>
       <div class="field"><label for="admin_last">Nachname</label><input id="admin_last" autocomplete="family-name"><small class="field-err" id="admin_last_err"></small></div>
       <div class="field"><label for="version">Version</label><input id="version" autocomplete="off" spellcheck="false" placeholder="leer = neueste"><small class="field-err" id="version_err"></small></div>
@@ -116,8 +116,8 @@
       <summary>Logo und Farben</summary>
       <p class="hint">Später jederzeit in der App änderbar.</p>
       <div class="cols2">
-        <div class="field"><label for="logo">Logo für dunklen Grund (https://…)</label><input id="logo" type="url" spellcheck="false" placeholder="https://mein-verein.de/logo-weiss.svg"><small class="field-err" id="logo_err"></small></div>
-        <div class="field"><label for="logo_light">Logo für hellen Grund (https://…)</label><input id="logo_light" type="url" spellcheck="false" placeholder="https://mein-verein.de/logo-dunkel.svg"><small class="field-err" id="logo_light_err"></small></div>
+        <div class="field"><label for="logo">Logo für dunklen Grund (https://…)</label><input id="logo" type="url" spellcheck="false" placeholder="https://mein-verein.example/logo-weiss.svg"><small class="field-err" id="logo_err"></small></div>
+        <div class="field"><label for="logo_light">Logo für hellen Grund (https://…)</label><input id="logo_light" type="url" spellcheck="false" placeholder="https://mein-verein.example/logo-dunkel.svg"><small class="field-err" id="logo_light_err"></small></div>
       </div>
       <div class="cols3">
         <div class="field"><label for="primary">Hauptfarbe</label><span class="color"><span class="swatch" id="primary_sw"></span><input id="primary" spellcheck="false" placeholder="#117733"></span><small class="field-err" id="primary_err"></small></div>
@@ -161,7 +161,7 @@
       <div class="field"><label for="ssh_key">Öffentlicher SSH-Schlüssel</label><input id="ssh_key" spellcheck="false" autocomplete="off" placeholder="ssh-ed25519 AAAA… name@rechner"><small class="field-err" id="ssh_key_err"></small></div>
       <div class="cols2">
         <div class="field"><label for="ssh_cidrs">SSH nur von (leer = überall)</label><input id="ssh_cidrs" spellcheck="false" placeholder="203.0.113.7/32"><small class="field-err" id="ssh_cidrs_err"></small></div>
-        <div class="field"><label for="dns_zone">Zone in Hetzner DNS (nur mit Zitadel)</label><input id="dns_zone" spellcheck="false" placeholder="mein-verein.de"><small class="field-err" id="dns_zone_err"></small></div>
+        <div class="field"><label for="dns_zone">Zone in Hetzner DNS (optional)</label><input id="dns_zone" spellcheck="false" placeholder="mein-verein.example"><small class="field-err" id="dns_zone_err"></small></div>
       </div>
     </div>
   </fieldset>
@@ -257,7 +257,7 @@ $(tofu output -raw installationsprotokoll)    <span class="c"># Fortschritt bis 
     <nav class="foot" id="seiten" aria-label="Alle Seiten">
       <div><p class="foot-h">Kennenlernen</p><ul><li><a href="../">Übersicht</a></li><li><a href="../#tour">Ansehen</a></li><li><a href="../#funktionen">Funktionen</a></li><li><a href="../#stand">Stand</a></li></ul></div>
       <div><p class="foot-h">Entscheiden</p><ul><li><a href="../fragen/">Fragen</a></li><li><a href="../umstieg/">Umstieg</a></li><li><a href="../vergleich/">Vergleich</a></li><li><a href="../datenschutz-hilfe/">Datenschutz-Hilfen</a></li></ul></div>
-      <div><p class="foot-h">Betreiben</p><ul><li><a href="../#anfangen">Loslegen</a></li><li><a href="../betrieb/">Betrieb</a></li><li><a href="../anleitung/">Anleitung</a></li><li><a href="../einrichten/" aria-current="page">Assistent</a></li><li><a href="../versionen/">Versionen</a></li><li><span data-repo="" data-label="Quellcode">Quellcode folgt</span></li></ul></div>
+      <div><p class="foot-h">Betreiben</p><ul><li><a href="../#anfangen">Loslegen</a></li><li><a href="../betrieb/">Betrieb</a></li><li><a href="../anleitung/">Anleitung</a></li><li><a href="../einrichten/" aria-current="page">Assistent</a></li><li><a href="../programme/">Programme und Plugins</a></li><li><a href="../versionen/">Versionen</a></li><li><span data-repo="" data-label="Quellcode">Quellcode folgt</span></li></ul></div>
       <div><p class="foot-h">Für Mitglieder</p><ul><li><a href="../join/">Einladungsseite</a></li><li><a href="../konto-loeschen/">Konto löschen</a></li></ul></div>
     </nav>
     <span class="foot-meta">clubforge · AGPL-3.0-or-later</span>

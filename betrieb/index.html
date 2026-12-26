@@ -66,7 +66,7 @@ sudo --preserve-env=CF_SMTP_PASSWORD bash install.sh \
   --app app.mein-verein.example \
   --sync sync.mein-verein.example \
   --email vorstand@mein-verein.example \
-  --club "Mein Verein" --version 0.8.1 \
+  --club "Mein Verein" --version 0.8.2 \
   --logo https://mein-verein.example/logo-weiss.svg \
   --primary '#117733' --dark '#0a2a14' \
   --smtp-host smtp.example.org --smtp-user noreply@mein-verein.example \
@@ -172,7 +172,7 @@ sudo --preserve-env=CF_SMTP_PASSWORD bash install.sh \
         <table>
           <thead><tr><th scope="col">Server-Version</th><th scope="col">Web-App</th><th scope="col">Verlangt mindestens App</th></tr></thead>
           <tbody>
-            <tr><td>0.7.0 bis 0.8.1</td><td>dieselbe Version, kommt vom eigenen Server</td><td>0.7.0 (neue Anmeldung)</td></tr>
+            <tr><td>0.7.0 bis 0.8.2</td><td>dieselbe Version, kommt vom eigenen Server</td><td>0.7.0 (neue Anmeldung)</td></tr>
             <tr><td>0.1.0 bis 0.6.1</td><td>dieselbe Version, kommt vom eigenen Server</td><td>0.1.0</td></tr>
           </tbody>
         </table>
@@ -196,9 +196,9 @@ sudo --preserve-env=CF_SMTP_PASSWORD bash install.sh \
     <figure>
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../img/architektur-dunkel.svg">
-        <img class="arch" src="../img/architektur-hell.svg" width="1300" height="570" alt="Architektur: Die Expo-App mit lokaler SQLite-Datenbank spricht über Caddy mit FastAPI-API und PowerSync, optional auch mit Zitadel; Worker und PostgreSQL liegen auf dem Vereinsserver, Mail, Web Push und das Push-Gateway sind externe Dienste." loading="lazy" decoding="async">
+        <img class="arch" src="../img/architektur-hell.svg" width="1300" height="570" alt="Architektur: Die Expo-App mit lokaler SQLite-Datenbank spricht über Caddy mit FastAPI-API und PowerSync; Worker, PostgreSQL und auf Wunsch Zitadel laufen auf dem Vereinsserver. Mail, Web Push und Push-Gateway sind extern, Programme und Plugins greifen über die API zu." loading="lazy" decoding="async">
       </picture>
-      <figcaption>Gerät, Vereinsserver und externe Dienste. Zitadel ist seit 0.7.0 optional. Gestrichelt: das Push-Gateway des Projekts für die Apps, erst mit den Store-Apps im Einsatz.</figcaption>
+      <figcaption>Gerät, Vereinsserver und externe Dienste. Gestrichelt: optional.</figcaption>
     </figure>
   </div>
 </section>
@@ -209,7 +209,7 @@ sudo --preserve-env=CF_SMTP_PASSWORD bash install.sh \
     <nav class="foot" id="seiten" aria-label="Alle Seiten">
       <div><p class="foot-h">Kennenlernen</p><ul><li><a href="../">Übersicht</a></li><li><a href="../#tour">Ansehen</a></li><li><a href="../#funktionen">Funktionen</a></li><li><a href="../#stand">Stand</a></li></ul></div>
       <div><p class="foot-h">Entscheiden</p><ul><li><a href="../fragen/">Fragen</a></li><li><a href="../umstieg/">Umstieg</a></li><li><a href="../vergleich/">Vergleich</a></li><li><a href="../datenschutz-hilfe/">Datenschutz-Hilfen</a></li></ul></div>
-      <div><p class="foot-h">Betreiben</p><ul><li><a href="../#anfangen">Loslegen</a></li><li><a href="../betrieb/" aria-current="page">Betrieb</a></li><li><a href="../anleitung/">Anleitung</a></li><li><a href="../einrichten/">Assistent</a></li><li><a href="../versionen/">Versionen</a></li><li><span data-repo="" data-label="Quellcode">Quellcode folgt</span></li></ul></div>
+      <div><p class="foot-h">Betreiben</p><ul><li><a href="../#anfangen">Loslegen</a></li><li><a href="../betrieb/" aria-current="page">Betrieb</a></li><li><a href="../anleitung/">Anleitung</a></li><li><a href="../einrichten/">Assistent</a></li><li><a href="../programme/">Programme und Plugins</a></li><li><a href="../versionen/">Versionen</a></li><li><span data-repo="" data-label="Quellcode">Quellcode folgt</span></li></ul></div>
       <div><p class="foot-h">Für Mitglieder</p><ul><li><a href="../join/">Einladungsseite</a></li><li><a href="../konto-loeschen/">Konto löschen</a></li></ul></div>
     </nav>
     <span class="foot-meta">clubforge · AGPL-3.0-or-later</span>

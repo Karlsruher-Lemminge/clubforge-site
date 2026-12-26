@@ -8,6 +8,54 @@
   <updated>2026-12-25T12:00:00Z</updated>
   <author><name>clubforge</name></author>
   <entry>
+    <title>clubforge 0.8.2</title>
+    <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.8.2</id>
+    <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.8.2"/>
+    <updated>2026-12-25T12:00:00Z</updated>
+    <content type="html">&lt;h2&gt;Neu&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Plugins für einen Teil des Vereins:&lt;/strong&gt; Unter Verwaltung › Plugins legen Vereins-Admins fest, wer ein Plugin nutzen darf: alle, Vereins-Admins, Vereinsrollen, Gruppen oder einzelne Personen. Alle anderen sehen es nicht. Installierte Plugins bleiben für alle offen, bis jemand das ändert.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Zugriff für Programme&lt;/strong&gt; (Modul, standardmäßig aus): Mitglieder legen unter Ich › Zugriff für Programme Keys an, mit denen eigene Programme in ihrem Namen auf den Verein zugreifen. Ein Key gilt 30, 90 oder 365 Tage, erscheint nur einmal und lässt sich jederzeit widerrufen; über jeden neuen kommt eine Mail. Vereins-Admins legen unter Verwaltung › Zugriff für Programme je Recht fest, wer das darf, und können Keys widerrufen. Am Anfang dürfen nur sie lesen. Abrufen lassen sich eigene Termine, Termine, Gruppen, Neuigkeiten, Teilnehmende und Mitglieder, nie etwas aus privaten Bereichen (docs/api). Mit eigenem Recht können Programme auch zu- und absagen, Termine anlegen, ändern und absagen und Neuigkeiten entwerfen und veröffentlichen: höchstens 30 Änderungen und 60 Vorschauen pro Stunde, und was andere betrifft, erst nach Vorschau und Bestätigung. Jede Änderung steht mit dem Namen des Keys im Audit-Log.&lt;/li&gt;
+&lt;li&gt;Wer für einen neuen Key eine neue Anmeldung braucht, wird vom Anbieter nach Möglichkeit wirklich neu gefragt. Nennt der Anbieter den Zeitpunkt seiner letzten Anmeldung, zählt auch der.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Dokumentation der Schnittstellen&lt;/strong&gt; mit echten Beispielen: docs/api für eigene Programme, Dienstkonten und Webhooks, docs/mcp für Assistenten.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Assistenten verbinden (MCP):&lt;/strong&gt; Mit einem solchen Key nutzen Assistenten wie Claude Code dieselben Funktionen unter &lt;code&gt;/mcp&lt;/code&gt;. Sie bekommen nur angeboten, was der Key gerade darf. Vereins-Admins können Assistenten getrennt von den Keys abschalten.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Assistenten ohne Key verbinden:&lt;/strong&gt; Claude lässt sich auch über eine Anmeldeseite verbinden. Man meldet sich beim Verein an, sieht, wer zugreifen will, und wählt, was er darf; vorausgewählt ist nur Lesen. Dafür meldet man sich noch einmal an, wie bei einem Key. Verbindungen stehen unter Ich › Zugriff für Programme und lassen sich dort trennen, über jede neue kommt eine Mail. Vereins-Admins legen fest, welche Anbieter sich verbinden dürfen (am Anfang nur Claude) und ob das auch Programme auf dem eigenen Gerät dürfen (am Anfang nicht); was sie wieder streichen, endet sofort und endgültig. Wer eine eigene Caddyfile nutzt, muss die Adressen &lt;code&gt;/.well-known/oauth-*&lt;/code&gt; und &lt;code&gt;/.well-known/openid-configuration&lt;/code&gt; übernehmen.&lt;/li&gt;
+&lt;li&gt;**Plugins, &lt;code&gt;records.put&lt;/code&gt;:** Mit einem &lt;code&gt;key&lt;/code&gt; kann eine Seite nach einer unterbrochenen Verbindung noch einmal speichern, ohne dass ein zweiter Eintrag entsteht.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Plugins ohne Testverein ausprobieren:&lt;/strong&gt; &lt;code&gt;python3 scripts/plugin.py serve &amp;lt;ordner&amp;gt;&lt;/code&gt; zeigt die Seiten eines Plugins im Browser, in einem nachgebauten clubforge mit erfundenen Personen.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Geändert&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Vor dem Löschen einer Vereinsrolle steht im Dialog, welche Freigaben mit ihr entfallen.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Integrations-API, Fehler:&lt;/strong&gt; Passt eine Anfrage oder ein Baustein nicht, kommt immer ein Fehler mit &lt;code&gt;code&lt;/code&gt;, einem Satz in &lt;code&gt;detail&lt;/code&gt; und den Stellen in &lt;code&gt;issues&lt;/code&gt;. Bisher stand in &lt;code&gt;detail&lt;/code&gt; eine Liste ohne &lt;code&gt;code&lt;/code&gt;; Programme, die sie auswerten, brauchen eine Anpassung.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Integrations-API, Erweiterungsdaten:&lt;/strong&gt; &lt;code&gt;GET /ext/{namespace}&lt;/code&gt; sagt mit &lt;code&gt;next_cursor&lt;/code&gt;, wenn Einträge fehlen, und blättert mit &lt;code&gt;cursor&lt;/code&gt; weiter.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Zugriff für Programme und MCP:&lt;/strong&gt; &lt;code&gt;confirm_until&lt;/code&gt; trägt wie alle anderen Zeiten den Abstand von Europe/Berlin.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Webhooks und Plugins:&lt;/strong&gt; Jede Meldung nennt mit &lt;code&gt;occurred_at&lt;/code&gt;, wann das Ereignis geschehen ist, und das Plugin-Token mit &lt;code&gt;iat&lt;/code&gt;, wann es ausgestellt wurde. Dienste, die &lt;code&gt;iat&lt;/code&gt; prüfen (z. B. mit PyJWT), sollten ein paar Sekunden Abweichung der Uhren zulassen.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Sicherheit&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;**Beispiel &lt;code&gt;hallenbelegung.py&lt;/code&gt;:** Der Empfänger für Knopfdrücke startet nur mit Geheimnis, begrenzt Größe und Wartezeit und erkennt Wiederholungen am unterschriebenen Inhalt. Wer ihn als Vorlage genommen hat, sollte das übernehmen.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Alle Sitzungen beenden&lt;/strong&gt; in der Verwaltung widerruft auch die Keys der Person für Programme und trennt ihre Assistenten. Die Rückfrage nennt ihre Zahl und die selbst verknüpften Anmeldewege; auf Wunsch werden die mit gelöst, sofern die Person danach noch hineinkommt. Der Kalender-Link bleibt gültig.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Offene Anmelde-Links und -Codes&lt;/strong&gt; gelten nicht mehr, sobald Vereins-Admins alle Sitzungen beenden oder die App sperren, die Person austritt oder ihr App-Konto löscht.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Anmeldeweg lösen&lt;/strong&gt; geht nicht mehr, wenn der Link per Mail die Person gar nicht erreicht (keine eigene Adresse hinterlegt) und kein anderer nutzbarer Weg bleibt.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Behoben&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Termine mit verdeckter Teilnehmerliste:&lt;/strong&gt; Wer bearbeiten darf, ohne selbst verantwortlich zu sein, konnte einen Termin oder eine ganze Serie löschen, obwohl schon jemand zugesagt hatte. Alles verschwand ohne Absage und ohne Mitteilung. Jetzt verlangt clubforge auch hier eine Absage, und alle mit Zusage erfahren davon. Beim Kürzen einer Serie wird ein Termin mit Zusagen abgesagt; bisher scheiterte das Speichern.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Serien teilen:&lt;/strong&gt; Wer bei einer Serie, die jemand anderes angelegt hat, „diesen und alle folgenden“ änderte, bekam einen neuen Teil ohne Wiederholung, Ort und Beschreibung; nur der erste Termin zog um. Betroffene Serien bitte einmal bearbeiten und die Wiederholung neu setzen.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Serien:&lt;/strong&gt; Ein einzeln gelöschter Termin bleibt gelöscht. Bisher erschien er spätestens nach einer Stunde wieder. Termine, die so zurückgekommen sind, bitte einmal erneut löschen.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Ich:&lt;/strong&gt; Ein schneller Tipp direkt nach dem Öffnen konnte verloren gehen, weil die eigenen Gruppen erst danach erschienen und die Zeilen nach unten schoben. Die Seite erscheint jetzt erst, wenn Gruppen und Menü geladen sind. Die Zeile „Plugins“ steht jetzt am Ende der Einstellungen, das Kalender-Abo ganz unten; beide verschieben nichts mehr.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Abmelden&lt;/strong&gt; funktioniert auch, wenn die Datenbank auf dem Gerät nicht mehr antwortet. Die App fragt dann nach, weil sie nicht weiß, ob noch etwas zu senden ist.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Mitgliederquelle:&lt;/strong&gt; Die Übersicht der Verwaltung nennt den eingestellten Takt. Bisher stand dort immer „stündlich“, auch bei täglichem Abgleich.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;OpenTofu-Vorlagen&lt;/strong&gt; (Hetzner, AWS, Google Cloud): &lt;code&gt;login_host&lt;/code&gt; ist nur noch mit Zitadel nötig. Bisher war die Angabe Pflicht, und leer legte die Vorlage für Hetzner mit &lt;code&gt;dns_zone&lt;/code&gt; einen DNS-Eintrag ohne Namen an.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Kalender-Abo:&lt;/strong&gt; Ist ein einzelner Termin einer Serie verlegt oder anders beschrieben, stehen jetzt dessen Ort und Text im abonnierten Kalender, bisher die der Serie.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Termin als Kalenderdatei:&lt;/strong&gt; Ganztägige Termine werden als ganze Tage gespeichert, bisher als Termin mit Uhrzeit.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Kalender-Abo:&lt;/strong&gt; Ganztägige Termine stehen im abonnierten Kalender als ganze Tage, bisher als Termin mit Uhrzeit.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;deploy/check.sh&lt;/code&gt; meldete nach dem Einspielen eines Backups „in Ordnung“, während der Sync-Dienst seinen Speicher noch aufbaute und Geräte nicht abgleichen konnten. Jetzt ist das ein Fehler, und mit &lt;code&gt;--wait&lt;/code&gt; wartet die Prüfung darauf.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Nach dem Einspielen eines Backups&lt;/strong&gt; blieben einzelne Geräte auf dem alten Stand und zeigten trotzdem „aktuell“, bis die Person selbst etwas schrieb. Die App gleicht jetzt beim Öffnen wieder ab, eine offene nach ein bis zwei Minuten. Noch nicht Gesendetes bleibt dabei erhalten.&lt;/li&gt;
+&lt;li&gt;Ändert ein Vereins-Admin die Einstellungen eines Plugins, nennt der Webhook &lt;code&gt;PluginSettingsChanged&lt;/code&gt; jetzt das Plugin (&lt;code&gt;slug&lt;/code&gt;).&lt;/li&gt;
+&lt;/ul&gt;</content>
+  </entry>
+  <entry>
     <title>clubforge 0.8.1</title>
     <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.8.1</id>
     <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.8.1"/>
@@ -226,26 +274,6 @@
 &lt;li&gt;&lt;strong&gt;Kalender springt nicht mehr auf heute:&lt;/strong&gt; Aus einem Termin zurück stehen Ansicht, Woche bzw. Monat, der gewählte Tag und die Scrollposition wieder da.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Kalender in Farbe:&lt;/strong&gt; Monatsblatt, Monatsansicht und Wochenleiste zeigen die Punkte in den Farben der Gruppen wie die Wochenansicht. „Heute“ steht neben den Pfeilen immer da (die Pfeile springen beim Blättern nicht mehr), und das Blatt „Zu einem Datum springen“ hat immer sechs Wochen.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Chat blieb ungelesen:&lt;/strong&gt; Stand nach der Nachricht der anderen schon die eigene Antwort, wurde die Unterhaltung beim Öffnen nicht als gelesen markiert.&lt;/li&gt;
-&lt;/ul&gt;</content>
-  </entry>
-  <entry>
-    <title>clubforge 0.4.1</title>
-    <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.4.1</id>
-    <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.4.1"/>
-    <updated>2026-10-24T12:00:00Z</updated>
-    <content type="html">&lt;h2&gt;Hinzugefügt&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Ältere Termine im Kalender:&lt;/strong&gt; Woche, Monat und Liste blättern online bis zum ersten Termin zurück, nicht nur 30 Tage. Was vor dem Abgleich-Zeitraum liegt, kommt vom Server und bleibt nur im Speicher; auf dem Gerät liegen weiterhin nur die letzten 30 Tage und die kommenden 12 Monate. Ein solcher Termin öffnet sich zum Nachlesen, auch aus der Suche; ohne Verbindung sagt der Kalender, dass ältere Termine nur online kommen.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;Geändert&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Startseite ruhiger:&lt;/strong&gt; Höchstens drei offene Umfragen, bald endende zuerst; Umfragen ohne Frist fallen nach 30 Tagen heraus (im Chat bleiben sie). Neuigkeiten stehen dort 30 Tage, „Wichtig“ 14 Tage vorn, angeheftete bleiben.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;„Weitere Gruppen entdecken“ bleibt weg:&lt;/strong&gt; Einmal weggeklickt merkt sich der Server den Hinweis je Person, auf allen Geräten und nach neuer Anmeldung.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;Behoben&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;„Offline“ ohne Grund:&lt;/strong&gt; Die Web-App zeigte alle paar Minuten kurz „offline“, weil der Abgleich bei jeder Erneuerung der Anmeldung neu verbindet. Jetzt erscheint „offline“ erst, wenn die Verbindung länger als 10 Sekunden fehlt, oder sofort, wenn das Gerät selbst kein Netz hat.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Testdaten „triathlon“:&lt;/strong&gt; Die Testpersonen sind in vielen Gruppen, und Verhaltensregeln und Info-Seite dürfen in der Datei so lang sein wie in der Verwaltung.&lt;/li&gt;
 &lt;/ul&gt;</content>
   </entry>
 </feed>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programme und Plugins – clubforge</title>
+<meta name="description" content="Eigene Programme, KI-Assistenten und Plugins mit clubforge verbinden: welche Wege es gibt, wer sie freigibt und was dabei mit den Daten geschieht.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f1e9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14110f" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://karlsruher-lemminge.github.io/clubforge-site/programme/">
+<link rel="alternate" hreflang="de" href="https://karlsruher-lemminge.github.io/clubforge-site/programme/">
+<link rel="alternate" hreflang="en" href="https://karlsruher-lemminge.github.io/clubforge-site/en/programme/">
+<link rel="alternate" hreflang="x-default" href="https://karlsruher-lemminge.github.io/clubforge-site/programme/">
+<script src="../lang.js"></script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../config.js" defer></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="clubforge">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="clubforge: Programme und Plugins">
+<meta property="og:description" content="Keys, KI-Assistenten, Dienstkonten und Plugins: Wege, Freigabe und Datenschutz.">
+<meta property="og:image" content="https://karlsruher-lemminge.github.io/clubforge-site/og.png">
+<meta property="og:url" content="https://karlsruher-lemminge.github.io/clubforge-site/programme/">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../favicon.svg" alt="" width="28" height="28">clubforge</a>
+    <nav class="main" aria-label="Hauptnavigation">
+      <a class="hide-s" href="../#funktionen">Funktionen</a>
+      <a class="hide-s" href="../fragen/">Fragen</a>
+      <a class="hide-s" href="../umstieg/">Umstieg</a>
+      <a class="hide-s" href="../betrieb/">Betrieb</a>
+      <a class="show-s" href="#seiten">Menü</a>
+      <a class="nav-cta" href="../#anfangen">Loslegen</a>
+      <span class="lang" role="group" aria-label="Sprache"><span aria-current="page" lang="de">DE</span> <a href="../en/programme/" hreflang="en" lang="en">EN</a></span>
+    </nav>
+  </div>
+</header>
+
+<main id="inhalt">
+<section class="hero page-head">
+  <div class="wrap">
+    <h1>Programme und Plugins</h1>
+    <p class="lead">Für alles, was euer Verein über clubforge hinaus braucht: eigene Programme, KI-Assistenten und Plugins. Ab Werk ist alles davon aus, und ohne sie fehlt im Alltag nichts.</p>
+  </div>
+</section>
+
+<section class="prose-sec">
+  <div class="wrap prose">
+    <h2 id="wege">Welcher Weg passt?</h2>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Wege im Vergleich">
+      <table>
+        <thead><tr><th scope="col">Ihr wollt …</th><th scope="col">Weg</th><th scope="col">Einschalten</th></tr></thead>
+        <tbody>
+          <tr><td>eigene Termine in ein Skript holen oder per Programm zusagen</td><td><a href="#keys">Persönlicher Key</a></td><td>Zugriff für Programme</td></tr>
+          <tr><td>einen KI-Assistenten nach Terminen und Neuigkeiten fragen</td><td><a href="#assistenten">KI-Assistent (MCP)</a></td><td>Zugriff für Programme</td></tr>
+          <tr><td>ein Werkzeug des Vereins anbinden, etwa die Hallenbelegung</td><td><a href="#werkzeuge">Dienstkonto und Webhooks</a></td><td>Integrationen</td></tr>
+          <tr><td>eigene Seiten mit Formularen und Auswertung</td><td><a href="#plugins">Plugin</a></td><td>Integrationen</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Beide Module schalten Vereins-Admins unter <strong>Verwaltung › Module</strong> ein. Ausschalten geht jederzeit.</p>
+
+    <h2 id="keys">Persönliche Keys</h2>
+    <p>Ein Key ist ein Zugang für ein eigenes Programm. Es handelt im Namen der Person, die ihn angelegt hat, und darf nie mehr als sie. Private Gruppen, private Termine und Chats bekommt es nicht zu sehen.</p>
+    <ol>
+      <li><strong>Freigeben</strong>: Unter Verwaltung › Zugriff für Programme legen Vereins-Admins je Recht fest, wer es nutzen darf. Es gibt vier: Lesen, Schreiben, Mitglieder und Teilnehmende, Neuigkeiten veröffentlichen. Am Anfang dürfen nur Vereins-Admins lesen, sonst niemand etwas.</li>
+      <li><strong>Anlegen</strong>: Unter Ich › Zugriff für Programme wählt man Name, Rechte und Gültigkeit (30, 90 oder 365 Tage). Der Key erscheint nur einmal, und eine Mail meldet jeden neuen.</li>
+      <li><strong>Widerrufen</strong>: Das kann die Person selbst und jeder Vereins-Admin, mit sofortiger Wirkung.</li>
+    </ol>
+    <p>Ein Key ist wie ein Passwort: Wer ihn hat, kann ihn benutzen.</p>
+
+    <h2 id="assistenten">KI-Assistenten</h2>
+    <p>Assistenten wie Claude verbinden sich über das offene Protokoll MCP mit der Adresse <code>https://verein.example.org/mcp</code>. Dann gehen Fragen wie „Wann ist diese Woche Training?“ oder, mit dem Recht Schreiben, „Sag für Dienstag zu“.</p>
+    <ul>
+      <li><strong>Verbinden</strong>: Man trägt die Adresse beim Assistenten ein, meldet sich beim Verein an und wählt, was er darf. Vorausgewählt ist nur Lesen. Programme wie Claude Code nehmen einen Key.</li>
+      <li><strong>Wer sich verbinden darf</strong>, legt der Verein fest. Über die Anmeldeseite ist am Anfang nur Claude zugelassen. Für Keys gilt diese Liste nicht.</li>
+      <li><strong>Änderungen</strong>: Was andere betrifft, etwa eine Absage, zeigt der Server erst als Vorschau und führt es nach einer Bestätigung aus. Ob ein Mensch die Vorschau gelesen hat, kann er nicht prüfen. Jede Änderung steht im Audit-Log.</li>
+      <li><strong>Nicht möglich</strong>: löschen, Chats lesen oder schreiben, den Verein verwalten.</li>
+    </ul>
+    <div class="callout">
+      <p><strong>Vorher klären:</strong> Was ein Assistent liest, geht an seinen Anbieter und wird dort verarbeitet, auch die Namen anderer, wenn ihr das Recht „Mitglieder und Teilnehmende“ freigebt. Assistenten können sich irren oder auf untergeschobene Anweisungen in Texten hereinfallen. Einen Textbaustein gibt es bei den <a href="../datenschutz-hilfe/">Datenschutz-Hilfen</a>.</p>
+    </div>
+
+    <h2 id="werkzeuge">Werkzeuge des Vereins</h2>
+    <p>Ein Dienstkonto gehört dem Verein, nicht einer Person. Damit liest zum Beispiel eine Hallenbelegung die Termine und zeigt eine Karte auf der Startseite oder am Termin. Webhooks melden dem Werkzeug, wenn sich etwas ändert. Das Werkzeug läuft beim Verein oder bei einem Dienstleister; private Gruppen sieht es nicht.</p>
+
+    <h2 id="plugins">Plugins</h2>
+    <p>Ein Plugin bringt eigene Seiten mit: eine Umfrage mit Auswertung, eine Materialliste, ein Schwarzes Brett. Meist schreiben es ein paar Leute aus dem Verein für den eigenen Verein. Einen Marktplatz gibt es nicht.</p>
+    <h3>Hochladen und freigeben</h3>
+    <ol>
+      <li>Ein Vereins-Admin lädt das Plugin im Browser unter <strong>Verwaltung › Plugins</strong> hoch. Bis zur Freigabe läuft nichts.</li>
+      <li>Die Freigabe zeigt, welche Rechte es verlangt, ob es Mitglieder erkennt und ob es Daten an andere Server schickt.</li>
+      <li>Dabei wählt ihr, wer es nutzen darf: alle, Vereins-Admins, Vereinsrollen, Gruppen oder einzelne Personen.</li>
+      <li>Verlangt eine neue Fassung mehr Rechte, läuft die alte weiter, bis jemand die neue freigibt.</li>
+      <li>Rechte und Nutzerkreis lassen sich später ändern, und ein Admin kann das Plugin jederzeit abschalten.</li>
+    </ol>
+    <h3>Gut zu wissen</h3>
+    <ul>
+      <li><strong>Seiten öffnen im Browser</strong>, über ihren Link. Den setzt ihr zum Beispiel in eine Neuigkeit.</li>
+      <li><strong>Der Nutzerkreis ist keine Datengrenze</strong>: Er regelt, wer die Seiten öffnet. Karten blendet die App bei allen anderen nur aus. Und was ein Plugin lesen darf, liest es im ganzen Verein, außer in privaten Gruppen.</li>
+      <li><strong>Verantwortlich</strong> sind die Autor:innen und euer Verein. clubforge begrenzt, was ein Plugin darf, prüft aber nicht seinen Code. Was es lesen darf, kann es auch weitergeben.</li>
+      <li><strong>Pflege</strong>: Klärt vorher, wer Fehler behebt und wer übernimmt, wenn jemand aufhört.</li>
+    </ul>
+
+    <h2 id="entwickeln">Für alle, die programmieren</h2>
+    <p>Ein einfaches Plugin besteht aus einer Beschreibung (Manifest), HTML und JavaScript und braucht keinen eigenen Server. Vorlagen gibt es für ein Formular, eine Web-App und einen Dienst. Ausprobieren geht ohne Testverein, mit Python und einem Browser:</p>
+    <pre>python3 scripts/plugin.py serve mein-plugin</pre>
+    <p>Die Dokumentation liegt beim Quellcode:</p>
+    <ul>
+      <li><span data-repo="/blob/main/docs/plugins/README.md" data-label="Plugins">Plugins (folgt mit dem Quellcode)</span>: Schnellstart, Rezepte und Referenz</li>
+      <li><span data-repo="/blob/main/docs/plugins/betrieb.md" data-label="Plugins betreiben">Plugins betreiben (folgt mit dem Quellcode)</span>: hochladen, freigeben, aktualisieren, entfernen</li>
+      <li><span data-repo="/blob/main/docs/api/README.md" data-label="Schnittstellen">Schnittstellen (folgt mit dem Quellcode)</span>: Keys, Dienstkonten und Webhooks mit Beispielen</li>
+      <li><span data-repo="/blob/main/docs/mcp/README.md" data-label="KI-Assistenten">KI-Assistenten (folgt mit dem Quellcode)</span>: verbinden, verwalten, Sicherheit</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav class="foot" id="seiten" aria-label="Alle Seiten">
+      <div><p class="foot-h">Kennenlernen</p><ul><li><a href="../">Übersicht</a></li><li><a href="../#tour">Ansehen</a></li><li><a href="../#funktionen">Funktionen</a></li><li><a href="../#stand">Stand</a></li></ul></div>
+      <div><p class="foot-h">Entscheiden</p><ul><li><a href="../fragen/">Fragen</a></li><li><a href="../umstieg/">Umstieg</a></li><li><a href="../vergleich/">Vergleich</a></li><li><a href="../datenschutz-hilfe/">Datenschutz-Hilfen</a></li></ul></div>
+      <div><p class="foot-h">Betreiben</p><ul><li><a href="../#anfangen">Loslegen</a></li><li><a href="../betrieb/">Betrieb</a></li><li><a href="../anleitung/">Anleitung</a></li><li><a href="../einrichten/">Assistent</a></li><li><a href="../programme/" aria-current="page">Programme und Plugins</a></li><li><a href="../versionen/">Versionen</a></li><li><span data-repo="" data-label="Quellcode">Quellcode folgt</span></li></ul></div>
+      <div><p class="foot-h">Für Mitglieder</p><ul><li><a href="../join/">Einladungsseite</a></li><li><a href="../konto-loeschen/">Konto löschen</a></li></ul></div>
+    </nav>
+    <span class="foot-meta">clubforge · AGPL-3.0-or-later</span>
+  </div>
+</footer>
+</body>
+</html>

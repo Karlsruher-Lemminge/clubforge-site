@@ -66,7 +66,7 @@ sudo --preserve-env=CF_SMTP_PASSWORD bash install.sh \
   --app app.your-club.example \
   --sync sync.your-club.example \
   --email board@your-club.example \
-  --club "Your Club" --version 0.8.1 \
+  --club "Your Club" --version 0.8.2 \
   --logo https://your-club.example/logo-white.svg \
   --primary '#117733' --dark '#0a2a14' \
   --smtp-host smtp.example.org --smtp-user noreply@your-club.example \
@@ -172,7 +172,7 @@ sudo --preserve-env=CF_SMTP_PASSWORD bash install.sh \
         <table>
           <thead><tr><th scope="col">Server version</th><th scope="col">Web app</th><th scope="col">Requires at least app</th></tr></thead>
           <tbody>
-            <tr><td>0.7.0 to 0.8.1</td><td>the same version, served by your own server</td><td>0.7.0 (new sign-in)</td></tr>
+            <tr><td>0.7.0 to 0.8.2</td><td>the same version, served by your own server</td><td>0.7.0 (new sign-in)</td></tr>
             <tr><td>0.1.0 to 0.6.1</td><td>the same version, served by your own server</td><td>0.1.0</td></tr>
           </tbody>
         </table>
@@ -196,9 +196,9 @@ sudo --preserve-env=CF_SMTP_PASSWORD bash install.sh \
     <figure>
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../../img/architektur-dunkel.svg">
-        <img class="arch" src="../../img/architektur-hell.svg" width="1300" height="570" alt="Architecture: the Expo app, with a local SQLite database, talks through Caddy to the FastAPI API and PowerSync, and optionally Zitadel; the worker and PostgreSQL sit on the club server. Mail, web push, and the push gateway are external services." loading="lazy" decoding="async">
+        <img class="arch" src="../../img/architektur-hell.svg" width="1300" height="570" alt="Architecture: the Expo app, with a local SQLite database, talks through Caddy to the FastAPI API and PowerSync; the worker, PostgreSQL, and optionally Zitadel run on the club server. Mail, web push, and the push gateway are external; programs and plugins connect through the API." loading="lazy" decoding="async">
       </picture>
-      <figcaption>Device, club server, and external services. Zitadel has been optional since 0.7.0. Dashed: the project’s push gateway for the apps, in use only once the store apps are out.</figcaption>
+      <figcaption>Device, club server, and external services. Dashed: optional.</figcaption>
     </figure>
   </div>
 </section>
@@ -209,7 +209,7 @@ sudo --preserve-env=CF_SMTP_PASSWORD bash install.sh \
     <nav class="foot" id="seiten" aria-label="All pages">
       <div><p class="foot-h">Discover</p><ul><li><a href="../">Overview</a></li><li><a href="../#tour">See it</a></li><li><a href="../#funktionen">Features</a></li><li><a href="../#stand">Status</a></li></ul></div>
       <div><p class="foot-h">Decide</p><ul><li><a href="../fragen/">Questions</a></li><li><a href="../umstieg/">Switching</a></li><li><a href="../vergleich/">Comparison</a></li><li><a href="../datenschutz-hilfe/">Privacy helpers</a></li></ul></div>
-      <div><p class="foot-h">Run it</p><ul><li><a href="../#anfangen">Get started</a></li><li><a href="../betrieb/" aria-current="page">Operations</a></li><li><a href="../anleitung/">Installation guide</a></li><li><a href="../einrichten/">Setup assistant</a></li><li><a href="../versionen/">Versions</a></li><li><span data-repo="" data-label="Source code">Source code follows</span></li></ul></div>
+      <div><p class="foot-h">Run it</p><ul><li><a href="../#anfangen">Get started</a></li><li><a href="../betrieb/" aria-current="page">Operations</a></li><li><a href="../anleitung/">Installation guide</a></li><li><a href="../einrichten/">Setup assistant</a></li><li><a href="../programme/">Programs and plugins</a></li><li><a href="../versionen/">Versions</a></li><li><span data-repo="" data-label="Source code">Source code follows</span></li></ul></div>
       <div><p class="foot-h">For members</p><ul><li><a href="../join/">Invitation page</a></li><li><a href="../konto-loeschen/">Delete account</a></li></ul></div>
     </nav>
     <span class="foot-meta">clubforge · AGPL-3.0-or-later</span>

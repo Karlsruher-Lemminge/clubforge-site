@@ -143,6 +143,10 @@
       <p><strong>Plugins.</strong> [Name of the plugin] processes [data] for [purpose], run by [club or contractor]. It reads what the club has allowed: [for example events, the member list with the profile details visible to everyone]. [For further personal data, the app asks each person; that consent can be withdrawn under Me › Plugins.] Whatever a plugin may read, it can also pass on to [recipient].</p>
     </div>
 
+    <div class="template">
+      <p><strong>Programs and AI assistants.</strong> Members can connect their own programs and AI assistants to their access. These see at most what the person sees, and no chats, private groups, or contact details. [They can read the names of other members and who is coming to which event.] Whatever an assistant reads is processed by its provider, such as [name, country], under that provider’s rules. We store the name, permissions, and last use of the access, not what was read. Anyone can end their connections under Me › Access for programs.</p>
+    </div>
+
     <h3>How long, and your rights</h3>
     <div class="template">
       <p><strong>How long.</strong> After someone leaves, access is blocked at once and the person is anonymized after 30 days. Anyone who deletes only their own app account can restore it for 30 days and is then anonymized in the same way. Messages stay without a name, and without content if that was requested. Further periods: the bell 90 days, deleted messages 30 days, responses 24 months after the event (only counts after that), guest names 3 months after the event, reports 12 months after they are closed, the event log 13 months, the admin log 2 years, sessions 90 days after they end, problem reports 90 days, backups 30 days.</p>
@@ -160,7 +164,7 @@
           <tr><th scope="row">People concerned</th><td>Members, former members (until anonymization), guests registered by members (name and note only)</td></tr>
           <tr><th scope="row">Categories of data</th><td>Master data from the membership system (name, email addresses, status, year joined, sections); optional profile details; events, responses, rides; messages, polls, news, attachments; settings; device and push addresses; sessions and sign-in methods; problem reports; [attendance]; log of admin and moderation</td></tr>
           <tr><th scope="row">Legal bases</th><td>Art. 6 (1) (b) (membership), (a) (optional profile details, push), (f) (security, log) GDPR</td></tr>
-          <tr><th scope="row">Recipients</th><td>Hosting provider [name] (processor); email provider [name]; [storage provider for attachments and backup copies]; push services of Apple, Google, Mozilla (device address and short text); [Google, Microsoft, or another sign-in service, if turned on]; [Google Workspace, if you use Google Calendar]; [operator of integrations and plugins]</td></tr>
+          <tr><th scope="row">Recipients</th><td>Hosting provider [name] (processor); email provider [name]; [storage provider for attachments and backup copies]; push services of Apple, Google, Mozilla (device address and short text); [Google, Microsoft, or another sign-in service, if turned on]; [Google Workspace, if you use Google Calendar]; [operator of integrations and plugins]; [providers of AI assistants that members connect]</td></tr>
           <tr><th scope="row">Third countries</th><td>[server location, e.g. Germany]. [For US providers: the transfer basis, e.g. standard contractual clauses.] Platform push services: [check and fill in]</td></tr>
           <tr><th scope="row">Deletion periods</th><td>see the <a href="#fristen">overview below</a>; the server applies them itself</td></tr>
           <tr><th scope="row">Technical and organizational measures</th><td>Encrypted transport (HTTPS with HSTS); the server checks permissions on every access; a daily encrypted backup, the key not on the server, kept by two people; server access only by SSH key and for a few named people; firewall; automatic security updates; a log of admin and moderation actions; restore tested regularly [keep a record]. [Disk encryption of the server: the installer does not set this up; add it at the provider or by hand, and record it here.]</td></tr>
@@ -196,6 +200,7 @@
           <tr><td>Link previews</td><td>with the message</td></tr>
           <tr><td>Log of changes sent from the app (who sent which kind of change, and when)</td><td>180 days, the server’s reply 30 days</td></tr>
           <tr><td>Consents to plugins and their data about the person</td><td>until withdrawn, or until the plugin is removed or the person is anonymized; whatever a plugin’s own service stores, that service has to delete</td></tr>
+          <tr><td>Access for programs and AI assistants</td><td>keys valid for 30, 90, or 365 days, connections for 90 days from the last renewal; both deleted 90 days after they end. The list of changes made through them: 30 days</td></tr>
           <tr><td>Data exports</td><td>the download is available for 48 hours, the entry for 30 days</td></tr>
           <tr><td>Sync with the membership system</td><td>an uploaded CSV file for 7 days, reports for 1 year</td></tr>
           <tr><td>Data from integrations</td><td>gone from devices as soon as it is deleted, gone for good after 30 days</td></tr>
@@ -215,7 +220,7 @@
     <nav class="foot" id="seiten" aria-label="All pages">
       <div><p class="foot-h">Discover</p><ul><li><a href="../">Overview</a></li><li><a href="../#tour">See it</a></li><li><a href="../#funktionen">Features</a></li><li><a href="../#stand">Status</a></li></ul></div>
       <div><p class="foot-h">Decide</p><ul><li><a href="../fragen/">Questions</a></li><li><a href="../umstieg/">Switching</a></li><li><a href="../vergleich/">Comparison</a></li><li><a href="../datenschutz-hilfe/" aria-current="page">Privacy helpers</a></li></ul></div>
-      <div><p class="foot-h">Run it</p><ul><li><a href="../#anfangen">Get started</a></li><li><a href="../betrieb/">Operations</a></li><li><a href="../anleitung/">Installation guide</a></li><li><a href="../einrichten/">Setup assistant</a></li><li><a href="../versionen/">Versions</a></li><li><span data-repo="" data-label="Source code">Source code follows</span></li></ul></div>
+      <div><p class="foot-h">Run it</p><ul><li><a href="../#anfangen">Get started</a></li><li><a href="../betrieb/">Operations</a></li><li><a href="../anleitung/">Installation guide</a></li><li><a href="../einrichten/">Setup assistant</a></li><li><a href="../programme/">Programs and plugins</a></li><li><a href="../versionen/">Versions</a></li><li><span data-repo="" data-label="Source code">Source code follows</span></li></ul></div>
       <div><p class="foot-h">For members</p><ul><li><a href="../join/">Invitation page</a></li><li><a href="../konto-loeschen/">Delete account</a></li></ul></div>
     </nav>
     <span class="foot-meta">clubforge · AGPL-3.0-or-later · template, not legal advice</span>

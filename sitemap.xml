@@ -37,6 +37,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://karlsruher-lemminge.github.io/clubforge-site/umstieg/"/>
   </url>
   <url>
+    <loc>https://karlsruher-lemminge.github.io/clubforge-site/programme/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://karlsruher-lemminge.github.io/clubforge-site/programme/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://karlsruher-lemminge.github.io/clubforge-site/en/programme/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://karlsruher-lemminge.github.io/clubforge-site/programme/"/>
+  </url>
+  <url>
+    <loc>https://karlsruher-lemminge.github.io/clubforge-site/en/programme/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://karlsruher-lemminge.github.io/clubforge-site/programme/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://karlsruher-lemminge.github.io/clubforge-site/en/programme/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://karlsruher-lemminge.github.io/clubforge-site/programme/"/>
+  </url>
+  <url>
     <loc>https://karlsruher-lemminge.github.io/clubforge-site/betrieb/</loc>
     <xhtml:link rel="alternate" hreflang="de" href="https://karlsruher-lemminge.github.io/clubforge-site/betrieb/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://karlsruher-lemminge.github.io/clubforge-site/en/betrieb/"/>

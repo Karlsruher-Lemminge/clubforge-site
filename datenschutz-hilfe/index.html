@@ -143,6 +143,10 @@
       <p><strong>Plugins.</strong> [Name des Plugins] verarbeitet [Daten] für [Zweck], betrieben von [Verein bzw. Dienstleister]. Es liest, was der Verein freigegeben hat: [z. B. Termine, Mitgliederliste mit den für alle sichtbaren Profilangaben]. [Für weitere persönliche Daten fragt die App jede Person; diese Zustimmung lässt sich unter Ich › Plugins widerrufen.] Was ein Plugin lesen darf, kann es auch an [Empfänger] weitergeben.</p>
     </div>
 
+    <div class="template">
+      <p><strong>Programme und KI-Assistenten.</strong> Mitglieder können eigene Programme und KI-Assistenten mit ihrem Zugang verbinden. Diese sehen höchstens, was die Person selbst sieht, und keine Chats, privaten Gruppen oder Kontaktdaten. [Namen anderer Mitglieder und wer zu welchem Termin kommt, können sie lesen.] Was ein Assistent liest, verarbeitet dessen Anbieter, z. B. [Name, Land], nach seinen Regeln. Gespeichert werden Name, Rechte und letzte Nutzung des Zugangs, nicht, was gelesen wurde. Verbindungen beendet jede Person unter Ich › Zugriff für Programme.</p>
+    </div>
+
     <h3>Speicherdauer und Rechte</h3>
     <div class="template">
       <p><strong>Wie lange.</strong> Nach dem Austritt wird der Zugang sofort gesperrt und die Person nach 30 Tagen anonymisiert. Wer nur das eigene App-Konto löscht, kann es 30 Tage lang zurückholen und wird dann ebenso anonymisiert. Nachrichten bleiben ohne Namen erhalten, auf Wunsch auch ohne Inhalt. Weitere Fristen: Glocke 90 Tage, gelöschte Nachrichten 30 Tage, Zusagen 24 Monate nach dem Termin (danach nur noch Zählungen), Gästenamen 3 Monate nach dem Termin, Meldungen 12 Monate nach Abschluss, Protokoll der Ereignisse 13 Monate, Protokoll der Verwaltung 2 Jahre, Sitzungen 90 Tage nach Ablauf, Fehlerberichte 90 Tage, Datensicherungen 30 Tage.</p>
@@ -160,7 +164,7 @@
           <tr><th scope="row">Betroffene Personen</th><td>Mitglieder, ehemalige Mitglieder (bis zur Anonymisierung), von Mitgliedern angemeldete Gäste (nur Name und Notiz)</td></tr>
           <tr><th scope="row">Datenkategorien</th><td>Stammdaten aus der Mitgliederverwaltung (Name, E-Mail-Adressen, Status, Eintrittsjahr, Abteilungen); freiwillige Profilangaben; Termine, Zusagen, Mitfahrten; Nachrichten, Umfragen, Neuigkeiten, Anhänge; Einstellungen; Geräte- und Push-Adressen; Sitzungen und Anmeldewege; Fehlerberichte; [Anwesenheit]; Protokoll der Verwaltung und Moderation</td></tr>
           <tr><th scope="row">Rechtsgrundlagen</th><td>Art. 6 Abs. 1 lit. b (Mitgliedschaft), lit. a (freiwillige Profilangaben, Push), lit. f (Sicherheit, Protokoll) DSGVO</td></tr>
-          <tr><th scope="row">Empfänger</th><td>Hosting-Anbieter [Name] (Auftragsverarbeitung); Mailanbieter [Name]; [Speicheranbieter für Anhänge und Sicherungskopien]; Push-Dienste von Apple, Google, Mozilla (Geräteadresse und Kurztext); [Google, Microsoft oder anderer Anmeldedienst, falls eingeschaltet]; [Google Workspace, falls Google-Kalender genutzt]; [Betreiber von Anbindungen und Plugins]</td></tr>
+          <tr><th scope="row">Empfänger</th><td>Hosting-Anbieter [Name] (Auftragsverarbeitung); Mailanbieter [Name]; [Speicheranbieter für Anhänge und Sicherungskopien]; Push-Dienste von Apple, Google, Mozilla (Geräteadresse und Kurztext); [Google, Microsoft oder anderer Anmeldedienst, falls eingeschaltet]; [Google Workspace, falls Google-Kalender genutzt]; [Betreiber von Anbindungen und Plugins]; [Anbieter von KI-Assistenten, die Mitglieder verbinden]</td></tr>
           <tr><th scope="row">Drittländer</th><td>[Serverstandort, z. B. Deutschland]. [Bei US-Anbietern: Grundlage der Übermittlung, z. B. Standardvertragsklauseln.] Push-Dienste der Plattformen: [prüfen und eintragen]</td></tr>
           <tr><th scope="row">Löschfristen</th><td>siehe <a href="#fristen">Übersicht unten</a>; der Server setzt sie selbst um</td></tr>
           <tr><th scope="row">Technische und organisatorische Maßnahmen</th><td>Verschlüsselte Übertragung (HTTPS mit HSTS); Rechte prüft der Server bei jedem Zugriff; tägliche verschlüsselte Datensicherung, Schlüssel nicht auf dem Server, aufbewahrt bei zwei Personen; Server-Zugang nur per SSH-Schlüssel und für wenige benannte Personen; Firewall; automatische Sicherheitsupdates; Protokoll der Verwaltungs- und Moderationsaktionen; Wiederherstellung regelmäßig getestet [Protokoll ablegen]. [Datenträgerverschlüsselung des Servers: richtet der Installer nicht ein; beim Anbieter bzw. von Hand ergänzen und hier eintragen.]</td></tr>
@@ -196,6 +200,7 @@
           <tr><td>Linkvorschau</td><td>mit der Nachricht</td></tr>
           <tr><td>Protokoll der Änderungen aus der App (wer wann welche Art von Änderung geschickt hat)</td><td>180 Tage, die Antwort des Servers 30 Tage</td></tr>
           <tr><td>Zustimmungen zu Plugins und deren Daten zur Person</td><td>bis zum Widerruf bzw. bis das Plugin entfernt oder die Person anonymisiert wird; was der Dienst eines Plugins selbst speichert, muss er löschen</td></tr>
+          <tr><td>Zugänge für Programme und KI-Assistenten</td><td>Keys 30, 90 oder 365 Tage gültig, Verbindungen 90 Tage ab der letzten Erneuerung; beides 90 Tage nach dem Ende gelöscht. Die Liste der Änderungen darüber 30 Tage</td></tr>
           <tr><td>Datenexporte</td><td>Download 48 Stunden abrufbar, der Eintrag 30 Tage</td></tr>
           <tr><td>Abgleich mit der Mitgliederverwaltung</td><td>hochgeladene CSV-Datei 7 Tage, Berichte 1 Jahr</td></tr>
           <tr><td>Daten von Anbindungen</td><td>nach dem Löschen sofort weg von den Geräten, endgültig nach 30 Tagen</td></tr>
@@ -215,7 +220,7 @@
     <nav class="foot" id="seiten" aria-label="Alle Seiten">
       <div><p class="foot-h">Kennenlernen</p><ul><li><a href="../">Übersicht</a></li><li><a href="../#tour">Ansehen</a></li><li><a href="../#funktionen">Funktionen</a></li><li><a href="../#stand">Stand</a></li></ul></div>
       <div><p class="foot-h">Entscheiden</p><ul><li><a href="../fragen/">Fragen</a></li><li><a href="../umstieg/">Umstieg</a></li><li><a href="../vergleich/">Vergleich</a></li><li><a href="../datenschutz-hilfe/" aria-current="page">Datenschutz-Hilfen</a></li></ul></div>
-      <div><p class="foot-h">Betreiben</p><ul><li><a href="../#anfangen">Loslegen</a></li><li><a href="../betrieb/">Betrieb</a></li><li><a href="../anleitung/">Anleitung</a></li><li><a href="../einrichten/">Assistent</a></li><li><a href="../versionen/">Versionen</a></li><li><span data-repo="" data-label="Quellcode">Quellcode folgt</span></li></ul></div>
+      <div><p class="foot-h">Betreiben</p><ul><li><a href="../#anfangen">Loslegen</a></li><li><a href="../betrieb/">Betrieb</a></li><li><a href="../anleitung/">Anleitung</a></li><li><a href="../einrichten/">Assistent</a></li><li><a href="../programme/">Programme und Plugins</a></li><li><a href="../versionen/">Versionen</a></li><li><span data-repo="" data-label="Quellcode">Quellcode folgt</span></li></ul></div>
       <div><p class="foot-h">Für Mitglieder</p><ul><li><a href="../join/">Einladungsseite</a></li><li><a href="../konto-loeschen/">Konto löschen</a></li></ul></div>
     </nav>
     <span class="foot-meta">clubforge · AGPL-3.0-or-later · Vorlage, keine Rechtsberatung</span>

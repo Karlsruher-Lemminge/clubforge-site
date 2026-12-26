@@ -47,11 +47,56 @@
   <div class="wrap">
     <h1>Versionen</h1>
     <p class="lead">Was sich mit jeder Version geändert hat, aus Sicht der Mitglieder und Admins. Hinweise für die Server-Betreuung stehen bei jedem Update in der Betriebsanleitung; welche App zu welchem Server passt, steht unter <a href="../betrieb/#versionen">Betrieb</a>.</p>
-    <p class="meta-row"><a href="#v0.8.1">0.8.1</a> · <a href="#v0.8.0">0.8.0</a> · <a href="#v0.7.0">0.7.0</a> · <a href="#v0.6.1">0.6.1</a> · <a href="#v0.6.0">0.6.0</a> · <a href="#v0.5.2">0.5.2</a> · <a href="#v0.5.1">0.5.1</a> · <a href="#v0.5.0">0.5.0</a> · <a href="#v0.4.2">0.4.2</a> · <a href="#v0.4.1">0.4.1</a> · <a href="feed.xml">Feed abonnieren (Atom)</a></p>
+    <p class="meta-row"><a href="#v0.8.2">0.8.2</a> · <a href="#v0.8.1">0.8.1</a> · <a href="#v0.8.0">0.8.0</a> · <a href="#v0.7.0">0.7.0</a> · <a href="#v0.6.1">0.6.1</a> · <a href="#v0.6.0">0.6.0</a> · <a href="#v0.5.2">0.5.2</a> · <a href="#v0.5.1">0.5.1</a> · <a href="#v0.5.0">0.5.0</a> · <a href="#v0.4.2">0.4.2</a> · <a href="feed.xml">Feed abonnieren (Atom)</a></p>
   </div>
 </section>
 <section class="prose-sec">
   <div class="wrap prose">
+<article class="release" id="v0.8.2">
+<h2>Version 0.8.2 <small>25.12.2026</small></h2>
+<h3>Neu</h3>
+<ul>
+<li><strong>Plugins für einen Teil des Vereins:</strong> Unter Verwaltung › Plugins legen Vereins-Admins fest, wer ein Plugin nutzen darf: alle, Vereins-Admins, Vereinsrollen, Gruppen oder einzelne Personen. Alle anderen sehen es nicht. Installierte Plugins bleiben für alle offen, bis jemand das ändert.</li>
+<li><strong>Zugriff für Programme</strong> (Modul, standardmäßig aus): Mitglieder legen unter Ich › Zugriff für Programme Keys an, mit denen eigene Programme in ihrem Namen auf den Verein zugreifen. Ein Key gilt 30, 90 oder 365 Tage, erscheint nur einmal und lässt sich jederzeit widerrufen; über jeden neuen kommt eine Mail. Vereins-Admins legen unter Verwaltung › Zugriff für Programme je Recht fest, wer das darf, und können Keys widerrufen. Am Anfang dürfen nur sie lesen. Abrufen lassen sich eigene Termine, Termine, Gruppen, Neuigkeiten, Teilnehmende und Mitglieder, nie etwas aus privaten Bereichen (docs/api). Mit eigenem Recht können Programme auch zu- und absagen, Termine anlegen, ändern und absagen und Neuigkeiten entwerfen und veröffentlichen: höchstens 30 Änderungen und 60 Vorschauen pro Stunde, und was andere betrifft, erst nach Vorschau und Bestätigung. Jede Änderung steht mit dem Namen des Keys im Audit-Log.</li>
+<li>Wer für einen neuen Key eine neue Anmeldung braucht, wird vom Anbieter nach Möglichkeit wirklich neu gefragt. Nennt der Anbieter den Zeitpunkt seiner letzten Anmeldung, zählt auch der.</li>
+<li><strong>Dokumentation der Schnittstellen</strong> mit echten Beispielen: docs/api für eigene Programme, Dienstkonten und Webhooks, docs/mcp für Assistenten.</li>
+<li><strong>Assistenten verbinden (MCP):</strong> Mit einem solchen Key nutzen Assistenten wie Claude Code dieselben Funktionen unter <code>/mcp</code>. Sie bekommen nur angeboten, was der Key gerade darf. Vereins-Admins können Assistenten getrennt von den Keys abschalten.</li>
+<li><strong>Assistenten ohne Key verbinden:</strong> Claude lässt sich auch über eine Anmeldeseite verbinden. Man meldet sich beim Verein an, sieht, wer zugreifen will, und wählt, was er darf; vorausgewählt ist nur Lesen. Dafür meldet man sich noch einmal an, wie bei einem Key. Verbindungen stehen unter Ich › Zugriff für Programme und lassen sich dort trennen, über jede neue kommt eine Mail. Vereins-Admins legen fest, welche Anbieter sich verbinden dürfen (am Anfang nur Claude) und ob das auch Programme auf dem eigenen Gerät dürfen (am Anfang nicht); was sie wieder streichen, endet sofort und endgültig. Wer eine eigene Caddyfile nutzt, muss die Adressen <code>/.well-known/oauth-*</code> und <code>/.well-known/openid-configuration</code> übernehmen.</li>
+<li>**Plugins, <code>records.put</code>:** Mit einem <code>key</code> kann eine Seite nach einer unterbrochenen Verbindung noch einmal speichern, ohne dass ein zweiter Eintrag entsteht.</li>
+<li><strong>Plugins ohne Testverein ausprobieren:</strong> <code>python3 scripts/plugin.py serve &lt;ordner&gt;</code> zeigt die Seiten eines Plugins im Browser, in einem nachgebauten clubforge mit erfundenen Personen.</li>
+</ul>
+<h3>Geändert</h3>
+<ul>
+<li>Vor dem Löschen einer Vereinsrolle steht im Dialog, welche Freigaben mit ihr entfallen.</li>
+<li><strong>Integrations-API, Fehler:</strong> Passt eine Anfrage oder ein Baustein nicht, kommt immer ein Fehler mit <code>code</code>, einem Satz in <code>detail</code> und den Stellen in <code>issues</code>. Bisher stand in <code>detail</code> eine Liste ohne <code>code</code>; Programme, die sie auswerten, brauchen eine Anpassung.</li>
+<li><strong>Integrations-API, Erweiterungsdaten:</strong> <code>GET /ext/{namespace}</code> sagt mit <code>next_cursor</code>, wenn Einträge fehlen, und blättert mit <code>cursor</code> weiter.</li>
+<li><strong>Zugriff für Programme und MCP:</strong> <code>confirm_until</code> trägt wie alle anderen Zeiten den Abstand von Europe/Berlin.</li>
+<li><strong>Webhooks und Plugins:</strong> Jede Meldung nennt mit <code>occurred_at</code>, wann das Ereignis geschehen ist, und das Plugin-Token mit <code>iat</code>, wann es ausgestellt wurde. Dienste, die <code>iat</code> prüfen (z. B. mit PyJWT), sollten ein paar Sekunden Abweichung der Uhren zulassen.</li>
+</ul>
+<h3>Sicherheit</h3>
+<ul>
+<li>**Beispiel <code>hallenbelegung.py</code>:** Der Empfänger für Knopfdrücke startet nur mit Geheimnis, begrenzt Größe und Wartezeit und erkennt Wiederholungen am unterschriebenen Inhalt. Wer ihn als Vorlage genommen hat, sollte das übernehmen.</li>
+<li><strong>Alle Sitzungen beenden</strong> in der Verwaltung widerruft auch die Keys der Person für Programme und trennt ihre Assistenten. Die Rückfrage nennt ihre Zahl und die selbst verknüpften Anmeldewege; auf Wunsch werden die mit gelöst, sofern die Person danach noch hineinkommt. Der Kalender-Link bleibt gültig.</li>
+<li><strong>Offene Anmelde-Links und -Codes</strong> gelten nicht mehr, sobald Vereins-Admins alle Sitzungen beenden oder die App sperren, die Person austritt oder ihr App-Konto löscht.</li>
+<li><strong>Anmeldeweg lösen</strong> geht nicht mehr, wenn der Link per Mail die Person gar nicht erreicht (keine eigene Adresse hinterlegt) und kein anderer nutzbarer Weg bleibt.</li>
+</ul>
+<h3>Behoben</h3>
+<ul>
+<li><strong>Termine mit verdeckter Teilnehmerliste:</strong> Wer bearbeiten darf, ohne selbst verantwortlich zu sein, konnte einen Termin oder eine ganze Serie löschen, obwohl schon jemand zugesagt hatte. Alles verschwand ohne Absage und ohne Mitteilung. Jetzt verlangt clubforge auch hier eine Absage, und alle mit Zusage erfahren davon. Beim Kürzen einer Serie wird ein Termin mit Zusagen abgesagt; bisher scheiterte das Speichern.</li>
+<li><strong>Serien teilen:</strong> Wer bei einer Serie, die jemand anderes angelegt hat, „diesen und alle folgenden“ änderte, bekam einen neuen Teil ohne Wiederholung, Ort und Beschreibung; nur der erste Termin zog um. Betroffene Serien bitte einmal bearbeiten und die Wiederholung neu setzen.</li>
+<li><strong>Serien:</strong> Ein einzeln gelöschter Termin bleibt gelöscht. Bisher erschien er spätestens nach einer Stunde wieder. Termine, die so zurückgekommen sind, bitte einmal erneut löschen.</li>
+<li><strong>Ich:</strong> Ein schneller Tipp direkt nach dem Öffnen konnte verloren gehen, weil die eigenen Gruppen erst danach erschienen und die Zeilen nach unten schoben. Die Seite erscheint jetzt erst, wenn Gruppen und Menü geladen sind. Die Zeile „Plugins“ steht jetzt am Ende der Einstellungen, das Kalender-Abo ganz unten; beide verschieben nichts mehr.</li>
+<li><strong>Abmelden</strong> funktioniert auch, wenn die Datenbank auf dem Gerät nicht mehr antwortet. Die App fragt dann nach, weil sie nicht weiß, ob noch etwas zu senden ist.</li>
+<li><strong>Mitgliederquelle:</strong> Die Übersicht der Verwaltung nennt den eingestellten Takt. Bisher stand dort immer „stündlich“, auch bei täglichem Abgleich.</li>
+<li><strong>OpenTofu-Vorlagen</strong> (Hetzner, AWS, Google Cloud): <code>login_host</code> ist nur noch mit Zitadel nötig. Bisher war die Angabe Pflicht, und leer legte die Vorlage für Hetzner mit <code>dns_zone</code> einen DNS-Eintrag ohne Namen an.</li>
+<li><strong>Kalender-Abo:</strong> Ist ein einzelner Termin einer Serie verlegt oder anders beschrieben, stehen jetzt dessen Ort und Text im abonnierten Kalender, bisher die der Serie.</li>
+<li><strong>Termin als Kalenderdatei:</strong> Ganztägige Termine werden als ganze Tage gespeichert, bisher als Termin mit Uhrzeit.</li>
+<li><strong>Kalender-Abo:</strong> Ganztägige Termine stehen im abonnierten Kalender als ganze Tage, bisher als Termin mit Uhrzeit.</li>
+<li><code>deploy/check.sh</code> meldete nach dem Einspielen eines Backups „in Ordnung“, während der Sync-Dienst seinen Speicher noch aufbaute und Geräte nicht abgleichen konnten. Jetzt ist das ein Fehler, und mit <code>--wait</code> wartet die Prüfung darauf.</li>
+<li><strong>Nach dem Einspielen eines Backups</strong> blieben einzelne Geräte auf dem alten Stand und zeigten trotzdem „aktuell“, bis die Person selbst etwas schrieb. Die App gleicht jetzt beim Öffnen wieder ab, eine offene nach ein bis zwei Minuten. Noch nicht Gesendetes bleibt dabei erhalten.</li>
+<li>Ändert ein Vereins-Admin die Einstellungen eines Plugins, nennt der Webhook <code>PluginSettingsChanged</code> jetzt das Plugin (<code>slug</code>).</li>
+</ul>
+</article>
 <article class="release" id="v0.8.1">
 <h2>Version 0.8.1 <small>25.12.2026</small></h2>
 <h3>Neu</h3>
@@ -246,23 +291,6 @@
 <li><strong>Chat blieb ungelesen:</strong> Stand nach der Nachricht der anderen schon die eigene Antwort, wurde die Unterhaltung beim Öffnen nicht als gelesen markiert.</li>
 </ul>
 </article>
-<article class="release" id="v0.4.1">
-<h2>Version 0.4.1 <small>24.10.2026</small></h2>
-<h3>Hinzugefügt</h3>
-<ul>
-<li><strong>Ältere Termine im Kalender:</strong> Woche, Monat und Liste blättern online bis zum ersten Termin zurück, nicht nur 30 Tage. Was vor dem Abgleich-Zeitraum liegt, kommt vom Server und bleibt nur im Speicher; auf dem Gerät liegen weiterhin nur die letzten 30 Tage und die kommenden 12 Monate. Ein solcher Termin öffnet sich zum Nachlesen, auch aus der Suche; ohne Verbindung sagt der Kalender, dass ältere Termine nur online kommen.</li>
-</ul>
-<h3>Geändert</h3>
-<ul>
-<li><strong>Startseite ruhiger:</strong> Höchstens drei offene Umfragen, bald endende zuerst; Umfragen ohne Frist fallen nach 30 Tagen heraus (im Chat bleiben sie). Neuigkeiten stehen dort 30 Tage, „Wichtig“ 14 Tage vorn, angeheftete bleiben.</li>
-<li><strong>„Weitere Gruppen entdecken“ bleibt weg:</strong> Einmal weggeklickt merkt sich der Server den Hinweis je Person, auf allen Geräten und nach neuer Anmeldung.</li>
-</ul>
-<h3>Behoben</h3>
-<ul>
-<li><strong>„Offline“ ohne Grund:</strong> Die Web-App zeigte alle paar Minuten kurz „offline“, weil der Abgleich bei jeder Erneuerung der Anmeldung neu verbindet. Jetzt erscheint „offline“ erst, wenn die Verbindung länger als 10 Sekunden fehlt, oder sofort, wenn das Gerät selbst kein Netz hat.</li>
-<li><strong>Testdaten „triathlon“:</strong> Die Testpersonen sind in vielen Gruppen, und Verhaltensregeln und Info-Seite dürfen in der Datei so lang sein wie in der Verwaltung.</li>
-</ul>
-</article>
   </div>
 </section>
 </main>
@@ -272,7 +300,7 @@
     <nav class="foot" id="seiten" aria-label="Alle Seiten">
       <div><p class="foot-h">Kennenlernen</p><ul><li><a href="../">Übersicht</a></li><li><a href="../#tour">Ansehen</a></li><li><a href="../#funktionen">Funktionen</a></li><li><a href="../#stand">Stand</a></li></ul></div>
       <div><p class="foot-h">Entscheiden</p><ul><li><a href="../fragen/">Fragen</a></li><li><a href="../umstieg/">Umstieg</a></li><li><a href="../vergleich/">Vergleich</a></li><li><a href="../datenschutz-hilfe/">Datenschutz-Hilfen</a></li></ul></div>
-      <div><p class="foot-h">Betreiben</p><ul><li><a href="../#anfangen">Loslegen</a></li><li><a href="../betrieb/">Betrieb</a></li><li><a href="../anleitung/">Anleitung</a></li><li><a href="../einrichten/">Assistent</a></li><li><a href="../versionen/" aria-current="page">Versionen</a></li><li><span data-repo="" data-label="Quellcode">Quellcode folgt</span></li></ul></div>
+      <div><p class="foot-h">Betreiben</p><ul><li><a href="../#anfangen">Loslegen</a></li><li><a href="../betrieb/">Betrieb</a></li><li><a href="../anleitung/">Anleitung</a></li><li><a href="../einrichten/">Assistent</a></li><li><a href="../programme/">Programme und Plugins</a></li><li><a href="../versionen/" aria-current="page">Versionen</a></li><li><span data-repo="" data-label="Quellcode">Quellcode folgt</span></li></ul></div>
       <div><p class="foot-h">Für Mitglieder</p><ul><li><a href="../join/">Einladungsseite</a></li><li><a href="../konto-loeschen/">Konto löschen</a></li></ul></div>
     </nav>
     <span class="foot-meta">clubforge · AGPL-3.0-or-later · Seite erzeugt aus CHANGELOG.md</span>

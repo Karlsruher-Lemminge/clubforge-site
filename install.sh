@@ -5,8 +5,8 @@
 # verschlüsseltes Backup, Gesundheitsprüfung.
 # Idempotent: ein zweiter Lauf überspringt, was schon steht (vorhandene .env bleibt unangetastet).
 #
-#   sudo ./install.sh --app app.verein.de --sync sync.verein.de --email admin@verein.de \
-#                     --club "Mein Verein" [--login login.verein.de] [--version 0.1.0] [--image REGISTRY/NAME] [--age-recipient age1…] [--dry-run]
+#   sudo ./install.sh --app app.mein-verein.example --sync sync.mein-verein.example --email admin@mein-verein.example \
+#                     --club "Mein Verein" [--login login.mein-verein.example] [--version 0.1.0] [--image REGISTRY/NAME] [--age-recipient age1…] [--dry-run]
 #
 # Die Namen müssen vorher per DNS auf diesen Server zeigen (A, ggf. AAAA) und Port 80/443 muss von außen offen sein.
 # Anmeldung (docs/betrieb/anmeldung.md): per Link aus der Mail (braucht --smtp-host) und über Anbieter wie Google, die
@@ -217,7 +217,7 @@ wizard() {
 		Namen. Zwei Adressen eurer Domain zeigen auf diesen Server (mit Zitadel drei); sie lassen sich später nicht mehr ändern.
 	EOF
 	while :; do
-		frage domain "Domain des Vereins (z. B. mein-verein.de)" "" "req valid_host" "Nur Kleinbuchstaben, Ziffern, Punkt und Bindestrich, ohne https:// und Pfad"
+		frage domain "Domain des Vereins (z. B. mein-verein.example)" "" "req valid_host" "Nur Kleinbuchstaben, Ziffern, Punkt und Bindestrich, ohne https:// und Pfad"
 		frage app "Adresse der App" "app.$domain" "req valid_host" "Ungültiger Name"
 		frage sync "Adresse der Synchronisation" "sync.$domain" "req valid_host" "Ungültiger Name"
 		login=""
