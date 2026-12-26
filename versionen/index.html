@@ -47,11 +47,21 @@
   <div class="wrap">
     <h1>Versionen</h1>
     <p class="lead">Was sich mit jeder Version geändert hat, aus Sicht der Mitglieder und Admins. Hinweise für die Server-Betreuung stehen bei jedem Update in der Betriebsanleitung; welche App zu welchem Server passt, steht unter <a href="../betrieb/#versionen">Betrieb</a>.</p>
-    <p class="meta-row"><a href="#v0.8.3">0.8.3</a> · <a href="#v0.8.2">0.8.2</a> · <a href="#v0.8.1">0.8.1</a> · <a href="#v0.8.0">0.8.0</a> · <a href="#v0.7.0">0.7.0</a> · <a href="#v0.6.1">0.6.1</a> · <a href="#v0.6.0">0.6.0</a> · <a href="#v0.5.2">0.5.2</a> · <a href="#v0.5.1">0.5.1</a> · <a href="#v0.5.0">0.5.0</a> · <a href="feed.xml">Feed abonnieren (Atom)</a></p>
+    <p class="meta-row"><a href="#v0.8.4">0.8.4</a> · <a href="#v0.8.3">0.8.3</a> · <a href="#v0.8.2">0.8.2</a> · <a href="#v0.8.1">0.8.1</a> · <a href="#v0.8.0">0.8.0</a> · <a href="#v0.7.0">0.7.0</a> · <a href="#v0.6.1">0.6.1</a> · <a href="#v0.6.0">0.6.0</a> · <a href="#v0.5.2">0.5.2</a> · <a href="#v0.5.1">0.5.1</a> · <a href="feed.xml">Feed abonnieren (Atom)</a></p>
   </div>
 </section>
 <section class="prose-sec">
   <div class="wrap prose">
+<article class="release" id="v0.8.4">
+<h2>Version 0.8.4 <small>26.12.2026</small></h2>
+<h3>Neu</h3>
+<ul>
+<li><strong>Termine aus anderen Programmen:</strong> Dienstkonten und Plugins können mit eigenem Recht Termine und Serien anlegen und pflegen, zum Beispiel die Wettkämpfe eines Verbands oder den Trainingsplan. Am Termin steht „über ‹Name›“. Was jemand im Verein daran ändert, bleibt, bis der Termin dem Programm wieder überlassen wird. Sagt ein Programm binnen einer Stunde sehr viele Termine ab oder verlegt sie, hält clubforge es an und fragt die Vereins-Admins. Beim Entfernen wählen sie, ob die Termine bleiben (docs/api). Wer eine eigene Sync-Konfiguration nutzt, muss die geänderten Abfragen für Termine übernehmen (<code>source_name</code>).</li>
+<li><strong>Zusagen erst ab einem Zeitpunkt:</strong> Im Formular lässt sich unter „Teilnahme“ festlegen, ab wann Zusagen möglich sind: 7 Tage vorher, sobald der Termin der Vorwoche endet, an einem Tag davor zu fester Uhrzeit (z. B. Sonntag 20:00, auch über die Zeitumstellung) oder Stunden vorher. Bis dahin steht am Termin „Zusagen möglich ab …“; absagen geht immer, und Verantwortliche tragen andere schon ein. Ältere Apps zeigen den Knopf weiter und nennen nach dem Antippen den Zeitpunkt. Wer eine eigene Sync-Konfiguration nutzt, muss die neuen Spalten an <code>event</code> und <code>occurrence</code> übernehmen.</li>
+<li><strong>Apps des Vereins mit clubforge-Anmeldung</strong> (Modul, standardmäßig aus): Eigene Apps, etwa eine Kasse, überlassen die Anmeldung clubforge (OpenID Connect). Vereins-Admins tragen sie unter Verwaltung › Apps ein, geben sie für alle, Rollen, Gruppen oder einzelne Personen frei, legen Rollen in der App fest und bestimmen, was die App erfährt. Mitglieder finden sie unter Ich › Apps und sehen beim ersten Öffnen, was hinausgeht. Wer austritt oder die Freigabe verliert, wird auch in der App abgemeldet. Anleitung mit Beispielen: docs/apps.</li>
+<li><strong>Einmalige Termine ganz bearbeiten:</strong> Unter „Weitere Angaben“ lassen sich auch nach dem Anlegen Ort, Gruppen, Plätze, Anmeldeschluss und Beginn der Zusagen ändern. Bisher ging das nur bei Serien.</li>
+</ul>
+</article>
 <article class="release" id="v0.8.3">
 <h2>Version 0.8.3 <small>26.12.2026</small></h2>
 <h3>Neu</h3>
@@ -284,24 +294,6 @@
 <ul>
 <li><strong>Schalter im Browser:</strong> Eingeschaltete Schalter (auch unter Verwaltung › Module) hatten im Browser einen türkisen Knopf statt eines weißen.</li>
 <li><strong>Kanal einer Gruppe bei wenig Höhe:</strong> Am Handy quer und bei 200 % Zoom verdeckte die Karte der neuesten Neuigkeit den ganzen Chat; bei wenig Höhe entfällt sie, die Neuigkeit steht weiter unter „Neuigkeiten“ der Gruppe.</li>
-</ul>
-</article>
-<article class="release" id="v0.5.0">
-<h2>Version 0.5.0 <small>26.10.2026</small></h2>
-<h3>Hinzugefügt</h3>
-<ul>
-<li><strong>Ansicht „Ruhig“:</strong> Eine zweite Darstellung neben dem bisherigen Aufbau. Der Kalender gliedert sich nach Tagen mit großer Ziffer, jeder Termin steht als Zeile in der kräftigen Farbe seiner Gruppe mit weißer Schrift (Uhrzeit, Titel, eigene Antwort als Marke); abgesagte Termine und „Nicht dabei“ treten als Rahmen zurück. Die Karte „Dein nächster Start“ und die Wochenleiste entfallen (am Termin von heute steht „in 3 Std.“), Neuigkeiten stehen als eine Zeile da. Auf allen anderen Seiten liegen Kopf, Reiter- und Seitenleiste auf dem Seitenhintergrund, Termin und Gruppe tragen ihre Farbe im Kopf, Abschnitte stehen ohne Kartenfläche. Alle Funktionen und die Navigation bleiben. Auch als „Ruhig und gut lesbar“. Zu wählen unter Profil › Darstellung.</li>
-<li><strong>Darstellung beim ersten Start:</strong> Auf einem Gerät ohne gespeicherte Darstellung fragt die App einmal nach „Standard“, „Gut lesbar“, „Ruhig“ oder „Ruhig und gut lesbar“, jeweils mit Beispiel; „Standard“ ist vorgewählt und bleibt die Vorgabe. Geräte, auf denen schon hell/dunkel oder „Gut lesbar“ gespeichert ist, fragt sie nicht.</li>
-</ul>
-<h3>Sicherheit</h3>
-<ul>
-<li><strong>Sync und Anmeldeseite auf Node.js 24.22.1:</strong> PowerSync 1.27.2 und Zitadel 4.20.0 (Anmeldung und Login-Oberfläche) schließen die Lücke im Brotli-Decoder von Node.js (CVE-2026-111497).</li>
-<li><strong>Bilder hochladen:</strong> Pillow 13.0.0 schließt einen Pufferüberlauf beim Dekodieren (FlashPix) und Speicherlecks; der Server nimmt ohnehin nur JPEG, PNG, WebP und GIF an. Dazu filelock 4.2.4 (Sperrdateien der semantischen Suche).</li>
-</ul>
-<h3>Behoben</h3>
-<ul>
-<li><strong>Filter über Chats und Suche im Browser:</strong> Die kompakten Filter hatten dort nur eine 34 px hohe Tippfläche; sie ist wieder 44 px hoch, sichtbar bleiben sie so klein wie in 0.4.2.</li>
-<li><strong>Verwaltung › Verein am Handy:</strong> Die Spalte „Name und Farben“ ragte bei schmalem Bildschirm über den Rand.</li>
 </ul>
 </article>
   </div>
