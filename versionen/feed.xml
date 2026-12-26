@@ -8,6 +8,46 @@
   <updated>2026-12-26T12:00:00Z</updated>
   <author><name>clubforge</name></author>
   <entry>
+    <title>clubforge 0.8.9</title>
+    <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.8.9</id>
+    <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.8.9"/>
+    <updated>2026-12-26T12:00:00Z</updated>
+    <content type="html">&lt;h2&gt;Neu&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Mitglieder aus jedem Verwaltungsprogramm:&lt;/strong&gt; Ein Plugin oder Skript kann die Mitgliederliste liefern (Recht &lt;code&gt;members:sync&lt;/code&gt;). Ein Admin wählt es als Quelle aus, prüft die Vorschau und schaltet es ein.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Prüfen, ob eine Adresse funktioniert:&lt;/strong&gt; Die Verwaltung zeigt, ob sich jemand mit einer Adresse anmelden kann und warum nicht.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Geändert&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Belegung auf einen Blick:&lt;/strong&gt; Begrenzte Plätze und eine Mindestzahl zeigt ein Balken in Kalender, „Heute“ und Termin, etwa „10 von 12, noch 2 frei“, „Voll, 3 warten“ oder „4 dabei, noch 2 nötig“. „0 dabei“ entfällt.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Mitgliederquelle einrichten in vier Schritten:&lt;/strong&gt; clubforge liest Adressfelder und Gruppen aus easyVerein und schlägt sie vor, statt dass man Feldnamen abtippt. Die Vorschau zeigt, wie viele sich danach anmelden können.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CSV mit eigenen Überschriften:&lt;/strong&gt; übliche Spaltennamen erkennt clubforge, den Rest ordnest du zu.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Gmail:&lt;/strong&gt; &lt;code&gt;gmail.com&lt;/code&gt; und &lt;code&gt;googlemail.com&lt;/code&gt; gelten bei der Anmeldung als dasselbe Postfach, mit und ohne Punkte.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Behoben&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Tastatur auf Android:&lt;/strong&gt; Das Eingabefeld im Chat und der Senden-Knopf bleiben über der Tastatur, ebenso die Felder in Formularen und Dialogen (Termin anlegen, Mitfahrt, Melden, Anmeldung …). Bisher verdeckte sie die Tastatur.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Plugin im Chat ansprechen:&lt;/strong&gt; Das Plugin erfährt davon und kann antworten. Bisher kam die Meldung nie an.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Tippen auf einen Termin&lt;/strong&gt; öffnet ihn auch, wenn sich im selben Moment die Zusagen ändern.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Zahl der Zusagen:&lt;/strong&gt; Nach dem Zusagen oder Absagen stimmt „… dabei“ sofort, auch ohne Netz.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Symbol im Browser-Tab:&lt;/strong&gt; Auch Safari zeigt das Symbol des Vereins statt des alten oder gar keinem.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Geplante Neuigkeiten&lt;/strong&gt; erscheinen nicht mehr, wenn die Person inzwischen gesperrt ist oder nicht schreiben darf.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Backup:&lt;/strong&gt; Daten eines Plugin-Dienstes, die sich nicht lesen lassen, verhindern das Backup des Vereins nicht mehr. Je Dienst sichert es bis 2 GB (&lt;code&gt;BACKUP_PLUGIN_MAX_MB&lt;/code&gt;); fehlt etwas, meldet es &lt;code&gt;check.sh&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Sicherheit&lt;/h2&gt;
+&lt;p&gt;Ergebnis einer Prüfung des gesamten Quelltexts. Wir empfehlen das Update allen, die clubforge betreiben.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Eine präparierte Push-Adresse, Strecke (GPX) oder ein präpariertes JPEG eines Mitglieds konnte Mitteilungen oder Uploads für alle aufhalten.&lt;/li&gt;
+&lt;li&gt;Eine Gruppenunterhaltung ließ sich so anlegen, dass man bei einer späteren Einzelunterhaltung anderer mitlesen konnte.&lt;/li&gt;
+&lt;li&gt;Einen Anmeldeweg verknüpft nur noch die Sitzung, die das angefangen hat. In der App geht das erst mit Version 0.8.9.&lt;/li&gt;
+&lt;li&gt;Die Grenzen für Anmelde-Mails und Codes gelten je Postfach, nicht je Schreibweise einer Gmail-Adresse.&lt;/li&gt;
+&lt;li&gt;In der App für mehrere Vereine konnte ein bösartiger Server auf die lokale Datei eines anderen Vereins zielen.&lt;/li&gt;
+&lt;li&gt;Private Gruppen, an die ein Termin oder eine Neuigkeit auch geht, nennt der Server nur noch ihren Mitgliedern.&lt;/li&gt;
+&lt;li&gt;Auf eine Gruppe beschränkte Dienstkonten beschriften keine Vereinstermine mehr und liefern keine Mitgliederliste.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Für Betreiber:&lt;/strong&gt; Steht ein eigener Reverse-Proxy vor Caddy, tragt dessen Adresse als &lt;code&gt;CF_TRUSTED_PROXIES&lt;/code&gt; ein (Anleitung). &lt;code&gt;CONSOLE_ALLOW&lt;/code&gt; prüft dann die echte Adresse. Das Push-Gateway nimmt nur noch kleine Anfragen an.&lt;/li&gt;
+&lt;/ul&gt;</content>
+  </entry>
+  <entry>
     <title>clubforge 0.8.8</title>
     <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.8.8</id>
     <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.8.8"/>
@@ -255,27 +295,6 @@
 &lt;li&gt;&lt;strong&gt;Links:&lt;/strong&gt; Adressen mit Klammern (z. B. &lt;code&gt;…/Lauf_(Sport)&lt;/code&gt;) werden in Neuigkeiten und Terminen nicht mehr abgeschnitten.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Chat:&lt;/strong&gt; Zeilenumbrüche bleiben beim Einfügen und Schreiben erhalten. Das Eingabefeld wächst mit dem Text. Am Computer sendet Enter, Umschalt+Enter macht einen Umbruch; auf Handy und Tablet macht Enter einen Umbruch.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Chat:&lt;/strong&gt; Zu lange Nachrichten gehen nicht mehr beim Senden verloren. Ab 3.600 Zeichen zeigt das Eingabefeld, wie viel noch passt; über 4.000 Zeichen bleibt der Text stehen und lässt sich erst gekürzt senden. Mehr als 20.000 Zeichen nimmt das Feld nicht an und weist auf den Dateianhang hin.&lt;/li&gt;
-&lt;/ul&gt;</content>
-  </entry>
-  <entry>
-    <title>clubforge 0.7.0</title>
-    <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.7.0</id>
-    <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.7.0"/>
-    <updated>2026-12-18T12:00:00Z</updated>
-    <content type="html">&lt;h2&gt;Neu&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Anmeldung ohne Passwort&lt;/strong&gt; (Anmeldung, SPEC-anmeldung): Link und sechsstelliger Code per Mail an jede Adresse eines Mitglieds aus der Mitgliederquelle. Der Code funktioniert auf jedem Gerät, der Link öffnet erst eine Bestätigung (Mailprogramme öffnen Links vorab).&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Anmeldewege je Verein&lt;/strong&gt; unter Verwaltung › Anmeldung: Google (auch nur für eine Workspace-Domain), Microsoft, Authentik, Keycloak, Zitadel oder ein anderer OIDC-Dienst, mit erlaubten Domains und verlangten Angaben im Token. Die Anmeldeseite zeigt je Weg einen Knopf.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Profil › Anmeldewege:&lt;/strong&gt; verknüpfte Konten sehen, weitere verknüpfen, selbst verknüpfte lösen.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Mitgliederquelle:&lt;/strong&gt; weitere easyVerein-Felder mit Adressen und Kennungen für Anmeldewege (z. B. eine Google-ID).&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Termine:&lt;/strong&gt; Links in der Beschreibung sind anklickbar (Markdown-light wie bei Neuigkeiten), ein Ort, der eine Webadresse ist (z. B. &lt;code&gt;meet.google.com/…&lt;/code&gt;), öffnet die Videokonferenz.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Mitgliederquelle:&lt;/strong&gt; Takt des easyVerein-Abgleichs wählbar (stündlich, alle 6 Stunden, täglich); Standard ist jetzt täglich statt stündlich.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Mitglieder ohne Anmeldung&lt;/strong&gt; (Verwaltung › Standardwerte, beides Standard aus): Mitglieder erst nach ihrer ersten Anmeldung im Verzeichnis, in Gruppen und als Chatpartner zeigen; keine Mails vor der ersten Anmeldung. Die Mitgliederliste der Verwaltung filtert nach „Noch nie angemeldet“.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Eigene Schrift des Vereins:&lt;/strong&gt; Liegt eine Schrift auf dem Vereinsserver (&lt;code&gt;CLUB_CUSTOM_FONT_*&lt;/code&gt;, Dateien in &lt;code&gt;deploy/branding/fonts&lt;/code&gt;), lässt sie sich in der Verwaltung unter Verein › Marke wählen. App, Desktop-App und die Seiten zu Datenschutz und Kontolöschung laden sie vom Vereinsserver; ohne Schrift bleibt alles wie bisher.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;Behoben&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Desktop-App:&lt;/strong&gt; Das Vereinslogo erscheint jetzt auch, wenn es als SVG auf dem Vereinsserver liegt; das Symbol in der macOS-Menüleiste ist einfarbig wie die übrigen Symbole dort.&lt;/li&gt;
 &lt;/ul&gt;</content>
   </entry>
 </feed>

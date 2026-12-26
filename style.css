@@ -101,6 +101,7 @@ section.alt { background: var(--bg2); }
 .sec-head + .group-title, .sec-head .group-title { margin-top: 0; }
 
 .split { display: grid; gap: 2.5rem; align-items: center; }
+.split > * { min-width: 0; }
 @media (min-width: 62rem) { .split { grid-template-columns: 1fr 1fr; } .split.rev > :first-child { order: 2; } }
 .shot { border-radius: .9rem; border: 1px solid var(--line); box-shadow: var(--shadow); overflow: hidden; background: var(--card); }
 .duo { display: flex; gap: 1rem; justify-content: center; align-items: flex-start; }
@@ -308,6 +309,8 @@ table.compare td.us { background: color-mix(in srgb, var(--ember) 7%, var(--card
 .week li > p:last-child { color: var(--mute); margin: 0; }
 @media (max-width: 61.9rem) { .week { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -1rem; padding: 0 1rem 1rem; } .week li { flex: 0 0 min(72vw, 15rem); scroll-snap-align: center; } }
 .wide .shot { box-shadow: none; }
+.pair { display: grid; gap: 1.5rem; margin-top: 1.5rem; }
+@media (min-width: 48rem) { .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .feats { border-top: 2px solid var(--ink); padding: 1.5rem 0 3rem; }
 .feats h3 { font-size: clamp(1.4rem, 2.6vw, 1.85rem); margin-bottom: 1.25rem; }
 .feat-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1.5rem 2.5rem; }
@@ -323,13 +326,60 @@ table.compare td.us { background: color-mix(in srgb, var(--ember) 7%, var(--card
 .clubs { max-width: 29rem; }
 @media (min-width: 62rem) { .stage .wrap { gap: 4rem; } .stage h1 { font-size: clamp(3rem, 4.3vw, 3.75rem); } .stage-shots { height: 38rem; } .stage-shots .phone { width: 17rem; } }
 
-/* Startseite: was clubforge unterscheidet. Handys ganz zeigen, die Knöpfe unten gehören zur Aussage */
-.high { display: grid; gap: 1.5rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.high article { display: flex; flex-direction: column; background: #1b1714; color: #fff; border-radius: 1.25rem; padding: 1.75rem 1.5rem 1.75rem; }
-.high h3 { font-size: clamp(1.6rem, 2.6vw, 2rem); margin-bottom: .75rem; }
-.high article > p { color: rgb(255 255 255 / .82); margin-bottom: 1.75rem; }
-.high .phone { width: min(100%, 17rem); margin: auto auto 0; background: #000; box-shadow: 0 0 0 1px rgb(255 255 255 / .22); }
+/* Startseite: was clubforge unterscheidet. Ein Termin mit Hinweislinien; `--at` ist die Höhe der Zeile im Bild (img/termin-*.webp),
+   bei neuen Bildern nachmessen */
+.point { --phone: 19rem; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) var(--phone) minmax(0, 1fr); }
+.point .phone { grid-column: 2; width: 100%; }
+.point ul { list-style: none; margin: 0; padding: 0; }
+.point li { position: absolute; top: var(--at); width: calc(50% - var(--phone) / 2 - 4.5rem); }
+.point li.l { left: 0; text-align: right; }
+.point li.r { right: 0; }
+.point li::before, .point li::after { content: ""; position: absolute; }
+.point li::before { top: .7rem; width: 3.75rem; height: 2px; background: var(--ember); }
+.point li::after { top: calc(.7rem - 4px); width: 10px; height: 10px; border-radius: 50%; background: var(--ember); box-shadow: 0 0 0 3px var(--bg); }
+.point li.l::before { left: calc(100% + .75rem); }
+.point li.l::after { left: calc(100% + 4.4rem); }
+.point li.r::before { right: calc(100% + .75rem); }
+.point li.r::after { right: calc(100% + 4.4rem); }
+.point h3 { font-size: 1.5rem; margin-bottom: .3rem; }
+.point p { margin: 0; color: var(--mute); }
+.at-ort { --at: 27%; } .at-balken { --at: 36%; } .at-fahrt { --at: 45.5%; } .at-karte { --at: 63%; } .at-antwort { --at: 80%; }
+/* Mittlere Breite: Handy links, alle Hinweise rechts der Reihe nach */
+@media (max-width: 61.9rem) {
+  .point { --phone: 17rem; grid-template-columns: var(--phone) minmax(0, 1fr); gap: 2.5rem; align-items: center; }
+  .point .phone { grid-column: 1; }
+  .point li, .point li.l, .point li.r { position: static; width: auto; text-align: left; padding: .9rem 0; border-top: 2px solid var(--line); }
+  .point li:first-child { border-top: 0; }
+  .point li::before, .point li::after { content: none; }
+  .point h3 { font-size: 1.25rem; }
+}
+@media (max-width: 40rem) { .point { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; } .point .phone { width: min(100%, 17rem); margin-inline: auto; } }
+.high { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); margin-top: clamp(2.5rem, 6vw, 4.5rem); }
+.high article { display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; color: #fff; border-radius: 1.25rem; padding: 2rem 2rem 0; overflow: hidden; }
+.high .night { background: #1c2733; padding-bottom: 2rem; }
+.high .fire { background: #bd480b; }
+.high h3 { font-size: clamp(1.7rem, 3vw, 2.4rem); margin-bottom: .75rem; }
+.high p { margin: 0; max-width: 34rem; color: rgb(255 255 255 / .92); }
+.high a { color: #fff; }
+.high .phone { background: #000; box-shadow: none; flex: none; }
+.high .night .phone { width: min(100%, 14.5rem); margin-inline: auto; }
+/* Zwei Handys laufen unten aus dem Feld, das zweite sitzt tiefer */
+.high .shots { display: flex; justify-content: center; gap: 1.5rem; height: 31rem; }
+.high .shots .phone { width: min(46%, 17rem); height: max-content; }
+.high .shots .phone + .phone { margin-top: 3.5rem; }
+@media (max-width: 61.9rem) {
+  .high { grid-template-columns: minmax(0, 1fr); }
+  .high .night { display: grid; grid-template-columns: minmax(0, 1fr) 13rem; align-items: center; }
+}
+@media (max-width: 40rem) {
+  .high article { padding: 1.5rem 1.25rem 0; }
+  /* Oben der Hinweis „Offline“, unten die wartende Zusage: ganz zeigen */
+  .high .night { grid-template-columns: minmax(0, 1fr); padding-bottom: 1.5rem; }
+  .high .night .phone { width: 13rem; }
+  .high .shots { height: clamp(17rem, 88vw, 24rem); gap: .75rem; }
+  .high .shots .phone + .phone { margin-top: 2rem; }
+}
 .facts { display: grid; gap: 1.5rem; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; margin: 2.5rem 0 0; padding: 0; color: var(--mute); }
 .facts b { display: block; color: var(--ink); font-size: 1.1875rem; margin-bottom: .25rem; }
 .facts a { display: inline-block; }
-@media (max-width: 56rem) { .high, .facts { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 48rem) { .facts { grid-template-columns: minmax(0, 1fr); } }
