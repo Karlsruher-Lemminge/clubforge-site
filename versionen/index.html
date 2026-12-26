@@ -6,8 +6,8 @@
 <title>Versionen – clubforge</title>
 <meta name="description" content="Was sich in clubforge mit jeder Version geändert hat: neue Funktionen, Änderungen, Fehlerbehebungen und bekannte Einschränkungen.">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f6f1e9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#14110f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161412" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/">
 <link rel="alternate" type="application/atom+xml" title="clubforge: neue Versionen" href="feed.xml">
 <link rel="alternate" hreflang="de" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/">
@@ -47,11 +47,71 @@
   <div class="wrap">
     <h1>Versionen</h1>
     <p class="lead">Was sich mit jeder Version geändert hat, aus Sicht der Mitglieder und Admins. Hinweise für die Server-Betreuung stehen bei jedem Update in der Betriebsanleitung; welche App zu welchem Server passt, steht unter <a href="../betrieb/#versionen">Betrieb</a>.</p>
-    <p class="meta-row"><a href="#v0.8.4">0.8.4</a> · <a href="#v0.8.3">0.8.3</a> · <a href="#v0.8.2">0.8.2</a> · <a href="#v0.8.1">0.8.1</a> · <a href="#v0.8.0">0.8.0</a> · <a href="#v0.7.0">0.7.0</a> · <a href="#v0.6.1">0.6.1</a> · <a href="#v0.6.0">0.6.0</a> · <a href="#v0.5.2">0.5.2</a> · <a href="#v0.5.1">0.5.1</a> · <a href="feed.xml">Feed abonnieren (Atom)</a></p>
+    <p class="meta-row"><a href="#v0.8.8">0.8.8</a> · <a href="#v0.8.7">0.8.7</a> · <a href="#v0.8.6">0.8.6</a> · <a href="#v0.8.5">0.8.5</a> · <a href="#v0.8.4">0.8.4</a> · <a href="#v0.8.3">0.8.3</a> · <a href="#v0.8.2">0.8.2</a> · <a href="#v0.8.1">0.8.1</a> · <a href="#v0.8.0">0.8.0</a> · <a href="#v0.7.0">0.7.0</a> · <a href="feed.xml">Feed abonnieren (Atom)</a></p>
   </div>
 </section>
 <section class="prose-sec">
   <div class="wrap prose">
+<article class="release" id="v0.8.8">
+<h2>Version 0.8.8 <small>26.12.2026</small></h2>
+<h3>Geändert</h3>
+<ul>
+<li><strong>„Heute“ nach Tagen:</strong> Termine stehen unter „Heute“, „Morgen“ und dem Wochentag statt in einer langen Liste.</li>
+<li><strong>Unterseiten mit einer hellen Kopfzeile:</strong> Zurück und Titel, mehr Platz für den Inhalt. Suche und Glocke stehen am Handy auf den Hauptseiten.</li>
+<li><strong>Gruppen in zwei Reitern:</strong> „Meine“ und „Entdecken“, jeweils mit Anzahl.</li>
+<li><strong>Mitglieder nach Buchstaben:</strong> Die Liste ist vollständig, am Rand springt eine Leiste zum Anfangsbuchstaben.</li>
+<li><strong>Verein übersichtlicher:</strong> Bereiche als Kacheln, Karten von Plugins als Zeilen, die aufklappen.</li>
+<li><strong>Neuigkeit schreiben:</strong> Zuerst steht, an wen sie geht und wie viele Personen das sind. Eine Leiste setzt fett, kursiv, Überschrift, Liste und Link, auch in Chats. „Veröffentlichen“ bleibt immer sichtbar.</li>
+<li><strong>Profil bearbeiten:</strong> je Angabe eine Zeile mit Wert und Freigabe, die beim Antippen aufklappt.</li>
+<li><strong>Suche vor dem Tippen:</strong> zuletzt Gesuchtes (nur auf dem Gerät), Termine dieser Woche, Erwähnungen und Dateien.</li>
+<li><strong>Fehler melden kürzer:</strong> Was gesendet wird, steht in einem Satz und klappt auf Wunsch ganz auf.</li>
+<li><strong>Protokoll und Meldungen</strong> in der Verwaltung stehen nach Tagen und als Zeilen, die Erinnerung am Termin ist eine Zeile.</li>
+<li><strong>Im Dunkeln</strong> sind sehr dunkle Gruppenfarben aufgehellt, damit man sie erkennt.</li>
+<li><strong>Am Rechner</strong> steht neben der Liste der Gruppen und Mitglieder wieder, was zuletzt offen war. Der Kalender zeigt beim Laden Platzhalter.</li>
+</ul>
+</article>
+<article class="release" id="v0.8.7">
+<h2>Version 0.8.7 <small>26.12.2026</small></h2>
+<p>Nicht einzeln veröffentlicht, enthalten in 0.8.8.</p>
+<h3>Neu</h3>
+<ul>
+<li><strong>Plugins ohne Programmieren:</strong> Formulare und Tabellen aus dem Manifest eines Plugins erscheinen jetzt in der App, am Termin, in der Gruppe, im eigenen Profil, unter „Verein“ und auf eigenen Seiten, auf allen Geräten und auf Wunsch auch ohne Netz (Rezept).</li>
+<li><strong>Geheime Wahl:</strong> Eine Umfrage kann geheim sein. Dann steht auch auf dem Server nicht, wer was gewählt hat; jede Person hat eine endgültige Stimme, und das Ergebnis erscheint am Ende, ab drei Stimmen (Grenzen).</li>
+<li><strong>Videotreffen am Termin:</strong> Link oder ganze Einladung von Google Meet, Teams, Zoom, Jitsi, Webex oder einem eigenen Server einfügen, die App liest Link, Telefonnummer und PIN heraus. Am Termin steht „Teilnehmen“, kurz vor Beginn auch auf „Heute“. Links, die bisher im Feld „Ort“ stehen, erkennt die App von selbst (wer den Link sieht).</li>
+<li><strong>Google Meet erstellen:</strong> Verbindet der Verein ein Konto seines Google Workspace, legt ein Knopf im Formular das Treffen an (Verwaltung › Videotreffen, docs/betrieb).</li>
+<li><strong>Statistik in Plugins:</strong> Ein Plugin wertet mit Recht des Admins Zu- und Absagen je Terminserie, Monat, Quartal oder Jahr aus, nur für ausgewählte Rollen. Werte aus weniger als fünf Personen fehlen (docs/plugins).</li>
+<li><strong>Plugins im Gruppenkanal:</strong> Gibt der Admin eine Gruppe frei, schreibt ein Plugin dort unter seinem Namen und antwortet, wenn jemand es mit <code>@Name</code> anspricht. Den übrigen Verlauf liest es nicht (docs/plugins).</li>
+<li><strong>Dienste neben clubforge:</strong> Der Dienst eines Plugins kann als Container auf dem Server von clubforge laufen, ohne eigene Adresse und Zertifikat. Er erreicht nur die Schnittstelle für Dienste und Ziele, die der Betrieb freigibt (<code>deploy/plugin.sh</code>, braucht Docker ab 28, docs/plugins).</li>
+</ul>
+</article>
+<article class="release" id="v0.8.6">
+<h2>Version 0.8.6 <small>26.12.2026</small></h2>
+<p>Nicht einzeln veröffentlicht, enthalten in 0.8.8.</p>
+<h3>Neu</h3>
+<ul>
+<li><strong>Dateien in Plugins:</strong> Seiten eines Plugins nehmen Fotos, PDFs und Office-Dateien an, etwa Belege zur Abrechnung. Lesen kann sie genau, wer den Eintrag liest; Bilder verlieren Aufnahmeort und Kameradaten (docs/plugins).</li>
+<li><strong>Formulare für Leute ohne Konto:</strong> Ein Plugin kann ein öffentliches Formular mitbringen, etwa für ein Probetraining. Vereins-Admins schalten es ein und bekommen einen Link; jede Einsendung wartet, bis jemand sie übernimmt (docs/plugins).</li>
+<li><strong>Eigene Profilfelder:</strong> Der Verein ergänzt Felder wie „Schwimmabzeichen“ oder „Lizenz gültig bis“ als Text, Auswahl oder Datum (Verwaltung › Profil und Sportarten). Jede Person füllt sie selbst aus und entscheidet, wer sie sieht.</li>
+<li><strong>Bildschirm im Vereinsheim:</strong> Ein Link zeigt die kommenden Termine auf einem Fernseher oder Tablet, ohne Konto und ohne Namen (Verwaltung › Bildschirme, docs/betrieb).</li>
+</ul>
+</article>
+<article class="release" id="v0.8.5">
+<h2>Version 0.8.5 <small>26.12.2026</small></h2>
+<p>Nicht einzeln veröffentlicht, enthalten in 0.8.8.</p>
+<h3>Neu</h3>
+<ul>
+<li><strong>Dienste lesen mehr:</strong> ein einzelner Termin, die Mitglieder einer nicht privaten Gruppe und, mit eigenem Recht, veröffentlichte Neuigkeiten mit Text. Auch einfache Dienstkonten bekommen dafür das Recht, Gruppen zu lesen (docs/api).</li>
+<li><strong>Daten der Plugins sichern und einlesen:</strong> Vereins-Admins laden unter „Plugins“ jede Sammlung als CSV oder JSON herunter und lesen Dateien wieder ein, erst zur Probe, dann alles oder nichts (docs/plugins).</li>
+<li><strong>Plugins für Assistenten:</strong> Ein Plugin kann Sammlungen als Werkzeug für Assistenten (MCP) anbieten, nur zum Lesen. Vereins-Admins schalten es je Plugin ein (docs/mcp).</li>
+<li><strong>Updates für Plugins:</strong> Nennt ein Plugin im Manifest eine Adresse (<code>update_url</code>), sucht clubforge dort auf Wunsch täglich nach einer neuen Fassung. Vereins-Admins holen sie auf Knopfdruck, geprüft gegen die Prüfsumme (docs/plugins).</li>
+<li><strong>Apps handeln im Namen der Person:</strong> Apps mit clubforge-Anmeldung können für die angemeldete Person Termine lesen, zusagen und mehr. Der Verein legt je App fest, was sie höchstens darf (Standard: nichts), jede Person stimmt selbst zu und beendet den Zugriff unter Ich › Apps. Er endet mit der Anmeldung, spätestens nach 30 Tagen (docs/apps).</li>
+<li><strong>Zeitplan für Plugins:</strong> clubforge weckt den Dienst eines Plugins stündlich, täglich, wöchentlich oder monatlich, etwa für einen Abgleich am Morgen. Einen eigenen Zeitgeber braucht er nicht (docs/plugins).</li>
+<li><strong>Änderungen abholen statt empfangen:</strong> <code>GET /changes</code> liefert dieselben Meldungen wie die Webhooks, für Programme ohne öffentliche Adresse (docs/api).</li>
+<li><strong>Webhooks zur Mitgliederliste:</strong> Dienstkonten erfahren, wenn jemand in der Mitgliederliste erscheint oder daraus verschwindet (<code>MemberListed</code>, <code>MemberUnlisted</code>), etwa für einen Mailverteiler.</li>
+<li><strong>Webhooks ausprobieren und nachholen:</strong> Vereins-Admins schicken eine Probemeldung und senden im Zustell-Log einzelne Meldungen noch einmal (docs/api).</li>
+<li><strong>Plugins lesen Anwesenheit</strong>, etwa für eine Aufwandsentschädigung: nur von Mitgliedern freigegebener Gruppen, die genau dem zugestimmt haben.</li>
+</ul>
+</article>
 <article class="release" id="v0.8.4">
 <h2>Version 0.8.4 <small>26.12.2026</small></h2>
 <h3>Neu</h3>
@@ -231,69 +291,6 @@
 <h3>Behoben</h3>
 <ul>
 <li><strong>Desktop-App:</strong> Das Vereinslogo erscheint jetzt auch, wenn es als SVG auf dem Vereinsserver liegt; das Symbol in der macOS-Menüleiste ist einfarbig wie die übrigen Symbole dort.</li>
-</ul>
-</article>
-<article class="release" id="v0.6.1">
-<h2>Version 0.6.1 <small>28.10.2026</small></h2>
-<h3>Neu</h3>
-<ul>
-<li><strong>Desktop-App für macOS und Windows</strong> (Vorschau, noch ohne Signatur): eine App für alle Vereine wie am Handy, mit Anmeldung im System-Browser, Systemmitteilungen, Zahl am Symbol, Weiterlaufen im Hintergrund und Autostart (SPEC-desktop).</li>
-<li><strong>Push-Gateway</strong> (<code>push-gateway</code>, eigener Dienst im Image): nimmt Web Push der Vereinsserver an und reicht ihn Ende-zu-Ende verschlüsselt an die Desktop-App weiter. Vereinsserver melden es über <code>CF_PUSH_GATEWAY</code> im Manifest.</li>
-</ul>
-</article>
-<article class="release" id="v0.6.0">
-<h2>Version 0.6.0 <small>27.10.2026</small></h2>
-<h3>Sicherheit</h3>
-<ul>
-<li><strong>Termine:</strong> Wer einen Termin bearbeitet, braucht für eine weitere Zielgruppe (vereinsweit, andere Gruppen, Eingeladene) dieselben Rechte wie beim Anlegen; Verantwortliche ändern die Zielgruppe nicht mehr.</li>
-<li><strong>Schreibsperre und Verhaltensregeln</strong> gelten jetzt auch für Neuigkeiten, Themen, Umfrage-Optionen, Mitfahrten, Kommentare zur Zusage und Profiltexte; Bearbeiten einer Nachricht prüft dieselben Regeln wie das Schreiben.</li>
-<li><strong>Anmeldung:</strong> Sitzungen enden mit ihrem Ablauf auch für Zugangstoken. In der App gilt ein Anmeldenachweis nur einmal und nur zehn Minuten; die App verbindet nur Vereine, deren Schnittstelle unter der eingegebenen Adresse liegt, und nutzt immer die eigene Rückleitung des Vereins.</li>
-<li><strong>Web:</strong> Endet die Sitzung (Sperre, Austritt, Ablauf), löscht der Browser die lokalen Daten.</li>
-<li><strong>Benachrichtigungen:</strong> Push und Mail zu Nachrichten gehen nicht mehr raus, wenn die Person die Unterhaltung nicht mehr lesen darf, die Nachricht gemeldet, entfernt oder der Autor blockiert ist. Gelöschte und entfernte Nachrichten verschwinden auch aus Glocke und Zustellaufträgen. „Neuer Termin“ nennt private Gruppen nur deren Mitgliedern.</li>
-<li><strong>Sync:</strong> Nach dem Austritt endet die Synchronisierung sofort, nicht erst mit dem Ablauf des Tokens.</li>
-<li><strong>Datenbank:</strong> Login-Adressen und Sperrgründe liest nur die Person selbst und die Vereinsverwaltung; Schreibregeln prüfen auch den Zustand nach der Änderung; interne Funktionen sind für die Schnittstelle gesperrt.</li>
-<li><strong>Uploads:</strong> Speicherobergrenze je Person (2 GB) und Begrenzung abgelehnter Uploads; bei Last kommt „Gerade werden viele Dateien verarbeitet“. Logos werden neu kodiert, SVG-Prüfung strenger. Die PDF-Vorschau folgt keinen Verweisen aus der Sandbox.</li>
-<li><strong>Private Gruppen:</strong> Termine und Neuigkeiten verraten die Kennung privater Ziel-Gruppen nur noch deren Mitgliedern.</li>
-<li><strong>Termine für mehrere Gruppen:</strong> Das Recht, Termine anzulegen, in einer Zielgruppe genügt weiter; weitere Zielgruppen gehen nur noch, wenn man dort Mitglied ist (vorher auch fremde und private Gruppen).</li>
-<li><strong>Links ohne Anmeldung:</strong> Der Download-Link des Datenexports gilt 10 Minuten (die App holt beim Tippen einen neuen, der Export bleibt 48 Stunden abrufbar). Abmelde-Links gelten 13 Monate ab Versand und nur für aktive Mitglieder.</li>
-</ul>
-<h3>Geändert</h3>
-<ul>
-<li><strong>Gruppen-Direktnachrichten:</strong> Wer neu hinzukommt, sieht die bisherigen Nachrichten nicht mehr. Die Verwaltung kann das unter „Standardwerte“ wieder einschalten; es gilt für alle, die ab dann hinzukommen. Wer eine Unterhaltung verlässt, verliert wie bisher alle Nachrichten auf dem Gerät.</li>
-<li>Wiederholungen, die nie einen Termin ergeben, und Termine außerhalb 1970–2100 werden abgelehnt.</li>
-<li>Terminfindung: Ja-Stimmen werden nur für die Zeit der gewählten Option als Zusage übernommen.</li>
-<li>Reaktionen sind nur noch Emojis.</li>
-<li>Dauerhafte Serverfehler halten die Warteschlange der App nicht mehr auf („Der Server konnte das nicht ausführen“).</li>
-<li>Die Warnung zur Mindestteilnehmerzahl zählt Gäste mit; die Suche auf dem Server blendet gemeldete Nachrichten aus.</li>
-</ul>
-<h3>Behoben</h3>
-<ul>
-<li>Der Einladungslink funktioniert auch in Browsern mit anderer Sprache.</li>
-<li>Ein einzelnes fehlerhaftes Ereignis hält Benachrichtigungen nicht mehr auf (wird nach drei Versuchen übersprungen).</li>
-</ul>
-</article>
-<article class="release" id="v0.5.2">
-<h2>Version 0.5.2 <small>26.10.2026</small></h2>
-<h3>Geändert</h3>
-<ul>
-<li><strong>„Minimalistisch“: Auswahl ohne Knopfreihen.</strong> Gründe der Meldungen, Bereiche im Protokoll und die Erinnerung am Termin stehen als eine Zeile „Grund: alle ▾“, die eine Liste aufklappt; kurze Auswahlen (Freigaben, Hell/Dunkel, Zusammenfassung, Wiederholung, Anmeldeschluss, Umfrage-Einstellungen) als Wörter mit Unterstrich. Gleiche Einträge der Glocke („5 × Neue Meldung“) und aufeinanderfolgende Hinweise im Chat sind zusammengefasst und lassen sich aufklappen.</li>
-<li><strong>Monat im Kalender überarbeitet.</strong> Am Handy heißt die Umschaltung „Liste | Kalender“ und steht mit dem Filter über den Tagen. Der Monat ist kompakter; ein Tipp auf einen Tag klappt ihn auf dessen Woche zu, darunter stehen gleich die Termine der Woche, die Pfeile blättern dann Wochen. „Termin anlegen“ ist dort ein runder Knopf und verdeckt keine Tage mehr. Am Desktop steht links die Kalenderwoche; ein Klick in einen Tag oder auf die KW öffnet die Woche mit diesem Tag statt nur eine Auswahl zu zeigen. In Woche und Monat steht der Kalender oben, Neuigkeiten (bis auf eine wichtige), Umfragen und Hinweise darunter.</li>
-<li><strong>Termin anlegen kürzer.</strong> Das Formular zeigt oben Titel, Vorlagen und die Zeilen „Wann“, „Wo“ und „Für wen“ mit ihrem Wert; Wiederholung, Zusagen, Verantwortliche, Beschreibung und weitere Einstellungen stehen zugeklappt darunter und zeigen, was gilt. Tag, Beginn und Dauer werden nur noch über die Schnellwahl gesetzt; die Datums- und Zeitfelder erscheinen über „Anderer Tag“, „Andere Zeit“ oder „Ende wählen“. Plätze sind eine Auswahl statt eines Zählers. „Anlegen“ steht am Handy fest unten und ist grau mit Grund, solange etwas fehlt.</li>
-</ul>
-</article>
-<article class="release" id="v0.5.1">
-<h2>Version 0.5.1 <small>26.10.2026</small></h2>
-<h3>Geändert</h3>
-<ul>
-<li><strong>Ansicht „Ruhig“ heißt jetzt „Minimalistisch“ und ist weiter reduziert</strong> (auch „Minimalistisch und gut lesbar“): Die Vereinsfarbe füllt nur noch die Hauptaktion einer Seite (Termin anlegen, Speichern, Schreiben, Senden). Gewählte Knöpfe (Kanäle der Benachrichtigungen, Mail-Zusammenfassung, Tage und Uhrzeiten im Terminformular, „Deine Antwort“, Filter) sind hell mit dunklem Rahmen und Haken, Umschalter stehen als Reiter mit Unterstrich, Zähler sind dunkel. Neuigkeiten und Glocke stehen als flache Zeilen mit kleinem Vorschaubild statt als Karten. Eigene Nachrichten im Chat sind hell statt orange, die Chat-Liste zeigt Ungelesenes nur fett. Auf der Startseite stehen sofort die Termine; Integrationen folgen darunter unter „Vom Verein“ als aufklappbare Zeilen, der Hinweis zu den Gruppen als leise Textzeile.</li>
-<li><strong>„Minimalistisch“ am Desktop:</strong> Der Kalender startet auch am Desktop in der Liste. Die Woche zeigt Termine als Flächen in der Gruppenfarbe ohne Kästen und ohne „+“ je Tag, daneben nur das Monatsblatt; der Monat zeigt kleine Farbbalken statt Kästen. Offene Umfragen stehen als eine aufklappbare Zeile unter den Tagen. Symbole, Kennzahlen, gewählte Menüpunkte und Karten in der Verwaltung, der Suche und im Profil sind dunkel statt in der Vereinsfarbe, Marken wie „Admin“ leiser Text; Protokoll und Meldungen stehen als flache Zeilen, Teilnehmende zeigen nur Abweichungen von „Dabei“.</li>
-<li><strong>„Minimalistisch“, letzte Farbreste:</strong> Fokusrahmen, Textknöpfe und Auswahl in Umfragen sind dunkel, die Reiter einer Gruppe ebenso; Senden ohne Text ist grau. Im Formular „Neuer Termin“ sind die Überschriften kleiner und frühere Termine flache Zeilen, die Übersicht der Verwaltung zeigt Zeilen statt Kacheln. Neben „Deine Antwort“ steht der Status nur noch bei der Warteliste.</li>
-<li><strong>„Minimalistisch“ mit weniger Kästen und Erklärtext:</strong> Fokusrahmen nur noch bei Bedienung mit der Tastatur; „Gast mitbringen“, „Beschreibung hinzufügen“, „Ältere Nachrichten laden“ und ähnliche Nebenaktionen als Textknöpfe; Umfrage-Optionen, Entwürfe und Module als schlichte Zeilen; Erklärsätze, die schon ein Knopf sagt, entfallen.</li>
-</ul>
-<h3>Behoben</h3>
-<ul>
-<li><strong>Schalter im Browser:</strong> Eingeschaltete Schalter (auch unter Verwaltung › Module) hatten im Browser einen türkisen Knopf statt eines weißen.</li>
-<li><strong>Kanal einer Gruppe bei wenig Höhe:</strong> Am Handy quer und bei 200 % Zoom verdeckte die Karte der neuesten Neuigkeit den ganzen Chat; bei wenig Höhe entfällt sie, die Neuigkeit steht weiter unter „Neuigkeiten“ der Gruppe.</li>
 </ul>
 </article>
   </div>

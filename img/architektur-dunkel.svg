@@ -1,7 +1,7 @@
 <svg viewBox="0 0 1300 570" width="1300" height="570" lang="de" role="img" aria-labelledby="archify-diagram-title archify-diagram-description" style="font-family:ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;fill:rgb(0, 0, 0);font-size:16px;font-weight:400;" xmlns="http://www.w3.org/2000/svg">
         <title id="archify-diagram-title">clubforge: eine App, ein Server pro Verein</title>
         <desc id="archify-diagram-description">Architektur von clubforge: Expo-App mit lokaler Datenbank, Caddy, FastAPI-API, PowerSync, Worker, PostgreSQL und auf Wunsch Zitadel auf dem Vereinsserver; Mail, Web Push, Push-Gateway sowie Programme und Plugins außerhalb.</desc>
-<rect width="1300" height="570" rx="20" style="fill:#14110f"/>
+<rect width="1300" height="570" rx="20" style="fill:#161412"/>
         <defs>
           <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
             <polygon points="0 0, 10 3.5, 0 7" style="fill:rgb(138, 127, 114);"></polygon>

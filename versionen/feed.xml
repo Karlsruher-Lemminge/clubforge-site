@@ -8,6 +8,78 @@
   <updated>2026-12-26T12:00:00Z</updated>
   <author><name>clubforge</name></author>
   <entry>
+    <title>clubforge 0.8.8</title>
+    <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.8.8</id>
+    <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.8.8"/>
+    <updated>2026-12-26T12:00:00Z</updated>
+    <content type="html">&lt;h2&gt;Geändert&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;„Heute“ nach Tagen:&lt;/strong&gt; Termine stehen unter „Heute“, „Morgen“ und dem Wochentag statt in einer langen Liste.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Unterseiten mit einer hellen Kopfzeile:&lt;/strong&gt; Zurück und Titel, mehr Platz für den Inhalt. Suche und Glocke stehen am Handy auf den Hauptseiten.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Gruppen in zwei Reitern:&lt;/strong&gt; „Meine“ und „Entdecken“, jeweils mit Anzahl.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Mitglieder nach Buchstaben:&lt;/strong&gt; Die Liste ist vollständig, am Rand springt eine Leiste zum Anfangsbuchstaben.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Verein übersichtlicher:&lt;/strong&gt; Bereiche als Kacheln, Karten von Plugins als Zeilen, die aufklappen.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Neuigkeit schreiben:&lt;/strong&gt; Zuerst steht, an wen sie geht und wie viele Personen das sind. Eine Leiste setzt fett, kursiv, Überschrift, Liste und Link, auch in Chats. „Veröffentlichen“ bleibt immer sichtbar.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Profil bearbeiten:&lt;/strong&gt; je Angabe eine Zeile mit Wert und Freigabe, die beim Antippen aufklappt.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Suche vor dem Tippen:&lt;/strong&gt; zuletzt Gesuchtes (nur auf dem Gerät), Termine dieser Woche, Erwähnungen und Dateien.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Fehler melden kürzer:&lt;/strong&gt; Was gesendet wird, steht in einem Satz und klappt auf Wunsch ganz auf.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Protokoll und Meldungen&lt;/strong&gt; in der Verwaltung stehen nach Tagen und als Zeilen, die Erinnerung am Termin ist eine Zeile.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Im Dunkeln&lt;/strong&gt; sind sehr dunkle Gruppenfarben aufgehellt, damit man sie erkennt.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Am Rechner&lt;/strong&gt; steht neben der Liste der Gruppen und Mitglieder wieder, was zuletzt offen war. Der Kalender zeigt beim Laden Platzhalter.&lt;/li&gt;
+&lt;/ul&gt;</content>
+  </entry>
+  <entry>
+    <title>clubforge 0.8.7</title>
+    <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.8.7</id>
+    <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.8.7"/>
+    <updated>2026-12-26T12:00:00Z</updated>
+    <content type="html">&lt;p&gt;Nicht einzeln veröffentlicht, enthalten in 0.8.8.&lt;/p&gt;
+&lt;h2&gt;Neu&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Plugins ohne Programmieren:&lt;/strong&gt; Formulare und Tabellen aus dem Manifest eines Plugins erscheinen jetzt in der App, am Termin, in der Gruppe, im eigenen Profil, unter „Verein“ und auf eigenen Seiten, auf allen Geräten und auf Wunsch auch ohne Netz (Rezept).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Geheime Wahl:&lt;/strong&gt; Eine Umfrage kann geheim sein. Dann steht auch auf dem Server nicht, wer was gewählt hat; jede Person hat eine endgültige Stimme, und das Ergebnis erscheint am Ende, ab drei Stimmen (Grenzen).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Videotreffen am Termin:&lt;/strong&gt; Link oder ganze Einladung von Google Meet, Teams, Zoom, Jitsi, Webex oder einem eigenen Server einfügen, die App liest Link, Telefonnummer und PIN heraus. Am Termin steht „Teilnehmen“, kurz vor Beginn auch auf „Heute“. Links, die bisher im Feld „Ort“ stehen, erkennt die App von selbst (wer den Link sieht).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Google Meet erstellen:&lt;/strong&gt; Verbindet der Verein ein Konto seines Google Workspace, legt ein Knopf im Formular das Treffen an (Verwaltung › Videotreffen, docs/betrieb).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Statistik in Plugins:&lt;/strong&gt; Ein Plugin wertet mit Recht des Admins Zu- und Absagen je Terminserie, Monat, Quartal oder Jahr aus, nur für ausgewählte Rollen. Werte aus weniger als fünf Personen fehlen (docs/plugins).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Plugins im Gruppenkanal:&lt;/strong&gt; Gibt der Admin eine Gruppe frei, schreibt ein Plugin dort unter seinem Namen und antwortet, wenn jemand es mit &lt;code&gt;@Name&lt;/code&gt; anspricht. Den übrigen Verlauf liest es nicht (docs/plugins).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Dienste neben clubforge:&lt;/strong&gt; Der Dienst eines Plugins kann als Container auf dem Server von clubforge laufen, ohne eigene Adresse und Zertifikat. Er erreicht nur die Schnittstelle für Dienste und Ziele, die der Betrieb freigibt (&lt;code&gt;deploy/plugin.sh&lt;/code&gt;, braucht Docker ab 28, docs/plugins).&lt;/li&gt;
+&lt;/ul&gt;</content>
+  </entry>
+  <entry>
+    <title>clubforge 0.8.6</title>
+    <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.8.6</id>
+    <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.8.6"/>
+    <updated>2026-12-26T12:00:00Z</updated>
+    <content type="html">&lt;p&gt;Nicht einzeln veröffentlicht, enthalten in 0.8.8.&lt;/p&gt;
+&lt;h2&gt;Neu&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Dateien in Plugins:&lt;/strong&gt; Seiten eines Plugins nehmen Fotos, PDFs und Office-Dateien an, etwa Belege zur Abrechnung. Lesen kann sie genau, wer den Eintrag liest; Bilder verlieren Aufnahmeort und Kameradaten (docs/plugins).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Formulare für Leute ohne Konto:&lt;/strong&gt; Ein Plugin kann ein öffentliches Formular mitbringen, etwa für ein Probetraining. Vereins-Admins schalten es ein und bekommen einen Link; jede Einsendung wartet, bis jemand sie übernimmt (docs/plugins).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Eigene Profilfelder:&lt;/strong&gt; Der Verein ergänzt Felder wie „Schwimmabzeichen“ oder „Lizenz gültig bis“ als Text, Auswahl oder Datum (Verwaltung › Profil und Sportarten). Jede Person füllt sie selbst aus und entscheidet, wer sie sieht.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Bildschirm im Vereinsheim:&lt;/strong&gt; Ein Link zeigt die kommenden Termine auf einem Fernseher oder Tablet, ohne Konto und ohne Namen (Verwaltung › Bildschirme, docs/betrieb).&lt;/li&gt;
+&lt;/ul&gt;</content>
+  </entry>
+  <entry>
+    <title>clubforge 0.8.5</title>
+    <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.8.5</id>
+    <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.8.5"/>
+    <updated>2026-12-26T12:00:00Z</updated>
+    <content type="html">&lt;p&gt;Nicht einzeln veröffentlicht, enthalten in 0.8.8.&lt;/p&gt;
+&lt;h2&gt;Neu&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Dienste lesen mehr:&lt;/strong&gt; ein einzelner Termin, die Mitglieder einer nicht privaten Gruppe und, mit eigenem Recht, veröffentlichte Neuigkeiten mit Text. Auch einfache Dienstkonten bekommen dafür das Recht, Gruppen zu lesen (docs/api).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Daten der Plugins sichern und einlesen:&lt;/strong&gt; Vereins-Admins laden unter „Plugins“ jede Sammlung als CSV oder JSON herunter und lesen Dateien wieder ein, erst zur Probe, dann alles oder nichts (docs/plugins).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Plugins für Assistenten:&lt;/strong&gt; Ein Plugin kann Sammlungen als Werkzeug für Assistenten (MCP) anbieten, nur zum Lesen. Vereins-Admins schalten es je Plugin ein (docs/mcp).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Updates für Plugins:&lt;/strong&gt; Nennt ein Plugin im Manifest eine Adresse (&lt;code&gt;update_url&lt;/code&gt;), sucht clubforge dort auf Wunsch täglich nach einer neuen Fassung. Vereins-Admins holen sie auf Knopfdruck, geprüft gegen die Prüfsumme (docs/plugins).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Apps handeln im Namen der Person:&lt;/strong&gt; Apps mit clubforge-Anmeldung können für die angemeldete Person Termine lesen, zusagen und mehr. Der Verein legt je App fest, was sie höchstens darf (Standard: nichts), jede Person stimmt selbst zu und beendet den Zugriff unter Ich › Apps. Er endet mit der Anmeldung, spätestens nach 30 Tagen (docs/apps).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Zeitplan für Plugins:&lt;/strong&gt; clubforge weckt den Dienst eines Plugins stündlich, täglich, wöchentlich oder monatlich, etwa für einen Abgleich am Morgen. Einen eigenen Zeitgeber braucht er nicht (docs/plugins).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Änderungen abholen statt empfangen:&lt;/strong&gt; &lt;code&gt;GET /changes&lt;/code&gt; liefert dieselben Meldungen wie die Webhooks, für Programme ohne öffentliche Adresse (docs/api).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Webhooks zur Mitgliederliste:&lt;/strong&gt; Dienstkonten erfahren, wenn jemand in der Mitgliederliste erscheint oder daraus verschwindet (&lt;code&gt;MemberListed&lt;/code&gt;, &lt;code&gt;MemberUnlisted&lt;/code&gt;), etwa für einen Mailverteiler.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Webhooks ausprobieren und nachholen:&lt;/strong&gt; Vereins-Admins schicken eine Probemeldung und senden im Zustell-Log einzelne Meldungen noch einmal (docs/api).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Plugins lesen Anwesenheit&lt;/strong&gt;, etwa für eine Aufwandsentschädigung: nur von Mitgliedern freigegebener Gruppen, die genau dem zugestimmt haben.&lt;/li&gt;
+&lt;/ul&gt;</content>
+  </entry>
+  <entry>
     <title>clubforge 0.8.4</title>
     <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.8.4</id>
     <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.8.4"/>
@@ -204,81 +276,6 @@
 &lt;h2&gt;Behoben&lt;/h2&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;Desktop-App:&lt;/strong&gt; Das Vereinslogo erscheint jetzt auch, wenn es als SVG auf dem Vereinsserver liegt; das Symbol in der macOS-Menüleiste ist einfarbig wie die übrigen Symbole dort.&lt;/li&gt;
-&lt;/ul&gt;</content>
-  </entry>
-  <entry>
-    <title>clubforge 0.6.1</title>
-    <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.6.1</id>
-    <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.6.1"/>
-    <updated>2026-10-28T12:00:00Z</updated>
-    <content type="html">&lt;h2&gt;Neu&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Desktop-App für macOS und Windows&lt;/strong&gt; (Vorschau, noch ohne Signatur): eine App für alle Vereine wie am Handy, mit Anmeldung im System-Browser, Systemmitteilungen, Zahl am Symbol, Weiterlaufen im Hintergrund und Autostart (SPEC-desktop).&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Push-Gateway&lt;/strong&gt; (&lt;code&gt;push-gateway&lt;/code&gt;, eigener Dienst im Image): nimmt Web Push der Vereinsserver an und reicht ihn Ende-zu-Ende verschlüsselt an die Desktop-App weiter. Vereinsserver melden es über &lt;code&gt;CF_PUSH_GATEWAY&lt;/code&gt; im Manifest.&lt;/li&gt;
-&lt;/ul&gt;</content>
-  </entry>
-  <entry>
-    <title>clubforge 0.6.0</title>
-    <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.6.0</id>
-    <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.6.0"/>
-    <updated>2026-10-27T12:00:00Z</updated>
-    <content type="html">&lt;h2&gt;Sicherheit&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Termine:&lt;/strong&gt; Wer einen Termin bearbeitet, braucht für eine weitere Zielgruppe (vereinsweit, andere Gruppen, Eingeladene) dieselben Rechte wie beim Anlegen; Verantwortliche ändern die Zielgruppe nicht mehr.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Schreibsperre und Verhaltensregeln&lt;/strong&gt; gelten jetzt auch für Neuigkeiten, Themen, Umfrage-Optionen, Mitfahrten, Kommentare zur Zusage und Profiltexte; Bearbeiten einer Nachricht prüft dieselben Regeln wie das Schreiben.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Anmeldung:&lt;/strong&gt; Sitzungen enden mit ihrem Ablauf auch für Zugangstoken. In der App gilt ein Anmeldenachweis nur einmal und nur zehn Minuten; die App verbindet nur Vereine, deren Schnittstelle unter der eingegebenen Adresse liegt, und nutzt immer die eigene Rückleitung des Vereins.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Web:&lt;/strong&gt; Endet die Sitzung (Sperre, Austritt, Ablauf), löscht der Browser die lokalen Daten.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Benachrichtigungen:&lt;/strong&gt; Push und Mail zu Nachrichten gehen nicht mehr raus, wenn die Person die Unterhaltung nicht mehr lesen darf, die Nachricht gemeldet, entfernt oder der Autor blockiert ist. Gelöschte und entfernte Nachrichten verschwinden auch aus Glocke und Zustellaufträgen. „Neuer Termin“ nennt private Gruppen nur deren Mitgliedern.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Sync:&lt;/strong&gt; Nach dem Austritt endet die Synchronisierung sofort, nicht erst mit dem Ablauf des Tokens.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Datenbank:&lt;/strong&gt; Login-Adressen und Sperrgründe liest nur die Person selbst und die Vereinsverwaltung; Schreibregeln prüfen auch den Zustand nach der Änderung; interne Funktionen sind für die Schnittstelle gesperrt.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Uploads:&lt;/strong&gt; Speicherobergrenze je Person (2 GB) und Begrenzung abgelehnter Uploads; bei Last kommt „Gerade werden viele Dateien verarbeitet“. Logos werden neu kodiert, SVG-Prüfung strenger. Die PDF-Vorschau folgt keinen Verweisen aus der Sandbox.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Private Gruppen:&lt;/strong&gt; Termine und Neuigkeiten verraten die Kennung privater Ziel-Gruppen nur noch deren Mitgliedern.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Termine für mehrere Gruppen:&lt;/strong&gt; Das Recht, Termine anzulegen, in einer Zielgruppe genügt weiter; weitere Zielgruppen gehen nur noch, wenn man dort Mitglied ist (vorher auch fremde und private Gruppen).&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Links ohne Anmeldung:&lt;/strong&gt; Der Download-Link des Datenexports gilt 10 Minuten (die App holt beim Tippen einen neuen, der Export bleibt 48 Stunden abrufbar). Abmelde-Links gelten 13 Monate ab Versand und nur für aktive Mitglieder.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;Geändert&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Gruppen-Direktnachrichten:&lt;/strong&gt; Wer neu hinzukommt, sieht die bisherigen Nachrichten nicht mehr. Die Verwaltung kann das unter „Standardwerte“ wieder einschalten; es gilt für alle, die ab dann hinzukommen. Wer eine Unterhaltung verlässt, verliert wie bisher alle Nachrichten auf dem Gerät.&lt;/li&gt;
-&lt;li&gt;Wiederholungen, die nie einen Termin ergeben, und Termine außerhalb 1970–2100 werden abgelehnt.&lt;/li&gt;
-&lt;li&gt;Terminfindung: Ja-Stimmen werden nur für die Zeit der gewählten Option als Zusage übernommen.&lt;/li&gt;
-&lt;li&gt;Reaktionen sind nur noch Emojis.&lt;/li&gt;
-&lt;li&gt;Dauerhafte Serverfehler halten die Warteschlange der App nicht mehr auf („Der Server konnte das nicht ausführen“).&lt;/li&gt;
-&lt;li&gt;Die Warnung zur Mindestteilnehmerzahl zählt Gäste mit; die Suche auf dem Server blendet gemeldete Nachrichten aus.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;Behoben&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;Der Einladungslink funktioniert auch in Browsern mit anderer Sprache.&lt;/li&gt;
-&lt;li&gt;Ein einzelnes fehlerhaftes Ereignis hält Benachrichtigungen nicht mehr auf (wird nach drei Versuchen übersprungen).&lt;/li&gt;
-&lt;/ul&gt;</content>
-  </entry>
-  <entry>
-    <title>clubforge 0.5.2</title>
-    <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.5.2</id>
-    <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.5.2"/>
-    <updated>2026-10-26T12:00:00Z</updated>
-    <content type="html">&lt;h2&gt;Geändert&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;„Minimalistisch“: Auswahl ohne Knopfreihen.&lt;/strong&gt; Gründe der Meldungen, Bereiche im Protokoll und die Erinnerung am Termin stehen als eine Zeile „Grund: alle ▾“, die eine Liste aufklappt; kurze Auswahlen (Freigaben, Hell/Dunkel, Zusammenfassung, Wiederholung, Anmeldeschluss, Umfrage-Einstellungen) als Wörter mit Unterstrich. Gleiche Einträge der Glocke („5 × Neue Meldung“) und aufeinanderfolgende Hinweise im Chat sind zusammengefasst und lassen sich aufklappen.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Monat im Kalender überarbeitet.&lt;/strong&gt; Am Handy heißt die Umschaltung „Liste | Kalender“ und steht mit dem Filter über den Tagen. Der Monat ist kompakter; ein Tipp auf einen Tag klappt ihn auf dessen Woche zu, darunter stehen gleich die Termine der Woche, die Pfeile blättern dann Wochen. „Termin anlegen“ ist dort ein runder Knopf und verdeckt keine Tage mehr. Am Desktop steht links die Kalenderwoche; ein Klick in einen Tag oder auf die KW öffnet die Woche mit diesem Tag statt nur eine Auswahl zu zeigen. In Woche und Monat steht der Kalender oben, Neuigkeiten (bis auf eine wichtige), Umfragen und Hinweise darunter.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Termin anlegen kürzer.&lt;/strong&gt; Das Formular zeigt oben Titel, Vorlagen und die Zeilen „Wann“, „Wo“ und „Für wen“ mit ihrem Wert; Wiederholung, Zusagen, Verantwortliche, Beschreibung und weitere Einstellungen stehen zugeklappt darunter und zeigen, was gilt. Tag, Beginn und Dauer werden nur noch über die Schnellwahl gesetzt; die Datums- und Zeitfelder erscheinen über „Anderer Tag“, „Andere Zeit“ oder „Ende wählen“. Plätze sind eine Auswahl statt eines Zählers. „Anlegen“ steht am Handy fest unten und ist grau mit Grund, solange etwas fehlt.&lt;/li&gt;
-&lt;/ul&gt;</content>
-  </entry>
-  <entry>
-    <title>clubforge 0.5.1</title>
-    <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.5.1</id>
-    <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.5.1"/>
-    <updated>2026-10-26T12:00:00Z</updated>
-    <content type="html">&lt;h2&gt;Geändert&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Ansicht „Ruhig“ heißt jetzt „Minimalistisch“ und ist weiter reduziert&lt;/strong&gt; (auch „Minimalistisch und gut lesbar“): Die Vereinsfarbe füllt nur noch die Hauptaktion einer Seite (Termin anlegen, Speichern, Schreiben, Senden). Gewählte Knöpfe (Kanäle der Benachrichtigungen, Mail-Zusammenfassung, Tage und Uhrzeiten im Terminformular, „Deine Antwort“, Filter) sind hell mit dunklem Rahmen und Haken, Umschalter stehen als Reiter mit Unterstrich, Zähler sind dunkel. Neuigkeiten und Glocke stehen als flache Zeilen mit kleinem Vorschaubild statt als Karten. Eigene Nachrichten im Chat sind hell statt orange, die Chat-Liste zeigt Ungelesenes nur fett. Auf der Startseite stehen sofort die Termine; Integrationen folgen darunter unter „Vom Verein“ als aufklappbare Zeilen, der Hinweis zu den Gruppen als leise Textzeile.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;„Minimalistisch“ am Desktop:&lt;/strong&gt; Der Kalender startet auch am Desktop in der Liste. Die Woche zeigt Termine als Flächen in der Gruppenfarbe ohne Kästen und ohne „+“ je Tag, daneben nur das Monatsblatt; der Monat zeigt kleine Farbbalken statt Kästen. Offene Umfragen stehen als eine aufklappbare Zeile unter den Tagen. Symbole, Kennzahlen, gewählte Menüpunkte und Karten in der Verwaltung, der Suche und im Profil sind dunkel statt in der Vereinsfarbe, Marken wie „Admin“ leiser Text; Protokoll und Meldungen stehen als flache Zeilen, Teilnehmende zeigen nur Abweichungen von „Dabei“.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;„Minimalistisch“, letzte Farbreste:&lt;/strong&gt; Fokusrahmen, Textknöpfe und Auswahl in Umfragen sind dunkel, die Reiter einer Gruppe ebenso; Senden ohne Text ist grau. Im Formular „Neuer Termin“ sind die Überschriften kleiner und frühere Termine flache Zeilen, die Übersicht der Verwaltung zeigt Zeilen statt Kacheln. Neben „Deine Antwort“ steht der Status nur noch bei der Warteliste.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;„Minimalistisch“ mit weniger Kästen und Erklärtext:&lt;/strong&gt; Fokusrahmen nur noch bei Bedienung mit der Tastatur; „Gast mitbringen“, „Beschreibung hinzufügen“, „Ältere Nachrichten laden“ und ähnliche Nebenaktionen als Textknöpfe; Umfrage-Optionen, Entwürfe und Module als schlichte Zeilen; Erklärsätze, die schon ein Knopf sagt, entfallen.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;Behoben&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Schalter im Browser:&lt;/strong&gt; Eingeschaltete Schalter (auch unter Verwaltung › Module) hatten im Browser einen türkisen Knopf statt eines weißen.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Kanal einer Gruppe bei wenig Höhe:&lt;/strong&gt; Am Handy quer und bei 200 % Zoom verdeckte die Karte der neuesten Neuigkeit den ganzen Chat; bei wenig Höhe entfällt sie, die Neuigkeit steht weiter unter „Neuigkeiten“ der Gruppe.&lt;/li&gt;
 &lt;/ul&gt;</content>
   </entry>
 </feed>

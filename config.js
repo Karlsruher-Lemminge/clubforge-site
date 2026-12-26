@@ -1,8 +1,8 @@
-// Zentrale Stelle für den Quellcode-Link. Solange REPO_URL leer ist (Repository noch privat),
-// bleiben alle Elemente mit data-repo reine Texte ohne Link. Zum Einschalten die Adresse eintragen,
+// Zentrale Stelle für den Quellcode-Link. Ist REPO_URL leer,
+// bleiben alle Elemente mit data-repo reine Texte ohne Link. Mit Adresse,
 // z. B. 'https://github.com/Karlsruher-Lemminge/clubforge'; das Skript macht daraus Links mit dem Text aus data-label.
 (function () {
-  var REPO_URL = '';
+  var REPO_URL = 'https://github.com/Karlsruher-Lemminge/clubforge';
   if (!REPO_URL) return;
   document.querySelectorAll('[data-repo]').forEach(function (el) {
     var a = document.createElement('a');

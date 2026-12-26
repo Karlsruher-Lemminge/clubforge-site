@@ -6,8 +6,8 @@
 <title>clubforge – the club app for your own server</title>
 <meta name="description" content="clubforge is a free club app: events with yes and no, groups, chats, rides, polls, and news, even offline. Your club runs it on its own server from about 5 € a month.">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f6f1e9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#14110f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161412" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://karlsruher-lemminge.github.io/clubforge-site/en/">
 <link rel="alternate" type="application/atom+xml" title="clubforge: new versions" href="versionen/feed.xml">
 <link rel="alternate" hreflang="de" href="https://karlsruher-lemminge.github.io/clubforge-site/">
@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="../style.css">
 <script src="../config.js" defer></script>
 <script src="../version.js" defer></script>
+<script src="../clubs.js" defer></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="clubforge">
 <meta property="og:locale" content="en_US">
@@ -26,36 +27,12 @@
 <meta property="og:image" content="https://karlsruher-lemminge.github.io/clubforge-site/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="clubforge: the app’s calendar and an event detail, with sample data">
+<meta property="og:image:alt" content="clubforge: the “Today” home screen and an event with a bike route, sample data">
 <meta property="og:url" content="https://karlsruher-lemminge.github.io/clubforge-site/en/">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <a class="skip" href="#inhalt">Skip to content</a>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="i-cal" viewBox="0 0 24 24"><path d="M5 5h14v15H5zM5 10h14M9 3v4M15 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
-    <symbol id="i-grp" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 20c0-3.5 2.7-5.5 6-5.5s6 2 6 5.5M16 5a3.2 3.2 0 0 1 0 6.2M18 14.8c1.8.7 3 2.4 3 5.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
-    <symbol id="i-off" viewBox="0 0 24 24"><path d="M3 9a14 14 0 0 1 18 0M6 13a9 9 0 0 1 12 0M9.5 16.8a4 4 0 0 1 5 0M4 4l16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
-    <symbol id="i-car" viewBox="0 0 24 24"><path d="M4 16v-4l2-5h12l2 5v4zM4 12h16M6 16v2.5M18 16v2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="8" cy="14" r=".8" fill="currentColor"/><circle cx="16" cy="14" r=".8" fill="currentColor"/></symbol>
-    <symbol id="i-poll" viewBox="0 0 24 24"><path d="M5 20V12M12 20V5M19 20v-5M3 20h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-    <symbol id="i-news" viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
-    <symbol id="i-clip" viewBox="0 0 24 24"><path d="M20 11.5l-7.8 7.8a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
-    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
-    <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.5 5.5a4 4 0 0 0 4.9 4.9L20 11l-9 9a2.1 2.1 0 0 1-3-3l9-9zM14.5 5.5L17 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
-    <symbol id="i-sync" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-    <symbol id="i-dev" viewBox="0 0 24 24"><rect x="2.5" y="5" width="13" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 19h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="16.5" y="8" width="5" height="11" rx="1.2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
-    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-  </defs>
-</svg>
-
 <header class="top">
   <div class="wrap">
     <a class="brand" href="./"><img src="../favicon.svg" alt="" width="28" height="28">clubforge</a>
@@ -72,64 +49,101 @@
 </header>
 
 <main id="inhalt">
-<section class="hero">
+<section class="stage" data-club="tri">
   <div class="wrap">
-    <div>
-      <h1>Your app. <em>Your server.</em> Your club.</h1>
-      <p class="lead">clubforge is the app for your club: events with yes and no, groups and chats, rides, polls, and news in one place, even with no signal. The software is free; you only need your own server from about 5&nbsp;€ a month, and the data stays with your club.</p>
+    <div class="stage-text">
+      <h1>The app for your club,<br>on your server</h1>
+      <p class="lead">Events with yes and no, groups, chats, rides, and news in one place, even with no signal. The software is free; the server costs from about 5&nbsp;€ a month.</p>
       <div class="btn-row">
         <a class="btn" href="#anfangen">How you start</a>
-        <a class="btn ghost" href="#tour">See it</a>
+        <a class="btn ghost" href="#woche">See it</a>
       </div>
-      <div class="badges" aria-label="Key facts"><span>free · open source</span><span>in the browser on every device, installable</span><span>works offline</span><span>pilot</span></div>
+      <fieldset class="clubs">
+        <legend>The same app, three clubs. Tap one:</legend>
+        <button type="button" data-pick="tri" aria-pressed="true"><img src="../img/verein-tri.svg" alt="" width="36" height="36"><span>Triathlon Musterstadt<small>says “Gruppe” (group)</small></span></button>
+        <button type="button" data-pick="rad" aria-pressed="false"><img src="../img/verein-rad.svg" alt="" width="36" height="36"><span>Radtreff Beispiel<small>says “Team”</small></span></button>
+        <button type="button" data-pick="turn" aria-pressed="false"><img src="../img/verein-turn.svg" alt="" width="36" height="36"><span>Turnverein Beispielheim<small>says “Riege” (squad)</small></span></button>
+      </fieldset>
     </div>
-    <div class="phones" aria-label="Sample screens of the app">
-      <div class="phone"><img src="../img/app-heute-hell.webp" width="560" height="1212" alt="The app’s “Today” home screen: an important news item, your next event with a large start time, and below it events still waiting for your answer (sample data)" fetchpriority="high" decoding="async"></div>
-      <div class="phone"><img src="../img/app-termin-dunkel.webp" width="560" height="1212" alt="An event in the dark theme with a large start time, the meeting point on a map, and your response" decoding="async"></div>
-      <div class="phone"><img src="../img/app-chats-hell.webp" width="560" height="1212" alt="Chat list with a direct message, a group topic, and event chats" loading="lazy" decoding="async"></div>
-    </div>
-  </div>
-</section>
-
-<section id="kurz" class="alt" aria-labelledby="kurz-titel">
-  <div class="wrap">
-    <h2 id="kurz-titel" class="visually-hidden">At a glance</h2>
-    <div class="grid three">
-      <article class="card glance"><small>What is it?</small><h3>One app for the whole club</h3><p>Members see their events, say yes or no, write in groups, and get the news. The board and coaches see at once who is coming.</p></article>
-      <article class="card glance"><small>What does it cost?</small><h3>Nothing for the software</h3><p>clubforge is open source and free, with no ads and no license fee per member. You only pay for your server: from about 5&nbsp;€ a month, plus the domain.</p></article>
-      <article class="card glance"><small>How do you start?</small><h3>One evening with a bit of tech</h3><p>Someone in the club who can set up a server installs clubforge with one command. After that, admins do everything in the app, with no technical work.</p></article>
+    <div class="stage-shots">
+      <div class="phone"><img data-shot="heute" src="../img/heute-tri.webp" width="560" height="1212" alt="The app’s “Today” home screen: the next practice with a large start time and the buttons Going and Not going (sample data)"></div>
+      <div class="phone"><img data-shot="verein" src="../img/verein-tri.webp" width="560" height="1212" alt="The “Club” area with members, news, and your own groups" decoding="async"></div>
     </div>
   </div>
 </section>
 
-<section id="tour">
+<section id="besonders">
   <div class="wrap">
     <div class="sec-head">
-      <h2>What it looks like</h2>
-      <p class="lead">Four things members do every week. The pictures show a sample club with made-up data.</p>
+      <h2>What clubforge does differently</h2>
     </div>
-    <ol class="tour">
+    <div class="high">
+      <article>
+        <h3>Works with no signal</h3>
+        <p>Events and chats are on the device. You say yes in the woods or in the gym, and the answer goes out as soon as you have a connection again.</p>
+        <div class="phone"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/funkloch-dunkel.webp"><img src="../img/funkloch-hell.webp" width="560" height="1212" alt="An event with no connection: a notice says you see the last known state, and the answer is waiting to be sent" loading="lazy" decoding="async"></picture></div>
+      </article>
+      <article>
+        <h3>Everything is on the event</h3>
+        <p>Meeting point, route with elevation profile, rides, answers, and the chat. Nobody searches five groups for the GPX file anymore.</p>
+        <div class="phone"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/strecke-dunkel.webp"><img src="../img/strecke-hell.webp" width="560" height="1212" alt="A bike route on the map with distance, climbing, and elevation profile" loading="lazy" decoding="async"></picture></div>
+      </article>
+      <article>
+        <h3>Grows with your ideas</h3>
+        <p>Lend out tents, hand in receipts, book lanes: what you are missing comes as a plugin that someone in the club can write.</p>
+        <div class="phone"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/plugin-dunkel.webp"><img src="../img/plugin-hell.webp" width="560" height="1212" alt="A tent lending plugin in the app: pick a day, see free tents, and book one" loading="lazy" decoding="async"></picture></div>
+      </article>
+    </div>
+    <ul class="facts">
+      <li><b>Your data stays with you.</b> No corporation reads along, no ads, no trackers. <a href="#vereine">Your own server</a></li>
+      <li><b>Free for every member.</b> You only pay for the server, from about 5 € a month. <a href="#anfangen">What it costs</a></li>
+      <li><b>Open source.</b> Anyone can look at what the software does and carry it on. <a href="#datenschutz">Open and checkable</a></li>
+    </ul>
+  </div>
+</section>
+
+<section id="woche" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>A week in the club</h2>
+      <p class="lead">What members do every week. All pictures show a made-up club, with the app in German; it is available in English too.</p>
+    </div>
+    <ol class="week">
       <li>
-        <div class="phone"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/app-termin-dunkel.webp"><img src="../img/app-termin-hell.webp" width="560" height="1212" alt="An event with a large start time, the meeting point on a map, and the buttons Going, Maybe, and Not going, with the responses and the signup deadline below" loading="lazy" decoding="async"></picture></div>
+        <p class="day">Monday</p>
+        <div class="phone"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/termin-dunkel.webp"><img src="../img/termin-hell.webp" width="560" height="1212" alt="An event with the meeting point on a map, the route, and the buttons Going, Maybe, and Not going" loading="lazy" decoding="async"></picture></div>
         <h3>Respond</h3>
         <p>In an event, one tap to say yes, no, or maybe. If it is full, you move up from the waitlist automatically.</p>
       </li>
       <li>
-        <div class="phone"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/tour-mitfahrt-dunkel.webp"><img src="../img/tour-mitfahrt-hell.webp" width="560" height="1212" alt="Rides to an event: you ride with Hilda from Musterstadt station; a second ride still has one free seat" loading="lazy" decoding="async"></picture></div>
+        <p class="day">Wednesday</p>
+        <div class="phone"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/umfrage-dunkel.webp"><img src="../img/umfrage-hell.webp" width="560" height="1212" alt="A poll about where to hold training camp, in a group chat" loading="lazy" decoding="async"></picture></div>
+        <h3>Vote</h3>
+        <p>Polls right in the chat, with one answer or several, anonymous or secret if you want, and with a deadline.</p>
+      </li>
+      <li>
+        <p class="day">Saturday</p>
+        <div class="phone"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/mitfahrt-dunkel.webp"><img src="../img/mitfahrt-hell.webp" width="560" height="1212" alt="Rides to an event with departure time and free seats" loading="lazy" decoding="async"></picture></div>
         <h3>Share a ride</h3>
         <p>Whoever is driving offers free seats. You join with one tap and sort out the details in the ride chat.</p>
       </li>
       <li>
-        <div class="phone"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/tour-umfrage-dunkel.webp"><img src="../img/tour-umfrage-hell.webp" width="560" height="1212" alt="A multiple-choice poll about accommodation at training camp, inside a topic chat" loading="lazy" decoding="async"></picture></div>
-        <h3>Vote</h3>
-        <p>Polls right in the chat, with one answer or several, anonymous if you want, and with a deadline.</p>
-      </li>
-      <li>
-        <div class="phone"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/tour-neuigkeit-dunkel.webp"><img src="../img/tour-neuigkeit-hell.webp" width="560" height="1212" alt="News: a pinned invitation to the members’ meeting with a picture, marked important, and group announcements below" loading="lazy" decoding="async"></picture></div>
-        <h3>Stay in the loop</h3>
-        <p>What’s new in the club and in your own groups is on the home screen; everything older is under “Club”. What the board marks as important also goes out by email.</p>
+        <p class="day">Sunday</p>
+        <div class="phone"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/neuigkeiten-dunkel.webp"><img src="../img/neuigkeiten-hell.webp" width="560" height="1212" alt="Club news, with a pinned item marked important at the top" loading="lazy" decoding="async"></picture></div>
+        <h3>Catch up</h3>
+        <p>What’s new in the club and in your own groups is on the home screen. What the board marks as important also goes out by email.</p>
       </li>
     </ol>
+  </div>
+</section>
+
+<section class="wide">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>The full picture on a computer</h2>
+      <p class="lead">The board and coaches plan in the calendar by week and month. On a tablet the app has two columns, on a phone a tab bar. Light or dark follows the device.</p>
+    </div>
+    <div class="shot"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/kalender-dunkel.webp"><img src="../img/kalender-hell.webp" width="1600" height="1000" alt="The calendar on a computer: two weeks of practices in the group colors, with the sidebar on the left" loading="lazy" decoding="async"></picture></div>
   </div>
 </section>
 
@@ -139,41 +153,40 @@
       <h2>Everything a club needs day to day</h2>
       <p class="lead">Anything marked <span class="opt">optional</span> is off by default or needs a bit of setup. Without it, everything else works the same; admins turn individual features on and off for the club.</p>
     </div>
-    <h3 class="group-title">In club life</h3>
-    <div class="grid">
-      <article class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20"><use href="#i-hand"/></svg></div><h4>The “Today” home screen</h4><p>Shows first where your answer is still missing and what comes next. You can say yes or no right there, with “Undo” for a wrong tap.</p></article>
-      <article class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20"><use href="#i-cal"/></svg></div><h4>Events and series</h4><p>Single events and repeats, in the calendar as a list, week, or month. Members say yes, no, or maybe with one tap, and bring a guest where that is allowed. If an event is full, the waitlist moves up automatically.</p></article>
-      <article class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20"><use href="#i-grp"/></svg></div><h4>Groups and sections</h4><p>Training groups, sections, or organizing teams: open, on request, or private. Each group has its events, members, a channel, and topics.</p></article>
-      <article class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20"><use href="#i-chat"/></svg></div><h4>Chats</h4><p>Direct messages, group chats, and event chats, with mentions, bold, italics, and lists. Links show a preview that your server fetches. Messages can delete themselves after a set time.</p></article>
-      <article class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20"><use href="#i-car"/></svg></div><h4>Rides</h4><p>Whoever is driving to the event offers free seats. Others join with one tap. The ride has its own chat.</p></article>
-      <article class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20"><use href="#i-poll"/></svg></div><h4>Polls and finding a time</h4><p>Vote right in the chat, anonymously or with a deadline. When you are finding a time, the best option becomes an event.</p></article>
-      <article class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20"><use href="#i-news"/></svg></div><h4>News</h4><p>Announcements to the whole club or to single groups, scheduled or pinned. Important news can also go to everyone by email.</p></article>
-      <article class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20"><use href="#i-hand"/></svg></div><h4>Tick off attendance <span class="opt">optional</span></h4><p>Organizers tick off in the event who was there, even offline. Only they, the club admins, and the person concerned can see it.</p></article>
-    </div>
-    <h3 class="group-title">On the go, and keeping up</h3>
-    <div class="grid">
-      <article class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20"><use href="#i-bell"/></svg></div><h4>Notifications</h4><p>Push, email, and the bell. Each person chooses what they get and when, with quiet hours, reminders, and an email digest daily or weekly. If a response does not go through, for example because the event is full, the app tells you.</p></article>
-      <article class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20"><use href="#i-off"/></svg></div><h4>Even with no network</h4><p>Events and chats stay on the device and are there at once; with no signal the app keeps working. Responses and messages go out automatically as soon as there is a connection again.</p></article>
-      <article class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20"><use href="#i-clip"/></svg></div><h4>Photos, videos, and tracks <span class="opt">optional</span></h4><p>Photos, PDFs, and GPX tracks on messages, events, and news; tracks with distance and an elevation profile, photos without location data. Needs online storage for files. Short videos in chats also need a service on your server.</p></article>
-      <article class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20"><use href="#i-map"/></svg></div><h4>Maps <span class="opt">optional</span></h4><p>Tracks and meeting points on a map, with “plan a route”. The map of your region sits on your own server. No outside map service looks along.</p></article>
-      <article class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20"><use href="#i-search"/></svg></div><h4>Search</h4><p>Finds events, messages, news, rides, and files, only what the person may see; results from the device even with no network. Filters for time, person, and group; a hit in a chat opens the conversation at that message. If you like, it also searches by meaning, computed on your server.</p></article>
-      <article class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20"><use href="#i-dev"/></svg></div><h4>Phone, tablet, computer</h4><p>In the browser on every device, in two columns on a tablet. The web app can be installed (Chrome and Edge, Safari on a Mac, “Add to Home Screen” on iPhone and iPad) and then runs like an app of its own, with push.</p></article>
-      <article class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20"><use href="#i-hand"/></svg></div><h4>Getting started and help</h4><p>On the first login, a short introduction covers groups, notifications, and the code of conduct. If something gets stuck later, “Report a problem” goes to your admins; it shows beforehand what is sent along.</p></article>
-      <article class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20"><use href="#i-cal"/></svg></div><h4>Subscribe to the calendar <span class="opt">optional</span></h4><p>Members pull their events into Apple, Google, or Outlook calendars. With Google Workspace, club events can land in the club’s Google Calendar automatically.</p></article>
-    </div>
-    <h3 class="group-title">For the board and admins</h3>
-    <div class="grid">
-      <article class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20"><use href="#i-gear"/></svg></div><h4>Admin in the app</h4><p>Turn features on and off, your own words, logo, colors, and fonts, profile fields, info pages, privacy and imprint details, and defaults for events. Every change is in the log.</p></article>
-      <article class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20"><use href="#i-flag"/></svg></div><h4>Moderation and rules</h4><p>Members report content. Group admins and club admins decide: remove, warn, or block. Reported pictures are hidden until then, and a word filter can be turned on. Each person confirms the code of conduct before writing for the first time.</p></article>
-      <article class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20"><use href="#i-tool"/></svg></div><h4>Notices and maintenance</h4><p>Notices to everyone, with an end date. Maintenance appears on every device beforehand; during it, the app keeps working offline.</p></article>
-      <article class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20"><use href="#i-sync"/></svg></div><h4>Take over the member list <span class="opt">optional</span></h4><p>Members come from easyVerein or a CSV file, with a dry run and a safeguard against leaving everyone by accident. Whoever joins can sign in right away; whoever leaves loses access.</p></article>
-      <article class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20"><use href="#i-lock"/></svg></div><h4>Privacy built in</h4><p>Each person chooses what to share from their profile. Downloading your data and deleting your own app account work in the app, even if you stay in the club. After someone leaves, the record is anonymized. No ads, no trackers.</p></article>
-      <article class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20"><use href="#i-link"/></svg></div><h4>Your own tools and plugins <span class="opt">optional</span></h4><p>Something the club already has, such as a hall schedule, can show data on the home screen or in an event. Plugins bring pages of their own, which open in the browser through a link. Both need someone who can program. <a href="programme/">More about this</a></p></article>
-    </div>
+    <div class="feats"><h3>In club life</h3><div class="feat-list">
+      <div><h4>The “Today” home screen</h4><p>Shows first where your answer is still missing and what comes next. You can say yes or no right there, with “Undo” for a wrong tap.</p></div>
+      <div><h4>Events and series</h4><p>Single events and repeats, in the calendar as a list, week, or month. Members say yes, no, or maybe with one tap, and bring a guest where that is allowed. If an event is full, the waitlist moves up automatically.</p></div>
+      <div><h4>Groups and sections</h4><p>Training groups, sections, or organizing teams: open, on request, or private. Each group has its events, members, a channel, and topics.</p></div>
+      <div><h4>Chats</h4><p>Direct messages, group chats, and event chats, with mentions, bold, italics, and lists. Links show a preview that your server fetches. Messages can delete themselves after a set time.</p></div>
+      <div><h4>Rides</h4><p>Whoever is driving to the event offers free seats. Others join with one tap. The ride has its own chat.</p></div>
+      <div><h4>Polls and finding a time</h4><p>Vote right in the chat, anonymously or with a deadline. When you are finding a time, the best option becomes an event.</p></div>
+      <div><h4>News</h4><p>Announcements to the whole club or to single groups, scheduled or pinned. Important news can also go to everyone by email.</p></div>
+      <div><h4>Tick off attendance <span class="opt">optional</span></h4><p>Organizers tick off in the event who was there, even offline. Only they, the club admins, and the person concerned can see it.</p></div>
+    </div></div>
+    <div class="feats"><h3>On the go, and keeping up</h3><div class="feat-list">
+      <div><h4>Notifications</h4><p>Push, email, and the bell. Each person chooses what they get and when, with quiet hours, reminders, and an email digest daily or weekly. If a response does not go through, for example because the event is full, the app tells you.</p></div>
+      <div><h4>Even with no network</h4><p>Events and chats stay on the device and are there at once; with no signal the app keeps working. Responses and messages go out automatically as soon as there is a connection again.</p></div>
+      <div><h4>Photos, videos, and tracks <span class="opt">optional</span></h4><p>Photos, PDFs, and GPX tracks on messages, events, and news; tracks with distance and an elevation profile, photos without location data. Needs online storage for files. Short videos in chats also need a service on your server.</p></div>
+      <div><h4>Maps <span class="opt">optional</span></h4><p>Tracks and meeting points on a map, with “plan a route”. The map of your region sits on your own server. No outside map service looks along.</p></div>
+      <div><h4>Video meetings on the event</h4><p>Paste a link or a whole invitation from Google Meet, Teams, Zoom, or Jitsi, and the app turns it into a button to join. With Google Workspace it also creates the meeting for you.</p></div>
+      <div><h4>Search</h4><p>Finds events, messages, news, rides, and files, only what the person may see; results from the device even with no network. Filters for time, person, and group; a hit in a chat opens the conversation at that message. If you like, it also searches by meaning, computed on your server.</p></div>
+      <div><h4>Phone, tablet, computer</h4><p>In the browser on every device, in two columns on a tablet. The web app can be installed (Chrome and Edge, Safari on a Mac, “Add to Home Screen” on iPhone and iPad) and then runs like an app of its own, with push.</p></div>
+      <div><h4>Getting started and help</h4><p>On the first login, a short introduction covers groups, notifications, and the code of conduct. If something gets stuck later, “Report a problem” goes to your admins; it shows beforehand what is sent along.</p></div>
+      <div><h4>Subscribe to the calendar <span class="opt">optional</span></h4><p>Members pull their events into Apple, Google, or Outlook calendars. With Google Workspace, club events can land in the club’s Google Calendar automatically.</p></div>
+    </div></div>
+    <div class="feats"><h3>For the board and admins</h3><div class="feat-list">
+      <div><h4>Admin in the app</h4><p>Turn features on and off, your own words, logo, colors, and fonts, profile fields, info pages, privacy and imprint details, and defaults for events. Every change is in the log.</p></div>
+      <div><h4>Moderation and rules</h4><p>Members report content. Group admins and club admins decide: remove, warn, or block. Reported pictures are hidden until then, and a word filter can be turned on. Each person confirms the code of conduct before writing for the first time.</p></div>
+      <div><h4>Notices and maintenance</h4><p>Notices to everyone, with an end date. Maintenance appears on every device beforehand; during it, the app keeps working offline.</p></div>
+      <div><h4>Take over the member list <span class="opt">optional</span></h4><p>Members come from easyVerein or a CSV file, with a dry run and a safeguard against leaving everyone by accident. Whoever joins can sign in right away; whoever leaves loses access.</p></div>
+      <div><h4>A screen in the clubhouse <span class="opt">optional</span></h4><p>A link shows the upcoming events on a TV or tablet, with no account and no member names.</p></div>
+      <div><h4>Privacy built in</h4><p>Each person chooses what to share from their profile. Downloading your data and deleting your own app account work in the app, even if you stay in the club. After someone leaves, the record is anonymized. No ads, no trackers.</p></div>
+      <div><h4>Your own tools and plugins <span class="opt">optional</span></h4><p>Something the club already has, such as a hall schedule, can show data on the home screen or in an event. Plugins bring their own pages, forms, and reports, for example for receipts or a trial practice. Both need someone who can program. <a href="programme/">More about this</a></p></div>
+    </div></div>
   </div>
 </section>
 
-<section id="eigenes">
+<section id="eigenes" class="ember">
   <div class="wrap split">
     <div>
       <h2>It looks like your club, and it speaks like your club</h2>
@@ -184,14 +197,13 @@
         <li>Changes apply at once on every device, with no new app</li>
       </ul>
     </div>
-    <figure>
-      <div class="shot"><img src="../img/web-woche-hell.webp" width="1600" height="1000" alt="The calendar on a computer: week view with a month sheet and group colors, and the sidebar on the left" loading="lazy" decoding="async"></div>
-      <figcaption>On a computer with a sidebar, on a tablet in two columns, on a phone with a tab bar. Light or dark follows the device, the club’s default, or your own choice.</figcaption>
-    </figure>
+    <div class="words" aria-label="Examples of your own words">
+      <p><del>Group</del> <b>Squad</b></p><p><del>Event</del> <b>Practice</b></p><p><del>Member</del> <b>Athlete</b></p>
+    </div>
   </div>
 </section>
 
-<section id="vereine" class="alt">
+<section id="vereine">
   <div class="wrap split">
     <div>
       <h2>Each club has its own server</h2>
@@ -221,7 +233,7 @@
   </div>
 </section>
 
-<section id="datenschutz">
+<section id="datenschutz" class="alt">
   <div class="wrap">
     <div class="sec-head">
       <h2>Open, checkable, under your control</h2>
@@ -235,7 +247,7 @@
   </div>
 </section>
 
-<section id="anfangen" class="alt">
+<section id="anfangen">
   <div class="wrap split">
     <div>
       <h2>How you start</h2>
@@ -264,7 +276,7 @@
   </div>
 </section>
 
-<section id="mehr">
+<section id="mehr" class="alt">
   <div class="wrap">
     <div class="sec-head">
       <h2>Before you decide</h2>
@@ -279,10 +291,10 @@
   </div>
 </section>
 
-<section id="stand" class="alt">
+<section id="stand">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Pilot: it grows with the first club</h2>
+      <h2>Where it stands: pilot</h2>
       <p class="lead">clubforge is running in a pilot club. The features for day-to-day club life are there; details still change.<span data-version-line hidden> Current version: <strong data-version></strong></span></p>
     </div>
     <ol class="roadmap">
@@ -304,7 +316,7 @@
 <footer>
   <div class="wrap">
     <nav class="foot" id="seiten" aria-label="All pages">
-      <div><p class="foot-h">Discover</p><ul><li><a href="./" aria-current="page">Overview</a></li><li><a href="#tour">See it</a></li><li><a href="#funktionen">Features</a></li><li><a href="#stand">Status</a></li></ul></div>
+      <div><p class="foot-h">Discover</p><ul><li><a href="./" aria-current="page">Overview</a></li><li><a href="#woche">See it</a></li><li><a href="#funktionen">Features</a></li><li><a href="#stand">Status</a></li></ul></div>
       <div><p class="foot-h">Decide</p><ul><li><a href="fragen/">Questions</a></li><li><a href="umstieg/">Switching</a></li><li><a href="vergleich/">Comparison</a></li><li><a href="datenschutz-hilfe/">Privacy helpers</a></li></ul></div>
       <div><p class="foot-h">Run it</p><ul><li><a href="#anfangen">Get started</a></li><li><a href="betrieb/">Operations</a></li><li><a href="anleitung/">Installation guide</a></li><li><a href="einrichten/">Setup assistant</a></li><li><a href="programme/">Programs and plugins</a></li><li><a href="versionen/">Versions</a></li><li><span data-repo="" data-label="Source code">Source code follows</span></li></ul></div>
       <div><p class="foot-h">For members</p><ul><li><a href="join/">Invitation page</a></li><li><a href="konto-loeschen/">Delete account</a></li></ul></div>

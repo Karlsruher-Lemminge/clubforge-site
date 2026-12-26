@@ -6,8 +6,8 @@
 <title>Installationsanleitung – clubforge</title>
 <meta name="description" content="clubforge auf dem eigenen Server installieren, Schritt für Schritt: DNS, Installer, Backup-Schlüssel, erste Anmeldung, Updates und Fehlerbehebung.">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f6f1e9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#14110f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161412" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://karlsruher-lemminge.github.io/clubforge-site/anleitung/">
 <link rel="alternate" hreflang="de" href="https://karlsruher-lemminge.github.io/clubforge-site/anleitung/">
 <link rel="alternate" hreflang="en" href="https://karlsruher-lemminge.github.io/clubforge-site/en/anleitung/">
@@ -110,7 +110,7 @@ less install.sh          <span class="c"># wer will: lesen, es ist ein Shell-Skr
   --app app.mein-verein.example \
   --sync sync.mein-verein.example \
   --email vorstand@mein-verein.example \
-  --club "Mein Verein" --version 0.8.2 \
+  --club "Mein Verein" --version 0.8.8 \
   --logo https://mein-verein.example/logo-weiss.svg \
   --logo-light https://mein-verein.example/logo-dunkel.svg \
   --primary '#117733' --dark '#0a2a14' --accent '#88ccaa' \
@@ -220,7 +220,7 @@ shred -u /dev/shm/age-key.txt</pre>
 <h3>Updates</h3>
 <p>Sicherheitsupdates des Systems laufen von allein; steht <code>/var/run/reboot-required</code> da, in einem ruhigen Moment neu starten. Neue clubforge-Versionen spielt ein Befehl ein: Backup, neues Image, Datenbank aktualisieren, Prüfung. Mit <code>--announce</code> sehen die Mitglieder die Wartung vorher in der App.</p>
 <pre>cd /opt/clubforge/deploy
-sudo -u clubforge ./update.sh --version 0.8.2 --announce 10m</pre>
+sudo -u clubforge ./update.sh --version 0.8.8 --announce 10m</pre>
 <p>Hinweise zu jeder Version stehen unter <a href="../versionen/">Versionen</a>.</p>
 
 <h3 id="mail">Mail</h3>
