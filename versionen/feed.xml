@@ -5,8 +5,62 @@
   <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/feed.xml</id>
   <link rel="self" type="application/atom+xml" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/"/>
-  <updated>2026-12-26T12:00:00Z</updated>
+  <updated>2026-12-27T12:00:00Z</updated>
   <author><name>clubforge</name></author>
+  <entry>
+    <title>clubforge 0.8.10</title>
+    <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.8.10</id>
+    <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.8.10"/>
+    <updated>2026-12-27T12:00:00Z</updated>
+    <content type="html">&lt;h2&gt;Neu&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Beispiel-Plugin Materialausleihe:&lt;/strong&gt; Mitglieder leihen Vereinsmaterial mit einem Tipp aus, der Zeugwart verwaltet es und sieht, wer was hat. Zum Benutzen und Kopieren unter &lt;code&gt;plugins/beispiele/materialausleihe&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Sicherheit&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Grenze je Person:&lt;/strong&gt; höchstens 600 Anfragen, 120 Suchen und 60 Nachrichten pro Minute (&lt;code&gt;CF_APP_RATE_LIMIT&lt;/code&gt;). Das bremst Skripte und gekaperte Konten. Was offline entstand, sendet die App nach einer kurzen Pause weiter. Umfragen zählen als Nachrichten, neue und geänderte Termine sind auf zusammen 20 begrenzt.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Anmeldung am iPhone mit mehreren Vereinen:&lt;/strong&gt; Die App nimmt nur die Rückleitung des eigenen Vereins an. Ein bösartiger Vereinsserver hätte sonst die Anmeldung bei einem anderen Verein abfangen können.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Anmeldelink:&lt;/strong&gt; Eine fremde Seite kann niemanden mehr unbemerkt in ein anderes Konto anmelden.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Bilder mit versteckten Durchgängen:&lt;/strong&gt; Die Grenze aus 0.8.9 ließ sich umgehen, sie zählt jetzt alle.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Mitteilungen:&lt;/strong&gt; Wer eine Gruppe oder Unterhaltung verlassen hat, erfährt nicht mehr, wer dort reagiert. Wer neu dazukommt, bekommt keine Mitteilung über ältere Nachrichten.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Google-Kalender:&lt;/strong&gt; Wird ein Termin während der Übertragung privat, verschwindet er sicher wieder aus Google.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Strecken:&lt;/strong&gt; Umbenennen darf nur, wer den Termin bearbeiten oder im Chat schreiben darf, auch bei der eigenen Datei.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Geändert&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Eine Ansicht statt zwei:&lt;/strong&gt; „Minimalistisch“ entfällt, weil der Standard inzwischen selbst ruhig ist. Wer sie gewählt hatte, sieht den Standard; „Gut lesbar“ und hell oder dunkel bleiben eingestellt.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Teilnehmerliste:&lt;/strong&gt; Markiert ist nur noch, wer nicht einfach dabei ist, also Vielleicht und Warteliste.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Behoben&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Verwaltung:&lt;/strong&gt; Ungespeicherte Eingaben bleiben stehen, wenn gleichzeitig eine andere Einstellung ankommt. Kurz nach dem Öffnen von „Info-Seiten und Links“ konnte ein neuer Link verschwinden und seine Adresse bei einem anderen landen.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Plugins im Chat:&lt;/strong&gt; Ein Schlüssel, der älter als ein Tag ist, gilt weiter als Wiederholung, statt einen Serverfehler auszulösen.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Plugin-Daten in der App:&lt;/strong&gt; Sichern und Einlesen steht in den Apps für iOS und Android nicht mehr als Knopf da, der nichts tut, sondern mit dem Hinweis auf den Browser.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Offline zugesagt, aber zu spät:&lt;/strong&gt; Der Hinweis nennt jetzt den Termin und was aus der Antwort wurde, etwa „Lauftreff, Fr., 08.01., 18:00: Der Termin ist inzwischen voll. Deine Zusage kam zu spät, du bist nicht dabei.“ Antippen öffnet den Termin. Er bleibt stehen, bis du ihn schließt, auch nach einem Neustart.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Ein Hinweis statt eines Stapels:&lt;/strong&gt; Haben mehrere Antworten nicht geklappt, steht das in einem Hinweis, der in die Glocke führt. Hinweise haben einen Knopf zum Schließen und verdecken Kopf und Navigation nicht mehr.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Kein falsches „Dabei“ nach einer Ablehnung:&lt;/strong&gt; Bis der Stand vom Server da ist, steht an der Antwort weiter „wird gesendet“. Das gilt auch für die Warteliste, Mitfahrten, Umfragen und Nachrichten.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Glocke bei jeder abgelehnten Zusage:&lt;/strong&gt; Auch wenn ein Termin inzwischen gelöscht ist, „Vielleicht“ nicht mehr geht oder deine Gäste nicht mehr passen, steht das in der Glocke, und ein Push kommt, falls du den Hinweis nicht gesehen hast.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Senden nach Netzwechsel:&lt;/strong&gt; Bleibt eine Anfrage ohne Antwort, versucht die App es nach einer Minute erneut. Bisher hielt sie im Browser und in der Mac-App alle späteren Zusagen und Nachrichten auf.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Wochenansicht in schmalen Fenstern:&lt;/strong&gt; Jede Woche steht dort in zwei Reihen. Bisher brachen Titel mitten im Wort, „Antworten“ ragte aus der Karte.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Pfeile im Kalender:&lt;/strong&gt; Nach dem Klick bleibt kein halber Rahmen mehr stehen.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Vereinswechsel in den Apps:&lt;/strong&gt; Schnelles Hin- und Herwechseln meldet nicht mehr ab. Bisher konnte die Sitzung enden, und noch nicht Gesendetes ging verloren.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Safari, iPhone im Browser und Mac-App:&lt;/strong&gt; Änderungen anderer, neue Nachrichten und abgelehnte Zusagen erscheinen sofort. Bisher konnten sie bis zu 20 Sekunden liegen bleiben, auch in der Web-App auf dem Home-Bildschirm. Ein eigener Reverse Proxy vor der Sync-Adresse sollte dafür WebSocket durchlassen (docs/betrieb/fehlerbehebung.md); ohne bleibt es bei der Verzögerung.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Seitenleiste in niedrigen Fenstern:&lt;/strong&gt; Sie lässt sich scrollen; Links des Vereins und „Abmelden“ sind immer erreichbar.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Auswahl von unten auf breiten Bildschirmen:&lt;/strong&gt; Der Hintergrund ist ganz abgedunkelt, auch neben der Auswahl, und ein Klick daneben schließt sie.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Vereinsfarben im Dunkeln:&lt;/strong&gt; Die Leiste mit den Reitern und die Zähler folgen den Farben des Vereins. Bisher waren sie braun und orange, wenn ein Verein seine Farben in der Verwaltung eingestellt hatte.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;App auf Englisch:&lt;/strong&gt; Begriffe des Vereins stehen in Überschriften, Knöpfen und am Satzanfang groß („Groups“ statt „groups“). Das Terminformular, die Datums- und Zeitfelder und die Ruhezeit zeigen Uhrzeiten mit AM/PM wie der Rest der App.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Kalender und Chats beim ersten Öffnen:&lt;/strong&gt; Solange die Daten noch kommen, stehen graue Zeilen da statt einer leeren Seite oder „keine Termine“.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Große Schrift:&lt;/strong&gt; Kacheln unter „Verein“ stehen untereinander und Überschriften über ihrer Aktion, statt Wörter mitten im Wort umzubrechen.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Direktnachrichten:&lt;/strong&gt; Liste und Kopf zeigen die Farbe, die die Person gewählt hat, wie im Verlauf. Beim Einschalten selbstlöschender Nachrichten rückt die Bestätigung ins Bild, bisher lag sie am Handy unter dem Rand.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Plugins:&lt;/strong&gt; Heißt eine Seite wie ihr Plugin, steht der Name nur noch einmal da.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Karte im Vollbild auf dem Handy:&lt;/strong&gt; Uhrzeit und Akku sind auch über der hellen Karte lesbar.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;iPhone, Tastatur:&lt;/strong&gt; Sie verdeckt beim Verbinden, Anmelden, Melden und bei Mitfahrten keine Felder und Knöpfe mehr. Der Code aus der Mail bekommt den Ziffernblock, Antworten und Bearbeiten im Chat setzen den Cursor gleich ins Feld.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;iPhone und iPad quer:&lt;/strong&gt; Der Inhalt liegt nicht mehr unter Statusleiste oder Aussparung. Die Seitenleiste lässt sich scrollen.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;iPhone, Termine:&lt;/strong&gt; Beim Einstellen der Uhrzeit sind die Minuten wieder ganz zu sehen, ein Gast lässt sich mit der Eingabetaste hinzufügen, der Kopf des Kalenders bleibt in einer Zeile.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Suche nach Zeitraum:&lt;/strong&gt; Die Tage stehen in der App wieder unter dem richtigen Wochentag.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Verwaltung und Neuigkeiten am iPhone:&lt;/strong&gt; keine gequetschten Zeilen und abgeschnittenen Marken mehr, auch bei großer Schrift.&lt;/li&gt;
+&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <title>clubforge 0.8.9</title>
     <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.8.9</id>
@@ -233,68 +287,6 @@
 &lt;h2&gt;Behoben&lt;/h2&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;Chat:&lt;/strong&gt; Bilder und Dateien an Nachrichten, die älter als 90 Tage sind, erscheinen wieder, wenn man ältere lädt.&lt;/li&gt;
-&lt;/ul&gt;</content>
-  </entry>
-  <entry>
-    <title>clubforge 0.8.0</title>
-    <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.8.0</id>
-    <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.8.0"/>
-    <updated>2026-12-24T12:00:00Z</updated>
-    <content type="html">&lt;h2&gt;Neu&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Push-Gateway für iPhone und Android&lt;/strong&gt; (Push-Gateway): Das Gateway stellt Mitteilungen jetzt auch über Apple (APNs) und Google (FCM) zu. Die Inhalte bleiben verschlüsselt, das Gateway kann sie nicht lesen. Apple-Schlüssel und Firebase-Projekt braucht nur, wer das Gateway betreibt; Vereine tragen nur seine Adresse ein.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Mitteilungen in der iPhone- und Android-App&lt;/strong&gt;, Ende-zu-Ende-verschlüsselt, auch mit mehreren Vereinen. Sichtbar erst, wenn das Push-Gateway des Vereins sie anbietet.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Zahl am iPhone-Symbol:&lt;/strong&gt; Sie zählt ungelesene Nachrichten und Glocken-Einträge aller Vereine.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Fehler melden&lt;/strong&gt; unter „Über die App“, auch von der neuen Fehlerseite aus, die einen leeren Bildschirm ersetzt. Vor dem Senden steht dort genau, was an die Vereins-Admins geht. Ein ausführliches Protokoll lässt sich einschalten; es bleibt auf dem Gerät und endet nach 7 Tagen.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Verwaltung › Fehlerberichte und Verwaltung › System:&lt;/strong&gt; gemeldete Fehler und die Versionen im Einsatz, ohne Namen und nur in Fünferstufen.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Anwesenheit abhaken&lt;/strong&gt; (Modul, standardmäßig aus): Verantwortliche haken bei einem Termin ab, wer da war, von 60 Minuten vorher bis 14 Tage danach und auch ohne Verbindung. Sehen können das die Verantwortlichen, die Person selbst und Vereins-Admins, diese nur bei Terminen, die sie auch sonst sehen. Nach 24 Monaten oder wenn der Termin gelöscht wird, bleibt nur die Anzahl. Wer eine eigene Sync-Konfiguration nutzt, muss die neuen Abfragen dafür übernehmen.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;App-Konto selbst löschen:&lt;/strong&gt; Mitglieder können ihr App-Konto löschen und im Verein bleiben. 30 Tage lang lässt es sich wiederherstellen. Unter Verwaltung › Löschanfragen sehen Vereins-Admins, wie viele Konten gelöscht sind, und holen sie auf Wunsch zurück. Wer eine eigene Sync-Konfiguration nutzt, muss die geänderte Bedingung &lt;code&gt;me_ok&lt;/code&gt; übernehmen.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Neue Startseite „Heute“:&lt;/strong&gt; Sie zeigt zuerst, worauf noch eine Antwort fehlt, und was als Nächstes ansteht. Eine Antwort dort lässt sich acht Sekunden lang zurücknehmen. Der Kalender hat einen eigenen Eintrag und den Filter „Ohne Antwort“, Persönliches steht unter „Ich“.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Schnellsuche&lt;/strong&gt; in der ganzen App. Texte blockierter Personen und selbst gemeldete Nachrichten bleiben in den Treffern zugeklappt.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Plugins (Grundlage):&lt;/strong&gt; Vereins-Admins installieren unter Verwaltung › Plugins eigene Erweiterungen mit Formularen, Daten und eigenen Seiten. Fremder Code läuft abgeschottet und bekommt nur die Rechte, die der Verein und bei persönlichen Daten auch die Person freigibt; Freigaben lassen sich unter Ich › Plugins widerrufen. Der Wortfilter gilt auch für Texte, die Mitglieder dort für andere schreiben. Im Menü und auf der Startseite erscheinen eigene Seiten noch nicht; bis dahin öffnet man sie über ihren Link (&lt;code&gt;/erweiterung/&amp;lt;plugin&amp;gt;/&amp;lt;seite&amp;gt;&lt;/code&gt;).&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Moderation:&lt;/strong&gt; Gemeldete Bilder sind für andere sofort ausgeblendet, bis die Moderation entschieden hat. Kann niemand über eine Meldung entscheiden, sagt die App das und nennt den Kontakt des Vereins.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Bilder erst nach Freigabe:&lt;/strong&gt; neue Einstellung für Vereine, die Bilder vorher prüfen wollen.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Wortfilter&lt;/strong&gt; für Nachrichten, Umfragen, Neuigkeiten und Profile, vom Verein erweiterbar. Abgelehnter Text bleibt im Eingabefeld.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Blockieren im Profil&lt;/strong&gt;, auf Wunsch mit Meldung. Es wirkt jetzt auch auf Neuigkeiten; in Suche, Zitaten und Chat-Liste sind Texte blockierter Personen zugeklappt.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Standard-Verhaltensregeln:&lt;/strong&gt; Neue Vereine starten damit, bestehende können sie in der Verwaltung als Vorschlag übernehmen.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;App für den App Store vorbereitet:&lt;/strong&gt; Links zu Datenschutz, Hilfe und Nutzungsbedingungen, „Demo ansehen“ und die Zustimmung zu den Nutzungsbedingungen vor der ersten Anmeldung (je nach Build).&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Chat: Text formatieren&lt;/strong&gt; wie in WhatsApp: &lt;code&gt;*fett*&lt;/code&gt;, &lt;code&gt;_kursiv_&lt;/code&gt;, &lt;code&gt;~durchgestrichen~&lt;/code&gt;, `&lt;code&gt; &lt;/code&gt;Code&lt;code&gt; &lt;/code&gt;&lt;code&gt;, Listen mit &lt;/code&gt;- &lt;code&gt; oder &lt;/code&gt;1. &lt;code&gt; und Zitate mit &lt;/code&gt;&amp;gt; `, auch in alten Nachrichten. Am Computer gehen auch Strg+B und Strg+I (⌘ am Mac), überall die Leiste hinter dem Knopf „Aa“. Chat-Liste, Suche, Push und Mail zeigen den Text ohne die Zeichen.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Chat:&lt;/strong&gt; Links in Nachrichten sind anklickbar, auch in alten.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Chat: Linkvorschau&lt;/strong&gt; mit Titel, Beschreibung und Bild zum ersten Link einer neuen Nachricht. Die Seite ruft der Vereinsserver ab, nicht das Gerät; das gilt auch für Links in Direktnachrichten. &lt;strong&gt;Nach dem Update ist das an&lt;/strong&gt;, abschalten unter Verwaltung › Module. Die mitgelieferte Datenschutzseite nennt den Abruf von selbst; wer eine eigene Datenschutzerklärung hat, ergänzt sie (Textvorschlag). Wer die Nachricht geschrieben hat, kann die Vorschau entfernen. Seiten, die eine Anmeldung verlangen, bekommen keine.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Chat: Bilder und Dateien einfügen&lt;/strong&gt; (Strg+V bzw. ⌘V) oder in den Chat ziehen, im Browser. Vor dem Senden zeigt ein kleines Vorschaubild, was angehängt ist. Steht zugleich Text in der Zwischenablage (Word, Excel), zählt der Text.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Bilder&lt;/strong&gt; werden im Browser vor dem Hochladen verkleinert, überall in der App. Das spart Daten und Wartezeit; Fotos über 10 MB oder 25 Megapixel gehen jetzt auch (bis 100 MB und 64 Megapixel). Videos lehnt die App gleich ab.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Bilder in Originalgröße&lt;/strong&gt; in Chat, Neuigkeiten und Terminen. Vor dem Senden oder Anhängen lässt sich am Bild „Originalgröße“ einschalten. Angezeigt wird weiter das verkleinerte Bild, „Herunterladen“ liefert dann die volle Auflösung als JPEG, PNG oder WebP, ohne Aufnahmeort. Geht bis 10 MB und 25 Megapixel und zählt zum Speicher der Person.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Termine:&lt;/strong&gt; Bilder erscheinen nach dem Auswählen erst in einer Liste und hängen mit „Anhängen“ am Termin.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Speicher pro Person&lt;/strong&gt; lässt sich unter Verwaltung › Standardwerte einstellen (bisher fest 2 GB). Er gilt für alles zusammen, was jemand hochlädt.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;Geändert&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Neuigkeiten, Termine und Info-Seiten:&lt;/strong&gt; &lt;code&gt;*Text*&lt;/code&gt; bedeutet jetzt fett wie im Chat, kursiv ist &lt;code&gt;_Text_&lt;/code&gt;. Bestehende Texte mit &lt;code&gt;*Text*&lt;/code&gt; erscheinen dadurch fett statt kursiv; &lt;code&gt;**Text**&lt;/code&gt; bleibt fett. Neu sind &lt;code&gt;~durchgestrichen~&lt;/code&gt;, `&lt;code&gt; &lt;/code&gt;Code&lt;code&gt; &lt;/code&gt;&lt;code&gt; und Zitate mit &lt;/code&gt;&amp;gt; `.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Personenwechsel im selben Browser:&lt;/strong&gt; Meldet sich in einem anderen Tab jemand anderes an, wechselt der offene Tab mit. Nicht Gesendetes bleibt bei der Person, die es geschrieben hat, und geht nie unter fremdem Namen hinaus.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Offene Meldungen&lt;/strong&gt; eskalieren nach 24 statt 48 Stunden. Beim ersten Start nach dem Update eskalieren ältere offene Meldungen gleich, und Bilder mit offener Meldung werden ausgeblendet. Wer eine eigene Sync-Konfiguration nutzt, muss die geänderten Abfragen für Anhänge übernehmen, sonst bleiben gemeldete Bilder auf den Geräten sichtbar.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Mitteilungen werden je Gerät wiederholt:&lt;/strong&gt; Scheitert die Zustellung an ein Gerät, bekommen die anderen sie nicht doppelt. Eine Wiederholung entfällt, wenn die Nachricht inzwischen gelesen ist oder eine neuere sie ersetzt hat.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Sitzung im Browser:&lt;/strong&gt; Das Cookie heißt jetzt &lt;code&gt;__Host-cf_session&lt;/code&gt;. Bestehende Anmeldungen bleiben. Wer von 0.8 auf 0.7 zurückgeht, muss sich im Browser neu anmelden und verliert dort noch nicht gesendete Änderungen; &lt;code&gt;update.sh --rollback&lt;/code&gt; warnt davor und beendet dabei die Web-Sitzungen, die seit dem Update benutzt wurden (nicht bei &lt;code&gt;--with-backup&lt;/code&gt;); die Apps bleiben angemeldet. Wer danach wieder auf 0.8 geht, meldet sich im Browser noch einmal neu an; vorher dort alles senden lassen.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Rückkehr auf eine frühere Version:&lt;/strong&gt; &lt;code&gt;update.sh --rollback&lt;/code&gt; bricht ab, ohne etwas zu ändern, wenn das Update die Datenbank verändert hat. Zurück geht es dann mit &lt;code&gt;--downgrade&lt;/code&gt; (Migrationen zurücknehmen) oder &lt;code&gt;--with-backup&lt;/code&gt; (umschalten, danach das Backup mit &lt;code&gt;restore.sh&lt;/code&gt; einspielen).&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Anmeldung:&lt;/strong&gt; Der Link per Mail lässt sich nicht abschalten, solange Google oder Microsoft aktiv ist. Die Verwaltung warnt, wenn einer davon aktiv ist, der Server aber keine Mails verschickt.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Desktop-App:&lt;/strong&gt; Fehlermeldungen der Oberfläche stehen nicht mehr ungeschwärzt im Log.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Datenschutz bei Push:&lt;/strong&gt; Push-Dienste erkennen nicht mehr, welche Geräte zur selben Unterhaltung gehören.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;Behoben&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Desktop-App:&lt;/strong&gt; Änderungen, Uploads und Exporte sperrt die Sicherheitsprüfung der App nicht mehr.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Sync:&lt;/strong&gt; Wurde die App genau beim Abschließen einer Änderung neu geladen oder beendet, konnte das Gerät danach nichts mehr senden und empfangen. Betroffene Geräte erholen sich mit dem Update von selbst.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Suche am Desktop:&lt;/strong&gt; Ein angeklickter Treffer bleibt ausgewählt, auch wenn weitere Treffer nachgeladen werden. Bisher konnte die Auswahl auf den ersten springen.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Update unter Debian und Ubuntu:&lt;/strong&gt; &lt;code&gt;update.sh&lt;/code&gt; bricht nicht mehr beim Übernehmen der Betriebsdateien ab (&lt;code&gt;tar: Cannot unlink&lt;/code&gt;). Beim Update von 0.7 oder älter kann das noch einmal vorkommen: denselben Befehl erneut aufrufen (Updates).&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Update:&lt;/strong&gt; &lt;code&gt;update.sh&lt;/code&gt; startet PowerSync und Caddy bei Update und Rückkehr neu, damit geänderte Sync-Regeln und Caddyfiles wirken. Läuft das Update von 0.7 oder älter beim ersten Mal durch, danach einmal von Hand: &lt;code&gt;docker compose up -d --force-recreate powersync caddy&lt;/code&gt;.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Rückkehr:&lt;/strong&gt; &lt;code&gt;update.sh --rollback --downgrade&lt;/code&gt; setzt die Datenbank vor dem Wechsel des Images zurück; bisher brach es bei Updates mit Migration ab. Scheitert die Rückkehr unterwegs, nennt &lt;code&gt;update.sh&lt;/code&gt; die nötigen Schritte.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Anmeldewege:&lt;/strong&gt; Gleichzeitige Änderungen in der Verwaltung können nicht mehr dazu führen, dass der Link per Mail oder jeder Anmeldeweg fehlt.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Anmeldewege löschen:&lt;/strong&gt; Beim Lösen einer Verknüpfung im Profil und beim Löschen eines Anmeldewegs in der Verwaltung zeigt die App keinen Fehler mehr, obwohl es geklappt hat.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Vereinslogo:&lt;/strong&gt; Ein weißes Logo ist auch auf hellem Grund zu sehen (Kopfzeile, „Minimalistisch“, erster Start).&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Neuigkeiten, Termine und Info-Seiten:&lt;/strong&gt; Der Genderstern bleibt stehen. Bisher wurde aus „Läufer\*innen und Trainer\*innen“ teilweise kursiver Text ohne Sterne. Listen behalten ihre Nummern, „3. Januar“ wird nicht mehr zu „1. Januar“.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Bilder:&lt;/strong&gt; Fotos mancher Handykameras (JPEG mit mehreren Bildern in einer Datei) lehnt der Server nicht mehr als unlesbar ab.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Links:&lt;/strong&gt; Adressen mit Klammern (z. B. &lt;code&gt;…/Lauf_(Sport)&lt;/code&gt;) werden in Neuigkeiten und Terminen nicht mehr abgeschnitten.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Chat:&lt;/strong&gt; Zeilenumbrüche bleiben beim Einfügen und Schreiben erhalten. Das Eingabefeld wächst mit dem Text. Am Computer sendet Enter, Umschalt+Enter macht einen Umbruch; auf Handy und Tablet macht Enter einen Umbruch.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Chat:&lt;/strong&gt; Zu lange Nachrichten gehen nicht mehr beim Senden verloren. Ab 3.600 Zeichen zeigt das Eingabefeld, wie viel noch passt; über 4.000 Zeichen bleibt der Text stehen und lässt sich erst gekürzt senden. Mehr als 20.000 Zeichen nimmt das Feld nicht an und weist auf den Dateianhang hin.&lt;/li&gt;
 &lt;/ul&gt;</content>
   </entry>
 </feed>
