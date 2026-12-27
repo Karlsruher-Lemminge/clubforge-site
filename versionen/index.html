@@ -47,11 +47,26 @@
   <div class="wrap">
     <h1>Versionen</h1>
     <p class="lead">Was sich mit jeder Version geändert hat, aus Sicht der Mitglieder und Admins. Hinweise für die Server-Betreuung stehen bei jedem Update in der Betriebsanleitung; welche App zu welchem Server passt, steht unter <a href="../betrieb/#versionen">Betrieb</a>.</p>
-    <p class="meta-row"><a href="#v0.8.10">0.8.10</a> · <a href="#v0.8.9">0.8.9</a> · <a href="#v0.8.8">0.8.8</a> · <a href="#v0.8.7">0.8.7</a> · <a href="#v0.8.6">0.8.6</a> · <a href="#v0.8.5">0.8.5</a> · <a href="#v0.8.4">0.8.4</a> · <a href="#v0.8.3">0.8.3</a> · <a href="#v0.8.2">0.8.2</a> · <a href="#v0.8.1">0.8.1</a> · <a href="feed.xml">Feed abonnieren (Atom)</a></p>
+    <p class="meta-row"><a href="#v0.8.11">0.8.11</a> · <a href="#v0.8.10">0.8.10</a> · <a href="#v0.8.9">0.8.9</a> · <a href="#v0.8.8">0.8.8</a> · <a href="#v0.8.7">0.8.7</a> · <a href="#v0.8.6">0.8.6</a> · <a href="#v0.8.5">0.8.5</a> · <a href="#v0.8.4">0.8.4</a> · <a href="#v0.8.3">0.8.3</a> · <a href="#v0.8.2">0.8.2</a> · <a href="feed.xml">Feed abonnieren (Atom)</a></p>
   </div>
 </section>
 <section class="prose-sec">
   <div class="wrap prose">
+<article class="release" id="v0.8.11">
+<h2>Version 0.8.11 <small>27.12.2026</small></h2>
+<h3>Neu</h3>
+<ul>
+<li><strong>Ungesendetes in einem anderen Verein:</strong> Die Vereinsliste der App zeigt „1 wartet auf Versand“, wenn in einem gerade nicht offenen Verein noch etwas liegt. Gesendet wird es, sobald du den Verein öffnest.</li>
+</ul>
+<h3>Behoben</h3>
+<ul>
+<li><strong>Anmeldung in der App:</strong> Kommt sie von einem anderen Server zurück als dem deines Vereins, steht das jetzt da, statt dass nichts passiert.</li>
+<li><strong>iPad mit Fenstern (ab iPadOS 26):</strong> Schließen, Minimieren und Vergrößern liegen nicht mehr über Vereinslogo und „Zurück“.</li>
+<li><strong>Schriftgröße im Betrieb geändert (iPhone, iPad):</strong> Texte werden sofort neu gesetzt, statt bis zum Neustart abgeschnitten zu bleiben.</li>
+<li><strong>Größte Schriftstufe am iPhone:</strong> Die Antwort auf einen Termin ist wieder erreichbar, der Kopf füllte vorher den ganzen Bildschirm. Tage im Monat sind nicht mehr abgeschnitten, und auf Start, Kalender und Profil stehen Titel und Antwort untereinander. „Anlegen“ steht dann am Ende des Formulars. Knöpfe, Köpfe und Zeilentitel wachsen höchstens auf das Doppelte.</li>
+<li>**Plugin-Vorlage <code>web-app</code> und Rezept Kummerkasten:** Das Formular erscheint erst, wenn das Plugin verbunden ist. Wer vorher abschickte, bei dem passierte nichts. Eigene Plugins aus diesen Vorlagen bitte ebenso anpassen.</li>
+</ul>
+</article>
 <article class="release" id="v0.8.10">
 <h2>Version 0.8.10 <small>27.12.2026</small></h2>
 <h3>Neu</h3>
@@ -285,23 +300,6 @@
 <li><code>deploy/check.sh</code> meldete nach dem Einspielen eines Backups „in Ordnung“, während der Sync-Dienst seinen Speicher noch aufbaute und Geräte nicht abgleichen konnten. Jetzt ist das ein Fehler, und mit <code>--wait</code> wartet die Prüfung darauf.</li>
 <li><strong>Nach dem Einspielen eines Backups</strong> blieben einzelne Geräte auf dem alten Stand und zeigten trotzdem „aktuell“, bis die Person selbst etwas schrieb. Die App gleicht jetzt beim Öffnen wieder ab, eine offene nach ein bis zwei Minuten. Noch nicht Gesendetes bleibt dabei erhalten.</li>
 <li>Ändert ein Vereins-Admin die Einstellungen eines Plugins, nennt der Webhook <code>PluginSettingsChanged</code> jetzt das Plugin (<code>slug</code>).</li>
-</ul>
-</article>
-<article class="release" id="v0.8.1">
-<h2>Version 0.8.1 <small>25.12.2026</small></h2>
-<h3>Neu</h3>
-<ul>
-<li><strong>Chat: Videos</strong> bis 30 Sekunden. Der Vereinsserver wandelt sie um, sodass jedes Gerät sie abspielt, und entfernt den Aufnahmeort; bis dahin steht „Video wird umgewandelt“ an der Nachricht. <strong>Standardmäßig aus</strong>: Die Technik richtet erst den Dienst dafür ein (Anleitung), dann schalten Vereins-Admins „Videos“ unter Verwaltung › Module ein. Höchstdauer (bis 5 Minuten) und wie viele Videos der Server gleichzeitig umwandelt, stehen unter Verwaltung › Standardwerte. Gemeldete Videos sind wie Bilder ausgeblendet, bis die Moderation entscheidet; auch „erst nach Freigabe zeigen“ gilt für sie. In den Apps für Android und iOS öffnet das Abspielen den Player des Geräts. Wer eine eigene Sync-Konfiguration nutzt, muss die geänderten Abfragen für Anhänge übernehmen.</li>
-<li><strong>Bilder durchblättern:</strong> Die Großansicht geht zum nächsten und vorigen Bild, mit Pfeilen, Wischen oder den Pfeiltasten. Im Chat gehören alle Bilder der Unterhaltung dazu, auch ältere als 90 Tage; „Zur Nachricht springen“ führt zurück zur Stelle im Chat. In Neuigkeiten und Terminen sind es deren Bilder.</li>
-<li><strong>Chat: Linkvorschau</strong> zeigt bei YouTube, Vimeo und PeerTube ein ▶ auf dem Bild.</li>
-</ul>
-<h3>Sicherheit</h3>
-<ul>
-<li><strong>Anmeldewege:</strong> Ein weiteres Konto verknüpfen geht nur noch mit einer Anmeldung, die höchstens 10 Minuten alt ist; die App führt durch die neue Anmeldung. Nennt der Anbieter den Zeitpunkt seiner letzten Anmeldung, zählt auch der. Über jeden verknüpften oder entfernten Anmeldeweg kommen eine Mail, die sich nicht abbestellen lässt, und ein Eintrag in der Glocke. Das betrifft auch 0.8.0 und älter: Bitte den Server aktualisieren. In Apps bis 0.8.0 erscheint beim Verknüpfen höchstens kurz ein Hinweis. Dort hilft es, die App zu aktualisieren oder sich ab- und mit dem Link per Mail wieder anzumelden; eine neue Anmeldung beim Anbieter reicht dort oft nicht.</li>
-</ul>
-<h3>Behoben</h3>
-<ul>
-<li><strong>Chat:</strong> Bilder und Dateien an Nachrichten, die älter als 90 Tage sind, erscheinen wieder, wenn man ältere lädt.</li>
 </ul>
 </article>
   </div>
