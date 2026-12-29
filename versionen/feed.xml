@@ -5,8 +5,28 @@
   <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/feed.xml</id>
   <link rel="self" type="application/atom+xml" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/"/>
-  <updated>2026-12-28T12:00:00Z</updated>
+  <updated>2026-12-29T12:00:00Z</updated>
   <author><name>clubforge</name></author>
+  <entry>
+    <title>clubforge 0.9.1</title>
+    <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.9.1</id>
+    <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.9.1"/>
+    <updated>2026-12-29T12:00:00Z</updated>
+    <content type="html">&lt;h2&gt;Geändert&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Schnellere Suche:&lt;/strong&gt; Die Suche auf dem Server braucht bei 100.000 Nachrichten nur noch rund ein Drittel der Zeit, auch mit Filter nach Gruppe.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Suche findet Wortteile auch auf dem Server:&lt;/strong&gt; „Training“ findet „Schwimmtraining“ jetzt auch in älteren Inhalten, die nicht auf dem Gerät liegen. Solche Treffer stehen hinter denen, die mit dem Wort beginnen.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Suche erklärt ihre Treffer:&lt;/strong&gt; Kommt das Suchwort selbst nicht vor, steht „Synonym“ oder „ähnlich geschrieben“ daran, und das gefundene Wort ist markiert.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;„Beste zuerst“&lt;/strong&gt; ordnet Treffer vom Gerät und vom Server gleich: Wortanfang vor Synonym vor Wortteil, Titel vor Text, dann das zeitlich Nächste.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Filter beim Tippen:&lt;/strong&gt; „von: Name“, „in: Gruppe“, „seit: 1.10.“ gehen auch mit Doppelpunkt und mit einem Suchwort dahinter; das Filterblatt nennt die Möglichkeiten.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Synonyme:&lt;/strong&gt; In der Verwaltung sind es jetzt Gruppen von Wörtern zum Antippen statt eines Textfelds, und sie gelten auch ohne Verbindung.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Behoben&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Kalender, „Meine“:&lt;/strong&gt; Zeigt Termine, für die du verantwortlich bist, jetzt auch dann, wenn sie älter sind und die App sie erst beim Zurückblättern lädt.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Anmeldung auf Android:&lt;/strong&gt; „Weiter“, „Link senden“ und „Anmelden“ bleiben bei offener Tastatur sichtbar, wie schon auf dem iPhone.&lt;/li&gt;
+&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <title>clubforge 0.9.0</title>
     <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.9.0</id>
@@ -278,24 +298,6 @@
 &lt;li&gt;&lt;strong&gt;Desktop-App:&lt;/strong&gt; Bietet der Verein keine Mitteilungen am Desktop an, steht unter „Geräte“ kein Schalter mehr, der nichts bewirkt.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Kalender in schmalen Fenstern:&lt;/strong&gt; In der Woche stehen die Spalten beider Reihen genau untereinander, und der Zeitraum im Titel wird nicht mehr gekürzt.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;„Gut lesbar“ am Rechner:&lt;/strong&gt; „Benachrichtigungen“ in der Seitenleiste wird nicht mehr abgeschnitten.&lt;/li&gt;
-&lt;/ul&gt;</content>
-  </entry>
-  <entry>
-    <title>clubforge 0.8.11</title>
-    <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.8.11</id>
-    <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.8.11"/>
-    <updated>2026-12-27T12:00:00Z</updated>
-    <content type="html">&lt;h2&gt;Neu&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Ungesendetes in einem anderen Verein:&lt;/strong&gt; Die Vereinsliste der App zeigt „1 wartet auf Versand“, wenn in einem gerade nicht offenen Verein noch etwas liegt. Gesendet wird es, sobald du den Verein öffnest.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;Behoben&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Anmeldung in der App:&lt;/strong&gt; Kommt sie von einem anderen Server zurück als dem deines Vereins, steht das jetzt da, statt dass nichts passiert.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;iPad mit Fenstern (ab iPadOS 26):&lt;/strong&gt; Schließen, Minimieren und Vergrößern liegen nicht mehr über Vereinslogo und „Zurück“.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Schriftgröße im Betrieb geändert (iPhone, iPad):&lt;/strong&gt; Texte werden sofort neu gesetzt, statt bis zum Neustart abgeschnitten zu bleiben.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Größte Schriftstufe am iPhone:&lt;/strong&gt; Die Antwort auf einen Termin ist wieder erreichbar, der Kopf füllte vorher den ganzen Bildschirm. Tage im Monat sind nicht mehr abgeschnitten, und auf Start, Kalender und Profil stehen Titel und Antwort untereinander. „Anlegen“ steht dann am Ende des Formulars. Knöpfe, Köpfe und Zeilentitel wachsen höchstens auf das Doppelte.&lt;/li&gt;
-&lt;li&gt;**Plugin-Vorlage &lt;code&gt;web-app&lt;/code&gt; und Rezept Kummerkasten:** Das Formular erscheint erst, wenn das Plugin verbunden ist. Wer vorher abschickte, bei dem passierte nichts. Eigene Plugins aus diesen Vorlagen bitte ebenso anpassen.&lt;/li&gt;
 &lt;/ul&gt;</content>
   </entry>
 </feed>

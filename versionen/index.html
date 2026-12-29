@@ -47,11 +47,28 @@
   <div class="wrap">
     <h1>Versionen</h1>
     <p class="lead">Was sich mit jeder Version geändert hat, aus Sicht der Mitglieder und Admins. Hinweise für die Server-Betreuung stehen bei jedem Update in der Betriebsanleitung; welche App zu welchem Server passt, steht unter <a href="../betrieb/#versionen">Betrieb</a>.</p>
-    <p class="meta-row"><a href="#v0.9.0">0.9.0</a> · <a href="#v0.8.19">0.8.19</a> · <a href="#v0.8.18">0.8.18</a> · <a href="#v0.8.17">0.8.17</a> · <a href="#v0.8.16">0.8.16</a> · <a href="#v0.8.15">0.8.15</a> · <a href="#v0.8.14">0.8.14</a> · <a href="#v0.8.13">0.8.13</a> · <a href="#v0.8.12">0.8.12</a> · <a href="#v0.8.11">0.8.11</a> · <a href="feed.xml">Feed abonnieren (Atom)</a></p>
+    <p class="meta-row"><a href="#v0.9.1">0.9.1</a> · <a href="#v0.9.0">0.9.0</a> · <a href="#v0.8.19">0.8.19</a> · <a href="#v0.8.18">0.8.18</a> · <a href="#v0.8.17">0.8.17</a> · <a href="#v0.8.16">0.8.16</a> · <a href="#v0.8.15">0.8.15</a> · <a href="#v0.8.14">0.8.14</a> · <a href="#v0.8.13">0.8.13</a> · <a href="#v0.8.12">0.8.12</a> · <a href="feed.xml">Feed abonnieren (Atom)</a></p>
   </div>
 </section>
 <section class="prose-sec">
   <div class="wrap prose">
+<article class="release" id="v0.9.1">
+<h2>Version 0.9.1 <small>29.12.2026</small></h2>
+<h3>Geändert</h3>
+<ul>
+<li><strong>Schnellere Suche:</strong> Die Suche auf dem Server braucht bei 100.000 Nachrichten nur noch rund ein Drittel der Zeit, auch mit Filter nach Gruppe.</li>
+<li><strong>Suche findet Wortteile auch auf dem Server:</strong> „Training“ findet „Schwimmtraining“ jetzt auch in älteren Inhalten, die nicht auf dem Gerät liegen. Solche Treffer stehen hinter denen, die mit dem Wort beginnen.</li>
+<li><strong>Suche erklärt ihre Treffer:</strong> Kommt das Suchwort selbst nicht vor, steht „Synonym“ oder „ähnlich geschrieben“ daran, und das gefundene Wort ist markiert.</li>
+<li><strong>„Beste zuerst“</strong> ordnet Treffer vom Gerät und vom Server gleich: Wortanfang vor Synonym vor Wortteil, Titel vor Text, dann das zeitlich Nächste.</li>
+<li><strong>Filter beim Tippen:</strong> „von: Name“, „in: Gruppe“, „seit: 1.10.“ gehen auch mit Doppelpunkt und mit einem Suchwort dahinter; das Filterblatt nennt die Möglichkeiten.</li>
+<li><strong>Synonyme:</strong> In der Verwaltung sind es jetzt Gruppen von Wörtern zum Antippen statt eines Textfelds, und sie gelten auch ohne Verbindung.</li>
+</ul>
+<h3>Behoben</h3>
+<ul>
+<li><strong>Kalender, „Meine“:</strong> Zeigt Termine, für die du verantwortlich bist, jetzt auch dann, wenn sie älter sind und die App sie erst beim Zurückblättern lädt.</li>
+<li><strong>Anmeldung auf Android:</strong> „Weiter“, „Link senden“ und „Anmelden“ bleiben bei offener Tastatur sichtbar, wie schon auf dem iPhone.</li>
+</ul>
+</article>
 <article class="release" id="v0.9.0">
 <h2>Version 0.9.0 <small>28.12.2026</small></h2>
 <p>Die Versionen 0.8.13 bis 0.8.19 waren Zwischenstände ohne eigenes Release. Ihre Änderungen sind in 0.9.0 enthalten und stehen in den Abschnitten darunter.</p>
@@ -296,21 +313,6 @@
 <li><strong>Desktop-App:</strong> Bietet der Verein keine Mitteilungen am Desktop an, steht unter „Geräte“ kein Schalter mehr, der nichts bewirkt.</li>
 <li><strong>Kalender in schmalen Fenstern:</strong> In der Woche stehen die Spalten beider Reihen genau untereinander, und der Zeitraum im Titel wird nicht mehr gekürzt.</li>
 <li><strong>„Gut lesbar“ am Rechner:</strong> „Benachrichtigungen“ in der Seitenleiste wird nicht mehr abgeschnitten.</li>
-</ul>
-</article>
-<article class="release" id="v0.8.11">
-<h2>Version 0.8.11 <small>27.12.2026</small></h2>
-<h3>Neu</h3>
-<ul>
-<li><strong>Ungesendetes in einem anderen Verein:</strong> Die Vereinsliste der App zeigt „1 wartet auf Versand“, wenn in einem gerade nicht offenen Verein noch etwas liegt. Gesendet wird es, sobald du den Verein öffnest.</li>
-</ul>
-<h3>Behoben</h3>
-<ul>
-<li><strong>Anmeldung in der App:</strong> Kommt sie von einem anderen Server zurück als dem deines Vereins, steht das jetzt da, statt dass nichts passiert.</li>
-<li><strong>iPad mit Fenstern (ab iPadOS 26):</strong> Schließen, Minimieren und Vergrößern liegen nicht mehr über Vereinslogo und „Zurück“.</li>
-<li><strong>Schriftgröße im Betrieb geändert (iPhone, iPad):</strong> Texte werden sofort neu gesetzt, statt bis zum Neustart abgeschnitten zu bleiben.</li>
-<li><strong>Größte Schriftstufe am iPhone:</strong> Die Antwort auf einen Termin ist wieder erreichbar, der Kopf füllte vorher den ganzen Bildschirm. Tage im Monat sind nicht mehr abgeschnitten, und auf Start, Kalender und Profil stehen Titel und Antwort untereinander. „Anlegen“ steht dann am Ende des Formulars. Knöpfe, Köpfe und Zeilentitel wachsen höchstens auf das Doppelte.</li>
-<li>**Plugin-Vorlage <code>web-app</code> und Rezept Kummerkasten:** Das Formular erscheint erst, wenn das Plugin verbunden ist. Wer vorher abschickte, bei dem passierte nichts. Eigene Plugins aus diesen Vorlagen bitte ebenso anpassen.</li>
 </ul>
 </article>
   </div>
