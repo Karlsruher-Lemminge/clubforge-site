@@ -115,13 +115,19 @@
       <p><strong>Selbstlöschende Nachrichten.</strong> Nachrichten mit Ablaufzeit werden spätestens eine Stunde nach Ablauf auf dem Server gelöscht. In den verschlüsselten Datensicherungen sind sie bis zu 30 Tage länger enthalten.</p>
     </div>
     <div class="template">
-      <p><strong>Mitgliederverwaltung.</strong> Name, Eintrittsjahr, Status, E-Mail-Adressen und Abteilungen übernimmt die App aus [easyVerein / der Mitgliederverwaltung des Vereins]. Diese Angaben lassen sich in der App nicht ändern; Berichtigungen laufen über die Mitgliederverwaltung.</p>
+      <p><strong>Mitgliederverwaltung.</strong> Name, Eintrittsjahr, Status, E-Mail-Adressen und Abteilungen übernimmt die App aus [easyVerein / der Mitgliederverwaltung des Vereins]. [Dazu auf Wunsch: Anschrift, Telefonnummer, Geburtstag; sehen kann sie zuerst nur die Person selbst, und nur sie gibt sie frei.] [Jahrgang und Geschlecht für die Startberechtigung in Apps; in der App sieht sie niemand, eine App erfährt nur Ja, Nein oder Unbekannt und nur mit Zustimmung der Person.] Name, Status und Abteilungen lassen sich in der App nicht ändern; Berichtigungen laufen über die Mitgliederverwaltung.</p>
     </div>
     <div class="template">
       <p><strong>Kalender-Abo.</strong> Wer seine Termine abonniert, bekommt einen persönlichen Link, den der eigene Kalender (z. B. von Apple, Google oder Microsoft) regelmäßig abruft. In der App lässt sich jederzeit ein neuer Link erzeugen; der alte wird dann ungültig.</p>
     </div>
     <div class="template">
       <p><strong>Google-Kalender des Vereins.</strong> Termine, die für den ganzen Verein oder offene Gruppen gedacht sind, überträgt die App in Kalender des Vereins bei Google Workspace: Titel, Zeit, Ort, eine gekürzte Beschreibung und ein Link. Wer zugesagt hat, Kommentare, Gäste, Mitfahrten, Nachrichten und andere Angaben über Personen werden nie übertragen. [Ist der Kalender öffentlich oder auf der Vereinswebseite eingebunden, sind diese Termine öffentlich.]</p>
+    </div>
+    <div class="template">
+      <p><strong>Google-Gruppen.</strong> Wer in einer zugeordneten Google-Gruppe des Vereins ist, kommt in der App in die passende Gruppe [und bekommt die passende Vereinsrolle]. Der Server liest dafür stündlich die Mitglieder dieser Google-Gruppen und speichert daraus keine Namen oder Adressen.</p>
+    </div>
+    <div class="template">
+      <p><strong>Kalender auf der Vereinswebsite.</strong> Kommende Termine [der Gruppen …] stehen öffentlich auf unserer Website: Titel, Zeit, [Ort,] Gruppe und Abteilung, nie Namen von Mitgliedern oder Zusagen. Beim Aufruf erfährt der Server der App die IP-Adresse; er setzt keine Cookies und wertet nichts aus.</p>
     </div>
     <div class="template">
       <p><strong>Anbindungen.</strong> Werkzeuge des Vereins, etwa [Hallenbelegung], lesen über eine Schnittstelle Termine und von Mitgliedern nur die Profilangaben, die für alle Mitglieder freigegeben sind, und zeigen eigene Daten in der App an. Private Gruppen sehen sie nicht. Betrieben werden sie von [Verein bzw. Dienstleister].</p>
@@ -134,10 +140,19 @@
       <p><strong>Videos im Chat.</strong> Videos wandelt der Server des Vereins um, kein fremder Dienst. Aufnahmeort, Zeit und Gerät fallen dabei weg; die hochgeladene Datei wird danach gelöscht.</p>
     </div>
     <div class="template">
+      <p><strong>Lesebestätigung</strong> (ab Werk an). Wer eine Nachricht geschrieben hat, sieht, wer sie gelesen hat, ohne Uhrzeit. Jede Person schaltet das unter „Ich“ für sich ab und sieht dann auch die der anderen nicht.</p>
+    </div>
+    <div class="template">
+      <p><strong>Live-Standort.</strong> Mitglieder können in einem Termin-, Fahrt- oder Direktchat freiwillig und befristet zeigen, wo sie sind, für [Zweck, z. B. sich auf Ausfahrten zu finden]. Es sehen alle, die den Chat lesen dürfen. Gespeichert wird nur der letzte Punkt, kein Verlauf, und er wird mit dem Ende der Freigabe gelöscht. [Bei Minderjährigen: wer einwilligt.]</p>
+    </div>
+    <div class="template">
       <p><strong>Anwesenheit.</strong> Verantwortliche eines Termins halten fest, wer da war, für [Zweck, z. B. den Nachweis von Trainingsstunden]. Das sehen sie, die Vereins-Admins und die Person selbst. Die Einträge werden 24 Monate nach dem Termin gelöscht; es bleibt eine Zahl ohne Namen.</p>
     </div>
     <div class="template">
       <p><strong>Anmeldung mit Google, Microsoft oder [eigener Dienst].</strong> Wer sich so anmeldet, wird zu diesem Anbieter weitergeleitet; der Anbieter erfährt von der Anmeldung. Gespeichert werden seine Kennung für das Konto, die Adresse dort und die letzte Nutzung. Die Verknüpfung lässt sich in der App lösen.</p>
+    </div>
+    <div class="template">
+      <p><strong>Zweiter Schritt beim Anmelden.</strong> Wer das Konto zusätzlich schützt, hinterlegt einen Passkey oder eine Authenticator-App. Gespeichert werden der öffentliche Schlüssel des Passkeys bzw. der verschlüsselte Schlüssel der App, der Name des Geräts, die letzte Nutzung und Prüfwerte der Ersatzcodes. Gesicht und Fingerabdruck bleiben auf dem Gerät.</p>
     </div>
     <div class="template">
       <p><strong>Plugins.</strong> [Name des Plugins] verarbeitet [Daten] für [Zweck], betrieben von [Verein bzw. Dienstleister]. Es liest, was der Verein freigegeben hat: [z. B. Termine, Mitgliederliste mit den für alle sichtbaren Profilangaben]. [Für weitere persönliche Daten fragt die App jede Person; diese Zustimmung lässt sich unter Ich › Plugins widerrufen.] Was ein Plugin lesen darf, kann es auch an [Empfänger] weitergeben.</p>
@@ -162,7 +177,7 @@
           <tr><th scope="row">Verantwortlich</th><td>[Vereinsname, Anschrift, vertretungsberechtigter Vorstand]; Datenschutzbeauftragte(r): [falls vorhanden]</td></tr>
           <tr><th scope="row">Zwecke</th><td>Organisation von Training und Vereinsleben: Termine und Zusagen, Gruppen, Nachrichten, Mitfahrten, Umfragen, Neuigkeiten, Mitgliederverzeichnis, Benachrichtigungen; Sicherheit und Nachvollziehbarkeit des Betriebs</td></tr>
           <tr><th scope="row">Betroffene Personen</th><td>Mitglieder, ehemalige Mitglieder (bis zur Anonymisierung), von Mitgliedern angemeldete Gäste (nur Name und Notiz)</td></tr>
-          <tr><th scope="row">Datenkategorien</th><td>Stammdaten aus der Mitgliederverwaltung (Name, E-Mail-Adressen, Status, Eintrittsjahr, Abteilungen); freiwillige Profilangaben; Termine, Zusagen, Mitfahrten; Nachrichten, Umfragen, Neuigkeiten, Anhänge; Einstellungen; Geräte- und Push-Adressen; Sitzungen und Anmeldewege; Fehlerberichte; [Anwesenheit]; Protokoll der Verwaltung und Moderation</td></tr>
+          <tr><th scope="row">Datenkategorien</th><td>Stammdaten aus der Mitgliederverwaltung (Name, E-Mail-Adressen, Status, Eintrittsjahr, Abteilungen); freiwillige Profilangaben; Termine, Zusagen, Mitfahrten; Nachrichten, Umfragen, Neuigkeiten, Anhänge; Einstellungen; Geräte- und Push-Adressen; Sitzungen und Anmeldewege; Fehlerberichte; [Anwesenheit]; [Live-Standort]; Protokoll der Verwaltung und Moderation</td></tr>
           <tr><th scope="row">Rechtsgrundlagen</th><td>Art. 6 Abs. 1 lit. b (Mitgliedschaft), lit. a (freiwillige Profilangaben, Push), lit. f (Sicherheit, Protokoll) DSGVO</td></tr>
           <tr><th scope="row">Empfänger</th><td>Hosting-Anbieter [Name] (Auftragsverarbeitung); Mailanbieter [Name]; [Speicheranbieter für Anhänge und Sicherungskopien]; Push-Dienste von Apple, Google, Mozilla (Geräteadresse und Kurztext); [Google, Microsoft oder anderer Anmeldedienst, falls eingeschaltet]; [Google Workspace, falls Google-Kalender genutzt]; [Betreiber von Anbindungen und Plugins]; [Anbieter von KI-Assistenten, die Mitglieder verbinden]</td></tr>
           <tr><th scope="row">Drittländer</th><td>[Serverstandort, z. B. Deutschland]. [Bei US-Anbietern: Grundlage der Übermittlung, z. B. Standardvertragsklauseln.] Push-Dienste der Plattformen: [prüfen und eintragen]</td></tr>
@@ -194,6 +209,8 @@
           <tr><td>Protokoll der Verwaltung</td><td>2 Jahre</td></tr>
           <tr><td>Protokoll der Ereignisse (Grundlage für Benachrichtigungen und Anbindungen)</td><td>13 Monate, sobald es verarbeitet ist</td></tr>
           <tr><td>Löschanfragen</td><td>2 Jahre nach Erledigung (als Nachweis)</td></tr>
+          <tr><td>Live-Standort (nur mit eingeschaltetem Modul)</td><td>nur der letzte Punkt; sofort weg mit „Beenden“, sonst etwa eine Minute nach Ablauf. Nicht in Datensicherungen</td></tr>
+          <tr><td>Zweiter Schritt beim Anmelden</td><td>bis die Person ihn entfernt, ein Vereins-Admin ihn zurücksetzt oder die Person anonymisiert wird</td></tr>
           <tr><td>Anmelde-Links und -Codes</td><td>15 Minuten gültig, einen Tag nach Ablauf gelöscht</td></tr>
           <tr><td>Verknüpfte Anmeldekonten (z. B. Google)</td><td>bis die Person die Verknüpfung löst oder anonymisiert wird</td></tr>
           <tr><td>Fehlerberichte</td><td>90 Tage</td></tr>
@@ -218,7 +235,7 @@
 <footer>
   <div class="wrap">
     <nav class="foot" id="seiten" aria-label="Alle Seiten">
-      <div><p class="foot-h">Kennenlernen</p><ul><li><a href="../">Übersicht</a></li><li><a href="../#tour">Ansehen</a></li><li><a href="../#funktionen">Funktionen</a></li><li><a href="../#stand">Stand</a></li></ul></div>
+      <div><p class="foot-h">Kennenlernen</p><ul><li><a href="../">Übersicht</a></li><li><a href="../#woche">Ansehen</a></li><li><a href="../#funktionen">Funktionen</a></li><li><a href="../#stand">Stand</a></li></ul></div>
       <div><p class="foot-h">Entscheiden</p><ul><li><a href="../fragen/">Fragen</a></li><li><a href="../umstieg/">Umstieg</a></li><li><a href="../vergleich/">Vergleich</a></li><li><a href="../datenschutz-hilfe/" aria-current="page">Datenschutz-Hilfen</a></li></ul></div>
       <div><p class="foot-h">Betreiben</p><ul><li><a href="../#anfangen">Loslegen</a></li><li><a href="../betrieb/">Betrieb</a></li><li><a href="../anleitung/">Anleitung</a></li><li><a href="../einrichten/">Assistent</a></li><li><a href="../programme/">Programme und Plugins</a></li><li><a href="../versionen/">Versionen</a></li><li><span data-repo="" data-label="Quellcode">Quellcode folgt</span></li></ul></div>
       <div><p class="foot-h">Für Mitglieder</p><ul><li><a href="../join/">Einladungsseite</a></li><li><a href="../konto-loeschen/">Konto löschen</a></li></ul></div>

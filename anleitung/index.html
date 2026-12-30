@@ -62,14 +62,14 @@
 </div>
 
 <h2 id="vorbereiten">1. Vorbereiten</h2>
-<p>Ein frischer Server mit Debian 12/13 oder Ubuntu 24.04 (x86_64 oder arm64), mindestens 2 vCPU, 4 GB Arbeitsspeicher und 40 GB Platte, mit fester IPv4-Adresse und Standort in der EU. Bei Hetzner reicht ein CAX11 oder CX22. Den Vertrag zur Auftragsverarbeitung schließt ihr in der Konsole des Anbieters ab.</p>
+<p>Ein frischer Server mit Debian 12/13 oder Ubuntu 24.04 (x86_64 oder arm64), mindestens 2 vCPU, 4 GB Arbeitsspeicher und 40 GB Platte, mit fester IPv4-Adresse und Standort in der EU. Bei Hetzner reicht ein CAX11 oder CX23. Den Vertrag zur Auftragsverarbeitung schließt ihr in der Konsole des Anbieters ab.</p>
 <p>Vorher im Verein entscheiden:</p>
 <ul>
 <li><strong>Die zwei Namen</strong> für App und Synchronisation. Ein Wechsel nach der Installation geht ohne Datenverlust, meldet aber alle Geräte ab, und installierte Apps brauchen eine Weiterleitung vom alten Namen.</li>
 <li><strong>Wie sich Mitglieder anmelden.</strong> Ab Werk mit einem Link oder Code aus einer Mail; dafür braucht der Server einen Mailzugang (SMTP). Google, Microsoft oder einen eigenen Anmeldedienst (Authentik, Keycloak) richten Admins danach in der Verwaltung ein. Wer eigene Konten mit Passwort oder Passkey will, installiert Zitadel mit; das braucht einen dritten Namen, etwa <code>login.mein-verein.example</code>.</li>
 <li><strong>Wer den Server betreut</strong> (SSH-Zugang) und <strong>wer den Backup-Schlüssel hat</strong>: zwei Personen, über einen gemeinsamen Passwortmanager.</li>
 <li><strong>Die Vereinsmarke</strong>: Name, Logo als SVG oder PNG unter einer https-Adresse, zwei bis drei Farben (<code>#rrggbb</code>) und auf Wunsch ein eigener Begriff für Gruppen. Alles lässt sich später in der App ändern.</li>
-<li><strong>Die Version.</strong> Für den Vereinsbetrieb eine feste Version wählen, aktuell <code>0.8.2</code>. Was sich je Version ändert, steht unter <a href="../versionen/">Versionen</a>.</li>
+<li><strong>Die Version.</strong> Für den Vereinsbetrieb eine feste Version wählen, aktuell <code><span data-version-nr>0.9.1</span></code>. Was sich je Version ändert, steht unter <a href="../versionen/">Versionen</a>.</li>
 </ul>
 
 <h2 id="dns">2. DNS-Einträge setzen</h2>
@@ -110,7 +110,7 @@ less install.sh          <span class="c"># wer will: lesen, es ist ein Shell-Skr
   --app app.mein-verein.example \
   --sync sync.mein-verein.example \
   --email vorstand@mein-verein.example \
-  --club "Mein Verein" --version 0.8.8 \
+  --club "Mein Verein" --version <span data-version-nr>0.9.1</span> \
   --logo https://mein-verein.example/logo-weiss.svg \
   --logo-light https://mein-verein.example/logo-dunkel.svg \
   --primary '#117733' --dark '#0a2a14' --accent '#88ccaa' \
@@ -142,7 +142,7 @@ less install.sh          <span class="c"># wer will: lesen, es ist ein Shell-Skr
 </ol>
 <pre>export TF_VAR_hcloud_token='…'     <span class="c"># nur im Terminal, nicht in eine Datei schreiben</span></pre>
 <h3>Vorlage holen und ausfüllen</h3>
-<pre>cid=$(docker create docker.io/clubforgeapp/clubforge:0.8.2)
+<pre>cid=$(docker create docker.io/clubforgeapp/clubforge:<span data-version-nr>0.9.1</span>)
 docker cp "$cid:/opt/clubforge/deploy/cloud" ./clubforge-cloud &amp;&amp; docker rm "$cid"
 cd clubforge-cloud/hetzner
 cp terraform.tfvars.example terraform.tfvars
@@ -155,7 +155,7 @@ admin_email       = "vorstand@mein-verein.example"
 club_name         = "Mein Verein"
 ssh_public_key    = "ssh-ed25519 AAAA… name@rechner"
 ssh_allowed_cidrs = ["203.0.113.7/32"]       <span class="c"># nur eure Adresse darf per SSH</span>
-clubforge_version = "0.8.2"
+clubforge_version = "<span data-version-nr>0.9.1</span>"
 <span class="c"># server_type = "cax11"   location = "fsn1"</span>
 <span class="c"># age_recipient = "age1…"  (selbst erzeugter Backup-Schlüssel, siehe Schritt 5)</span>
 
@@ -166,7 +166,7 @@ color_dark    = "#0a2a14"
 color_accent  = "#88ccaa"
 admin_first   = "Vera"
 admin_last    = "Vorstand"</pre>
-<p>Ohne <code>ssh_allowed_cidrs</code> ist SSH aus dem ganzen Internet erreichbar. Standard ist ein CAX11 (arm64) in Falkenstein; <code>server_type = "cx22"</code> nimmt Intel, <code>location</code> auch <code>nbg1</code> oder <code>hel1</code>. Optional: <code>server_backups = true</code> (Images des ganzen Servers von Hetzner, +20 %; ersetzt nicht das verschlüsselte Backup) und <code>volume_size_gb</code> für ein Zusatz-Volume.</p>
+<p>Ohne <code>ssh_allowed_cidrs</code> ist SSH aus dem ganzen Internet erreichbar. Standard ist ein CAX11 (arm64) in Falkenstein; <code>server_type = "cx23"</code> nimmt Intel, <code>location</code> auch <code>nbg1</code> oder <code>hel1</code>. Optional: <code>server_backups = true</code> (Images des ganzen Servers von Hetzner, +20 %; ersetzt nicht das verschlüsselte Backup) und <code>volume_size_gb</code> für ein Zusatz-Volume.</p>
 <h3>Erst die feste IP, dann DNS</h3>
 <p>Damit die Namen beim ersten Start schon auflösen, entsteht die IP zuerst:</p>
 <pre>tofu init
@@ -201,6 +201,7 @@ sudo bash install.sh … --age-recipient age1…</pre>
 <pre>sudo -u clubforge /opt/clubforge/deploy/admin.sh vorstand@mein-verein.example Vera Vorstand</pre>
 <ol>
 <li>Den Link öffnen und „Anmelden“ drücken; Name, Farben und Logo des Vereins sind schon da. Er gilt 15 Minuten und einmal. Danach geht es unter <code>https://app.mein-verein.example</code> mit „Link per Mail“ weiter.</li>
+<li>Vereins-Admins brauchen einen zweiten Schritt beim Anmelden, einen Passkey oder eine Authenticator-App. Die App fragt danach und lässt sieben Tage Zeit. Die Ersatzcodes gehören in den Passwortmanager, und am besten gibt es bald eine zweite Admin-Person: Sie kann den Schritt zurücksetzen, wenn ein Gerät verloren geht.</li>
 <li>Ohne Mailzugang oder bei Mail-Problemen gibt <code>sudo -u clubforge /opt/clubforge/deploy/admin.sh --link vorstand@mein-verein.example</code> einen neuen Link aus. Mit Zitadel zeigt die Ausgabe stattdessen ein Einmalpasswort, das beim ersten Login geändert wird.</li>
 <li>Die Person ist Vereins-Admin und richtet alles Weitere in der Web-App ein, unter <strong>Verein › Verwaltung</strong>: Gruppen, Funktionen, Begriffe, Marke, weitere Anmeldewege, Verhaltensregeln, Datenschutz und Impressum, Mitgliederquelle (easyVerein oder CSV).</li>
 </ol>
@@ -220,7 +221,7 @@ shred -u /dev/shm/age-key.txt</pre>
 <h3>Updates</h3>
 <p>Sicherheitsupdates des Systems laufen von allein; steht <code>/var/run/reboot-required</code> da, in einem ruhigen Moment neu starten. Neue clubforge-Versionen spielt ein Befehl ein: Backup, neues Image, Datenbank aktualisieren, Prüfung. Mit <code>--announce</code> sehen die Mitglieder die Wartung vorher in der App.</p>
 <pre>cd /opt/clubforge/deploy
-sudo -u clubforge ./update.sh --version 0.8.8 --announce 10m</pre>
+sudo -u clubforge ./update.sh --version <span data-version-nr>0.9.1</span> --announce 10m</pre>
 <p>Hinweise zu jeder Version stehen unter <a href="../versionen/">Versionen</a>.</p>
 
 <h3 id="mail">Mail</h3>
@@ -273,7 +274,7 @@ sudo -u clubforge ./videos.sh</pre>
 </tbody>
 </table>
 </div>
-<p>Weitere Wege führen zum selben Ergebnis: cloud-init (der Server richtet sich beim ersten Start selbst ein, bei jedem Anbieter) und OpenTofu-Vorlagen wie die für Hetzner auch für AWS und Google Cloud. Beide stecken im Image, unter <code>/opt/clubforge/deploy/cloud/</code> und <code>/opt/clubforge/deploy/cloud-init.yaml</code>; auf den eigenen Rechner holt sie <code>docker create docker.io/clubforgeapp/clubforge:0.8.2</code> mit <code>docker cp</code>.</p>
+<p>Weitere Wege führen zum selben Ergebnis: cloud-init (der Server richtet sich beim ersten Start selbst ein, bei jedem Anbieter) und OpenTofu-Vorlagen wie die für Hetzner auch für AWS und Google Cloud. Beide stecken im Image, unter <code>/opt/clubforge/deploy/cloud/</code> und <code>/opt/clubforge/deploy/cloud-init.yaml</code>; auf den eigenen Rechner holt sie <code>docker create docker.io/clubforgeapp/clubforge:<span data-version-nr>0.9.1</span></code> mit <code>docker cp</code>.</p>
 <div class="btn-row">
   <span class="btn off" data-repo="/blob/main/docs/betrieb/README.md" data-label="Die ausführliche Betriebsanleitung">Die ausführliche Betriebsanleitung folgt mit dem Quellcode</span>
   <a class="btn ghost" href="../betrieb/">Zurück zu Betrieb</a>
@@ -285,7 +286,7 @@ sudo -u clubforge ./videos.sh</pre>
 <footer>
   <div class="wrap">
     <nav class="foot" id="seiten" aria-label="Alle Seiten">
-      <div><p class="foot-h">Kennenlernen</p><ul><li><a href="../">Übersicht</a></li><li><a href="../#tour">Ansehen</a></li><li><a href="../#funktionen">Funktionen</a></li><li><a href="../#stand">Stand</a></li></ul></div>
+      <div><p class="foot-h">Kennenlernen</p><ul><li><a href="../">Übersicht</a></li><li><a href="../#woche">Ansehen</a></li><li><a href="../#funktionen">Funktionen</a></li><li><a href="../#stand">Stand</a></li></ul></div>
       <div><p class="foot-h">Entscheiden</p><ul><li><a href="../fragen/">Fragen</a></li><li><a href="../umstieg/">Umstieg</a></li><li><a href="../vergleich/">Vergleich</a></li><li><a href="../datenschutz-hilfe/">Datenschutz-Hilfen</a></li></ul></div>
       <div><p class="foot-h">Betreiben</p><ul><li><a href="../#anfangen">Loslegen</a></li><li><a href="../betrieb/">Betrieb</a></li><li><a href="../anleitung/" aria-current="page">Anleitung</a></li><li><a href="../einrichten/">Assistent</a></li><li><a href="../programme/">Programme und Plugins</a></li><li><a href="../versionen/">Versionen</a></li><li><span data-repo="" data-label="Quellcode">Quellcode folgt</span></li></ul></div>
       <div><p class="foot-h">Für Mitglieder</p><ul><li><a href="../join/">Einladungsseite</a></li><li><a href="../konto-loeschen/">Konto löschen</a></li></ul></div>

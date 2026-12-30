@@ -66,7 +66,7 @@ sudo --preserve-env=CF_SMTP_PASSWORD bash install.sh \
   --app app.mein-verein.example \
   --sync sync.mein-verein.example \
   --email vorstand@mein-verein.example \
-  --club "Mein Verein" --version 0.8.8 \
+  --club "Mein Verein" --version <span data-version-nr>0.9.1</span> \
   --logo https://mein-verein.example/logo-weiss.svg \
   --primary '#117733' --dark '#0a2a14' \
   --smtp-host smtp.example.org --smtp-user noreply@mein-verein.example \
@@ -81,7 +81,7 @@ sudo --preserve-env=CF_SMTP_PASSWORD bash install.sh \
       <p class="lead">Fünf Schritte. Der Server zieht ein fertiges Image und baut nichts; der erste Start (Zertifikat, Synchronisation) dauert einige Minuten.</p>
     </div>
     <ol class="roadmap">
-      <li class="done"><small>1</small><strong>Server mieten</strong><span>4 GB Arbeitsspeicher, EU-Standort. Bei Hetzner ab etwa 5 € im Monat.</span></li>
+      <li class="done"><small>1</small><strong>Server mieten</strong><span>4 GB Arbeitsspeicher, EU-Standort. Bei Hetzner ab etwa 7 € im Monat.</span></li>
       <li class="done"><small>2</small><strong>Zwei Namen setzen</strong><span><code>app.</code> und <code>sync.</code> eurer Domain zeigen auf die IP des Servers.</span></li>
       <li class="done"><small>3</small><strong>Installieren</strong><span>Installer per SSH, cloud-init oder eine OpenTofu-Vorlage für Hetzner, AWS oder Google Cloud.</span></li>
       <li class="done"><small>4</small><strong>Erste Person anmelden</strong><span>Der Installer gibt für die erste Admin-Person einen Anmelde-Link aus, 15 Minuten gültig. Danach kommt der Link per Mail.</span></li>
@@ -116,13 +116,13 @@ sudo --preserve-env=CF_SMTP_PASSWORD bash install.sh \
   <div class="wrap">
     <div class="sec-head">
       <h2>Was es kostet</h2>
-      <p class="lead">Richtwerte, Stand Herbst 2026. Preise vor der Bestellung beim Anbieter prüfen.</p>
+      <p class="lead">Richtwerte, Stand Dezember 2026. Preise vor der Bestellung beim Anbieter prüfen.</p>
     </div>
     <div class="grid">
-      <div class="card"><h3>Hetzner Cloud</h3><p>CAX11 oder CX22: etwa 4 bis 6 € im Monat. Hauptweg. Der kleine ARM-Server (CAX11) und der Intel-Server (CX22) laufen in Falkenstein, Nürnberg und Helsinki. Cloud-Server mit AMD-Prozessor gibt es zusätzlich in Ashburn (Virginia), Hillsboro (Oregon) und Singapur. Object Storage nur in Deutschland und Finnland. Für Vereine in der EU bleiben die europäischen Standorte die Empfehlung.</p></div>
-      <div class="card"><h3>AWS</h3><p>EC2 t4g.medium mit Elastic IP: etwa 25 bis 35 € im Monat, Region Frankfurt.</p></div>
-      <div class="card"><h3>Google Cloud</h3><p>e2-medium mit statischer IP: etwa 25 bis 35 € im Monat, Region Frankfurt.</p></div>
-      <div class="card"><h3>Sonstiges</h3><p>Domain etwa 10 bis 15 € im Jahr. Zertifikat und Software kosten nichts.</p></div>
+      <div class="card"><h3>Hetzner Cloud</h3><p>CAX11 oder CX23: etwa 7 bis 8 € im Monat. Hauptweg. Der kleine ARM-Server (CAX11) und der Intel-Server (CX23) laufen nur in Deutschland und Finnland; was gerade frei ist, zeigt die Hetzner-Konsole. Cloud-Server mit AMD-Prozessor gibt es zusätzlich in Ashburn (Virginia), Hillsboro (Oregon) und Singapur. Object Storage nur in Deutschland und Finnland. Für Vereine in der EU bleiben die europäischen Standorte die Empfehlung.</p></div>
+      <div class="card"><h3>AWS</h3><p>EC2 t4g.medium mit Elastic IP: etwa 35 bis 45 € im Monat, Region Frankfurt.</p></div>
+      <div class="card"><h3>Google Cloud</h3><p>e2-medium mit statischer IP: etwa 35 bis 45 € im Monat, Region Frankfurt.</p></div>
+      <div class="card"><h3>Sonstiges</h3><p>Domain etwa 5 bis 16 € im Jahr. Zertifikat und Software kosten nichts.</p></div>
     </div>
   </div>
 </section>
@@ -172,7 +172,7 @@ sudo --preserve-env=CF_SMTP_PASSWORD bash install.sh \
         <table>
           <thead><tr><th scope="col">Server-Version</th><th scope="col">Web-App</th><th scope="col">Verlangt mindestens App</th></tr></thead>
           <tbody>
-            <tr><td>0.7.0 bis 0.8.2</td><td>dieselbe Version, kommt vom eigenen Server</td><td>0.7.0 (neue Anmeldung)</td></tr>
+            <tr><td>ab 0.7.0</td><td>dieselbe Version, kommt vom eigenen Server</td><td>0.7.0 (neue Anmeldung)</td></tr>
             <tr><td>0.1.0 bis 0.6.1</td><td>dieselbe Version, kommt vom eigenen Server</td><td>0.1.0</td></tr>
           </tbody>
         </table>
@@ -207,7 +207,7 @@ sudo --preserve-env=CF_SMTP_PASSWORD bash install.sh \
 <footer>
   <div class="wrap">
     <nav class="foot" id="seiten" aria-label="Alle Seiten">
-      <div><p class="foot-h">Kennenlernen</p><ul><li><a href="../">Übersicht</a></li><li><a href="../#tour">Ansehen</a></li><li><a href="../#funktionen">Funktionen</a></li><li><a href="../#stand">Stand</a></li></ul></div>
+      <div><p class="foot-h">Kennenlernen</p><ul><li><a href="../">Übersicht</a></li><li><a href="../#woche">Ansehen</a></li><li><a href="../#funktionen">Funktionen</a></li><li><a href="../#stand">Stand</a></li></ul></div>
       <div><p class="foot-h">Entscheiden</p><ul><li><a href="../fragen/">Fragen</a></li><li><a href="../umstieg/">Umstieg</a></li><li><a href="../vergleich/">Vergleich</a></li><li><a href="../datenschutz-hilfe/">Datenschutz-Hilfen</a></li></ul></div>
       <div><p class="foot-h">Betreiben</p><ul><li><a href="../#anfangen">Loslegen</a></li><li><a href="../betrieb/" aria-current="page">Betrieb</a></li><li><a href="../anleitung/">Anleitung</a></li><li><a href="../einrichten/">Assistent</a></li><li><a href="../programme/">Programme und Plugins</a></li><li><a href="../versionen/">Versionen</a></li><li><span data-repo="" data-label="Quellcode">Quellcode folgt</span></li></ul></div>
       <div><p class="foot-h">Für Mitglieder</p><ul><li><a href="../join/">Einladungsseite</a></li><li><a href="../konto-loeschen/">Konto löschen</a></li></ul></div>

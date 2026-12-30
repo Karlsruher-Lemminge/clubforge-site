@@ -115,13 +115,19 @@
       <p><strong>Self-deleting messages.</strong> Messages with an expiry are deleted on the server at most one hour after they expire. They remain in the encrypted backups for up to 30 days longer.</p>
     </div>
     <div class="template">
-      <p><strong>Membership system.</strong> The app takes name, year joined, status, email addresses, and sections from [easyVerein / the club’s membership system]. These details cannot be changed in the app; corrections go through the membership system.</p>
+      <p><strong>Membership system.</strong> The app takes name, year joined, status, email addresses, and sections from [easyVerein / the club’s membership system]. [If wanted, also address, phone number, and birthday; at first only the person can see them, and only they can share them.] [Year of birth and gender for checking eligibility in apps; nobody sees them in the app, and an app only learns yes, no, or unknown, and only with the person’s consent.] Name, status, and sections cannot be changed in the app; corrections go through the membership system.</p>
     </div>
     <div class="template">
       <p><strong>Calendar subscription.</strong> Whoever subscribes to their events gets a personal link that their own calendar (for example from Apple, Google, or Microsoft) fetches regularly. A new link can be created in the app at any time; the old one then stops working.</p>
     </div>
     <div class="template">
       <p><strong>The club’s Google Calendar.</strong> Events meant for the whole club or for open groups are copied by the app into the club’s calendars in Google Workspace: title, time, place, a shortened description, and a link. Who said yes, comments, guests, rides, messages, and other details about people are never copied. [If the calendar is public or embedded on the club website, these events are public.]</p>
+    </div>
+    <div class="template">
+      <p><strong>Google groups.</strong> Whoever is in one of the club’s linked Google groups joins the matching group in the app [and gets the matching club role]. For this the server reads the members of those Google groups every hour and stores no names or addresses from them.</p>
+    </div>
+    <div class="template">
+      <p><strong>Calendar on the club’s website.</strong> Upcoming events [of the groups …] are public on our website: title, time, [place,] group, and section, never the names of members or their responses. When someone opens the page, the app’s server receives their IP address; it sets no cookies and analyzes nothing.</p>
     </div>
     <div class="template">
       <p><strong>Integrations.</strong> Tools of the club, such as [hall schedule], read events through an interface and, of members, only the profile details released to all members, and show their own data in the app. They do not see private groups. They are run by [club or contractor].</p>
@@ -134,10 +140,19 @@
       <p><strong>Videos in chats.</strong> The club’s server converts videos, not an outside service. Place, time, and device are removed; the uploaded file is deleted afterwards.</p>
     </div>
     <div class="template">
+      <p><strong>Read receipts</strong> (on by default). Whoever wrote a message sees who has read it, without the time. Each person can turn this off for themselves under “Me” and then no longer sees the receipts of others either.</p>
+    </div>
+    <div class="template">
+      <p><strong>Live location.</strong> Members can choose to show where they are for a limited time in an event, ride, or direct chat, for [purpose, e.g. finding each other on a ride]. Everyone who may read the chat can see it. Only the latest point is stored, no history, and it is deleted when sharing ends. [For minors: who gives consent.]</p>
+    </div>
+    <div class="template">
       <p><strong>Attendance.</strong> The organizers of an event record who was there, for [purpose, e.g. proof of training hours]. They, the club admins, and the person concerned can see it. The entries are deleted 24 months after the event; a number without names remains.</p>
     </div>
     <div class="template">
       <p><strong>Sign-in with Google, Microsoft, or [your own service].</strong> Whoever signs in this way is sent to that provider, and the provider learns of the sign-in. We store its identifier for the account, the address there, and the last use. The link can be removed in the app.</p>
+    </div>
+    <div class="template">
+      <p><strong>Second step at sign-in.</strong> Whoever adds this protection registers a passkey or an authenticator app. We store the passkey’s public key or the app’s encrypted key, the name of the device, the last use, and check values of the backup codes. Face and fingerprint stay on the device.</p>
     </div>
     <div class="template">
       <p><strong>Plugins.</strong> [Name of the plugin] processes [data] for [purpose], run by [club or contractor]. It reads what the club has allowed: [for example events, the member list with the profile details visible to everyone]. [For further personal data, the app asks each person; that consent can be withdrawn under Me › Plugins.] Whatever a plugin may read, it can also pass on to [recipient].</p>
@@ -162,7 +177,7 @@
           <tr><th scope="row">Controller</th><td>[club name, address, board members authorized to represent the club]; data protection officer: [if you have one]</td></tr>
           <tr><th scope="row">Purposes</th><td>Organizing practice and club life: events and responses, groups, messages, rides, polls, news, member directory, notifications; security and accountability of operations</td></tr>
           <tr><th scope="row">People concerned</th><td>Members, former members (until anonymization), guests registered by members (name and note only)</td></tr>
-          <tr><th scope="row">Categories of data</th><td>Master data from the membership system (name, email addresses, status, year joined, sections); optional profile details; events, responses, rides; messages, polls, news, attachments; settings; device and push addresses; sessions and sign-in methods; problem reports; [attendance]; log of admin and moderation</td></tr>
+          <tr><th scope="row">Categories of data</th><td>Master data from the membership system (name, email addresses, status, year joined, sections); optional profile details; events, responses, rides; messages, polls, news, attachments; settings; device and push addresses; sessions and sign-in methods; problem reports; [attendance]; [live location]; log of admin and moderation</td></tr>
           <tr><th scope="row">Legal bases</th><td>Art. 6 (1) (b) (membership), (a) (optional profile details, push), (f) (security, log) GDPR</td></tr>
           <tr><th scope="row">Recipients</th><td>Hosting provider [name] (processor); email provider [name]; [storage provider for attachments and backup copies]; push services of Apple, Google, Mozilla (device address and short text); [Google, Microsoft, or another sign-in service, if turned on]; [Google Workspace, if you use Google Calendar]; [operator of integrations and plugins]; [providers of AI assistants that members connect]</td></tr>
           <tr><th scope="row">Third countries</th><td>[server location, e.g. Germany]. [For US providers: the transfer basis, e.g. standard contractual clauses.] Platform push services: [check and fill in]</td></tr>
@@ -194,6 +209,8 @@
           <tr><td>Admin log</td><td>2 years</td></tr>
           <tr><td>Event log (basis for notifications and integrations)</td><td>13 months, once it has been processed</td></tr>
           <tr><td>Deletion requests</td><td>2 years after they are done (as a record)</td></tr>
+          <tr><td>Live location (only with the module turned on)</td><td>only the latest point; gone at once with “Stop”, otherwise about a minute after it ends. Not in backups</td></tr>
+          <tr><td>Second step at sign-in</td><td>until the person removes it, a club admin resets it, or the person is anonymized</td></tr>
           <tr><td>Sign-in links and codes</td><td>valid for 15 minutes, deleted one day after they expire</td></tr>
           <tr><td>Linked sign-in accounts (e.g. Google)</td><td>until the person removes the link or is anonymized</td></tr>
           <tr><td>Problem reports</td><td>90 days</td></tr>
@@ -218,7 +235,7 @@
 <footer>
   <div class="wrap">
     <nav class="foot" id="seiten" aria-label="All pages">
-      <div><p class="foot-h">Discover</p><ul><li><a href="../">Overview</a></li><li><a href="../#tour">See it</a></li><li><a href="../#funktionen">Features</a></li><li><a href="../#stand">Status</a></li></ul></div>
+      <div><p class="foot-h">Discover</p><ul><li><a href="../">Overview</a></li><li><a href="../#woche">See it</a></li><li><a href="../#funktionen">Features</a></li><li><a href="../#stand">Status</a></li></ul></div>
       <div><p class="foot-h">Decide</p><ul><li><a href="../fragen/">Questions</a></li><li><a href="../umstieg/">Switching</a></li><li><a href="../vergleich/">Comparison</a></li><li><a href="../datenschutz-hilfe/" aria-current="page">Privacy helpers</a></li></ul></div>
       <div><p class="foot-h">Run it</p><ul><li><a href="../#anfangen">Get started</a></li><li><a href="../betrieb/">Operations</a></li><li><a href="../anleitung/">Installation guide</a></li><li><a href="../einrichten/">Setup assistant</a></li><li><a href="../programme/">Programs and plugins</a></li><li><a href="../versionen/">Versions</a></li><li><span data-repo="" data-label="Source code">Source code follows</span></li></ul></div>
       <div><p class="foot-h">For members</p><ul><li><a href="../join/">Invitation page</a></li><li><a href="../konto-loeschen/">Delete account</a></li></ul></div>

@@ -14,7 +14,7 @@
     textTofu: 'without \' " $ \\ ` (OpenTofu template)',
     s3Tofu: 'letters, digits, . _ - (OpenTofu template)',
     httpsOnly: 'https:// only (OpenTofu template)',
-    version: 'form x.y.z, e.g. 0.8.2',
+    version: 'form x.y.z, e.g. 0.9.1',
     logo: 'https address ending in .svg, .png, .webp or .jpg',
     color: 'color of the form #rrggbb',
     both: 'first and last name belong together',
@@ -45,7 +45,7 @@
     textTofu: 'ohne \' " $ \\ ` (OpenTofu-Vorlage)',
     s3Tofu: 'Buchstaben, Ziffern, . _ - (OpenTofu-Vorlage)',
     httpsOnly: 'nur https:// (OpenTofu-Vorlage)',
-    version: 'Form x.y.z, z. B. 0.8.2',
+    version: 'Form x.y.z, z. B. 0.9.1',
     logo: 'https-Adresse auf .svg, .png, .webp oder .jpg',
     color: 'Farbe der Form #rrggbb',
     both: 'Vor- und Nachname gehören zusammen',
@@ -355,6 +355,7 @@
       var data = JSON.parse(localStorage.getItem(KEY) || 'null');
       if (!data) return;
       if (!data.v) delete data.version;  // Stand vor 0.8.1: womöglich nur die damalige Vorgabe
+      if (data.server_type === 'cx22') data.server_type = 'cx23';  // Nachfolger, CX22 ist seit 2026 nicht mehr bestellbar
       Object.keys(data).forEach(function (k) {
         if (k === 'route') { var r = form.querySelector('input[name="route"][value="' + data[k] + '"]'); if (r) r.checked = true; }
         else if ($(k) && $(k).type === 'checkbox') $(k).checked = !!data[k];
