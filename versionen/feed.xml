@@ -8,6 +8,17 @@
   <updated>2026-12-31T12:00:00Z</updated>
   <author><name>clubforge</name></author>
   <entry>
+    <title>clubforge 0.9.4</title>
+    <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.9.4</id>
+    <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.9.4"/>
+    <updated>2026-12-31T12:00:00Z</updated>
+    <content type="html">&lt;ul&gt;
+&lt;li&gt;Neben deiner letzten Nachricht stehen ein Doppelhaken und die Namen derer, die sie gelesen haben.&lt;/li&gt;
+&lt;li&gt;„Mein Profil“ zeigt neben jeder Angabe, wer sie sieht: nur du, deine Gruppen oder alle Mitglieder.&lt;/li&gt;
+&lt;li&gt;Von deinem Profil kommst du direkt zur Mitgliederverwaltung, wenn der Verein den Weg dorthin hinterlegt hat.&lt;/li&gt;
+&lt;/ul&gt;</content>
+  </entry>
+  <entry>
     <title>clubforge 0.9.3</title>
     <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.9.3</id>
     <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.9.3"/>
