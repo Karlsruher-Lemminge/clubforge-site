@@ -66,7 +66,7 @@ sudo --preserve-env=CF_SMTP_PASSWORD bash install.sh \
   --app app.your-club.example \
   --sync sync.your-club.example \
   --email board@your-club.example \
-  --club "Your Club" --version <span data-version-nr>0.9.2</span> \
+  --club "Your Club" --version <span data-version-nr>0.9.3</span> \
   --logo https://your-club.example/logo-white.svg \
   --primary '#117733' --dark '#0a2a14' \
   --smtp-host smtp.example.org --smtp-user noreply@your-club.example \
@@ -168,20 +168,11 @@ sudo --preserve-env=CF_SMTP_PASSWORD bash install.sh \
       <p class="lead">Each club updates its server on its own schedule, and the app is one app for everyone. Fixed rules keep that working together.</p>
     </div>
     <div class="prose">
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th scope="col">Server version</th><th scope="col">Web app</th><th scope="col">Requires at least app</th></tr></thead>
-          <tbody>
-            <tr><td>0.7.0 and later</td><td>the same version, served by your own server</td><td>0.7.0 (new sign-in)</td></tr>
-            <tr><td>0.1.0 to 0.6.1</td><td>the same version, served by your own server</td><td>0.1.0</td></tr>
-          </tbody>
-        </table>
-      </div>
       <ul>
         <li><strong>The web app</strong> is served by the server itself. It always has that version, so it always matches.</li>
         <li><strong>The store apps</strong> (once they exist) support, from version 1.0, servers of their own major version and the previous one: app 2.x talks to servers 1.x and 2.x.</li>
         <li><strong>Minimum version:</strong> each server names the oldest app it still works with. If an app is older, it shows “Please update the app” instead of working incorrectly. The minimum rises only when it really has to, not with every update.</li>
-        <li><strong>Before 1.0</strong>, things can still change between minor versions (0.1 → 0.2). Notes are with each version under <a href="../versionen/">Versions</a> and in the update guide.</li>
+        <li><strong>Until version 1.0</strong>, clubforge is in its pilot phase and things can still change. Notes are with each version under <a href="../versionen/">Versions</a> and in the update guide.</li>
       </ul>
     </div>
   </div>

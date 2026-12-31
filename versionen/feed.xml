@@ -1,82 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
   <title>clubforge: neue Versionen</title>
-  <subtitle>Neue Funktionen, Änderungen und Fehlerbehebungen der Vereins-App clubforge</subtitle>
+  <subtitle>Das Wichtigste aus jeder Version der Vereins-App clubforge</subtitle>
   <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/feed.xml</id>
   <link rel="self" type="application/atom+xml" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/"/>
   <updated>2026-12-31T12:00:00Z</updated>
   <author><name>clubforge</name></author>
   <entry>
+    <title>clubforge 0.9.3</title>
+    <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.9.3</id>
+    <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.9.3"/>
+    <updated>2026-12-31T12:00:00Z</updated>
+    <content type="html">&lt;ul&gt;
+&lt;li&gt;„Heute“ zeigt mit „Aus dem Verein“, was sich in deinen Gruppen tut, und fragt auch bei Terminen für den ganzen Verein nach deiner Antwort.&lt;/li&gt;
+&lt;li&gt;Im Kanal einer Gruppe stehen Neuigkeit und nächster Termin klar getrennt vom Chat.&lt;/li&gt;
+&lt;li&gt;„Verein“ ist kürzer: erst deine Gruppen, dann alle anderen, Kontakt und Infos am Ende.&lt;/li&gt;
+&lt;/ul&gt;</content>
+  </entry>
+  <entry>
     <title>clubforge 0.9.2</title>
     <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.9.2</id>
     <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.9.2"/>
     <updated>2026-12-31T12:00:00Z</updated>
-    <content type="html">&lt;h2&gt;Neu&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Mitglieder verwalten:&lt;/strong&gt; Die Liste ist ruhiger. Ein Schild steht nur noch bei Abweichungen wie „gesperrt“, und dass Personen bis zur ersten Anmeldung unsichtbar sind, steht einmal darüber statt in jeder Zeile.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Eigene Rollen:&lt;/strong&gt; Die Karte unter „Ich“ zeigt deine Vereinsrollen und ob du Vereins-Admin bist. Ein Tipp erklärt die Rolle.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Neue Version:&lt;/strong&gt; Statt des grauen Streifens gibt es eine Karte mit „Aktualisieren“, „Später“ und „Was ist neu“, am Rechner in der Seitenleiste. Beim Öffnen und nach längerer Pause aktualisiert sich die Web-App selbst, ohne Eingaben zu verlieren. Installierte Apps melden sich, sobald der Verein eine neue Version einträgt.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Versionen:&lt;/strong&gt; „Über die App“ zeigt, ob die App aktuell ist, und alle Plugins mit Version. Unter Verwaltung › System stehen Server, Apps und Plugins mit verfügbaren Updates zusammen.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Google Drive (Modul, standardmäßig aus):&lt;/strong&gt; Pläne aus Plugins liegen als PDF in einem Ordner des Vereins und bleiben dort aktuell. Den Ordner wählt ein Vereins-Admin und sieht vorher, wer ihn öffnen kann. Einrichtung: Google Drive.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Dateien einer Gruppe:&lt;/strong&gt; Ein Vereins-Admin kann einer Gruppe einen Ordner im Drive zuordnen. Sie sieht ihn im Reiter „Dateien“, sucht darin und fügt Dateien im Chat und in Terminen als Link ein, zum Lesen auch ohne Google-Konto.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Links zu Google Drive und Google Meet&lt;/strong&gt; stehen in Chats, Neuigkeiten und Beschreibungen als Karte mit der Art der Datei. Dafür braucht es kein verbundenes Konto.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Plugins:&lt;/strong&gt; Mit dem Recht &lt;code&gt;documents:write&lt;/code&gt; übergibt ein Plugin einen Plan als Daten und bekommt ein PDF, auch ohne Google.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Plugins betreuen:&lt;/strong&gt; Vereins-Admins geben Vereinsrollen oder einzelnen Personen das Recht, ein Plugin oder alle zu betreuen: aktualisieren, abschalten, einstellen und mit dem Recht für alle auch neue hochladen. Was mehr darf als bisher, gibt weiter ein Vereins-Admin frei und bekommt dazu eine Benachrichtigung. Hat ein Vereins-Admin ein Plugin abgeschaltet, schaltet nur ein Vereins-Admin es wieder ein. Betreuer brauchen einen zweiten Schritt beim Anmelden.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Feiertage und Wochenenden:&lt;/strong&gt; Feiertage sind im Kalender getönt und tragen ihren Namen, Wochenenden haben einen ruhigeren Grund.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Google Meet:&lt;/strong&gt; Wer für einen Termin verantwortlich ist, wird im Treffen automatisch Co-Host, auch bei schon angelegten Treffen.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Einzelner Termin einer Serie:&lt;/strong&gt; Unter „Nur diesen Termin“ lassen sich jetzt auch Ort, Verantwortliche, Plätze und Beschreibung ändern, etwa für eine Vertretung. Jede Zeile zeigt, ob sie der Serie folgt; „Wieder wie in der Serie“ nimmt die Änderung zurück.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Ganztägige Termine:&lt;/strong&gt; „Ganztägig“ steht beim Anlegen und Bearbeiten unter dem Tag, auch über mehrere Tage.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Serie beenden oder löschen:&lt;/strong&gt; Unter „Bearbeiten“ einer Serie, nach Rückfrage. Beendet fallen spätere Termine weg; wo schon jemand zugesagt hat, werden sie abgesagt.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Kalender-Abo beenden:&lt;/strong&gt; Der persönliche Link lässt sich abschalten, bisher ging nur ein neuer. Das Abo hat jetzt eine eigene Seite unter Ich › Einstellungen.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Archivierte Orte zurückholen:&lt;/strong&gt; In der Verwaltung unter Orte.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Für andere antworten:&lt;/strong&gt; Verantwortliche tragen am Termin unter „Wer kommt“ Zu- und Absagen für andere ein, auch nach der Anmeldefrist. Die Person bekommt Bescheid, die Liste nennt, wer eingetragen hat.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Themen umbenennen:&lt;/strong&gt; In den Details des Themas, für Admins und wer es angelegt hat.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Wartung ändern:&lt;/strong&gt; Zeiten und Text eines angekündigten Fensters lassen sich ändern, auch während es läuft.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Neuigkeiten löschen:&lt;/strong&gt; Vereins-Admins löschen auch Beiträge anderer; das steht im Protokoll.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Hinweis, wenn Push aus ist:&lt;/strong&gt; Die Benachrichtigungen und die Erinnerung am Termin sagen, wenn auf diesem Gerät kein Push ankommt.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Vertretung:&lt;/strong&gt; Wer nur für einen Termin einer Serie verantwortlich ist, kann ihn in der App bearbeiten und absagen.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;Geändert&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Termin bearbeiten auf einer Seite:&lt;/strong&gt; Ort, Gruppen, Verantwortliche, Gäste und alles Übrige stehen bei einmaligen Terminen direkt unter Titel und Zeit. „Weitere Angaben“ mit eigenem „Speichern“ entfällt, „Absagen“ klappt bei Bedarf auf.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;„Ich“ aufgeräumt:&lt;/strong&gt; Die eigenen Gruppen sind eine Zeile statt vieler Marken. Apps, Seiten und Links des Vereins stehen zusammen unter „Dein Verein“, Verein wechseln, Abmelden und Entfernen unter „Auf diesem Gerät“ am Ende.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Deine Gruppen unter „Verein“&lt;/strong&gt; sind sortiert wie auf der Gruppenseite, die Reihenfolge lässt sich dort umstellen.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Rückfrage bei ungespeicherten Eingaben:&lt;/strong&gt; Auch Profil, Löschanfrage, eigene Programme, Blätter für Gäste und Fahrten und die Seiten der Verwaltung fragen nach, bevor sie Getipptes verwerfen. Eine Vorlage fragt, bevor sie ein ausgefülltes Formular ersetzt.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Rückfrage in der Verwaltung:&lt;/strong&gt; Vereins-Admin ernennen oder entziehen, App sperren sowie Marke, Begriffe und Datenschutztext zurücksetzen.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Ein Formular für neue Themen:&lt;/strong&gt; Aus der Gruppe und aus den Chats öffnet sich dasselbe, mit „Nur Admins schreiben“.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Verwaltung › Apps:&lt;/strong&gt; Ein „Speichern“ am Ende für Angaben, Freigabe und Rollen statt je eines pro Abschnitt.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Anmeldewege prüfen:&lt;/strong&gt; „Prüfen“ geht erst nach dem Speichern, denn es prüft den gespeicherten Stand.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Gäste als Zähler:&lt;/strong&gt; Statt „Wie sonst“, „Erlaubt“ und einer Auswahl aus 1, 2, 3 und 5 stellst du 0 bis 10 Gäste pro Zusage ein. Beim Anlegen stehen „Verantwortlich“ und „Gäste“ jetzt oben statt unter „Mehr“.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Übliche Zeiten beim Anlegen:&lt;/strong&gt; Die Vorschläge haben eine Überschrift und zeigen Beginn und Ende („19:30–20:30“) statt Beginn und Dauer.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Sitzung im Browser:&lt;/strong&gt; Das alte Cookie &lt;code&gt;cf_session&lt;/code&gt; aus 0.7 gilt nicht mehr. Neu anmelden muss sich nur, wer die Web-App seit dem Update auf 0.8 oder neuer nicht geöffnet hat; nach 30 Tagen ohne Nutzung wäre die Sitzung ohnehin abgelaufen. Wer direkt von 0.7 aktualisiert, meldet im Browser alle ab: vorher dort alles senden lassen. Die Apps betrifft das nicht.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Datenschutzseite:&lt;/strong&gt; Sie nennt jetzt den zweiten Schritt beim Anmelden und Google Meet, dazu Anwesenheit, Google-Kalender und Google Drive, wenn sie eingeschaltet sind.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;Behoben&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Meine Daten herunterladen:&lt;/strong&gt; Es fehlten der eigene Lesestand, Videotreffen mit dir als Co-Host, Termine, für die du verantwortlich oder zu denen du eingeladen bist, Beitrittsanfragen, eigene Rechte in Gruppen, bestätigte Verhaltensregeln, Verwarnungen und Sperren, angelegte Orte und Umfrageoptionen, vorgemerkte späte Absagen und das Kalender-Abo (ohne den Link).&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Datenschutzseite:&lt;/strong&gt; Sie sagte, Push-Dienste bekämen einen Kurztext. Tatsächlich ist der Inhalt für sie verschlüsselt.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Karten:&lt;/strong&gt; &lt;code&gt;CF_MAPS_ASSETS&lt;/code&gt; aus der &lt;code&gt;.env&lt;/code&gt; kommt jetzt bei der API an.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Eigene Schlüssel beenden:&lt;/strong&gt; Schaltet der Verein „Zugriff für Programme“ aus, bleibt der Punkt unter „Ich“ für alle, die noch Schlüssel oder verbundene Assistenten haben. Ansehen und beenden geht weiter, anlegen nicht.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Integrationen:&lt;/strong&gt; Der Hinweis beim Geheimnis für Webhooks und der Verweis auf eine leere Doku-Seite sind berichtigt.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Plugins:&lt;/strong&gt; Interne Adressen für Dienst und Updates (&lt;code&gt;.local&lt;/code&gt;, private IP) meldet schon das Hochladen statt erst die Freigabe. Bei &lt;code&gt;decline_closed&lt;/code&gt; erfährt die Seite die Frist (&lt;code&gt;details.days&lt;/code&gt;).&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Gäste bei einmaligen Terminen:&lt;/strong&gt; Eine Änderung unter „Weitere Angaben“ blieb ohne Wirkung, wenn sie vorher schon am Termin selbst eingestellt waren.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Ganztägige Termine&lt;/strong&gt; wurden beim Bearbeiten in der App zu Terminen mit Uhrzeit.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Vereinsort im Termin:&lt;/strong&gt; Wer einen anderen Vereinsort wählte, behielt den Namen des ersten im Textfeld.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Chat:&lt;/strong&gt; Wer beim Schreiben eine frühere Nachricht bearbeitete, verlor den angefangenen Text.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Einführung:&lt;/strong&gt; Der geänderte Name ging verloren, wenn der Verein Verhaltensregeln hat.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Anmeldewege:&lt;/strong&gt; Ein abgelehntes Speichern leerte das Client-Geheimnis.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Karte am Termin:&lt;/strong&gt; Hat ein einzelner Termin einer Serie einen anderen Ort, zeigt die Karte nicht mehr den Ort der Serie.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Termin bearbeiten bei Störungen:&lt;/strong&gt; Kommt beim Speichern nur ein Teil an, steht das jetzt da. Die Eingaben bleiben, „Speichern“ holt den Rest nach.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Mitgliederliste:&lt;/strong&gt; Rollen stehen unter dem Namen. Mit mehreren Rollen brach er vorher mitten im Wort um, und die Rollen liefen aus der Karte.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Ältere Termine im Kalender:&lt;/strong&gt; Trägt jemand vergangene Termine nach, reicht der Kalender nach der nächsten Pause von selbst so weit zurück. Bisher brauchte es einen Neustart der App.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Handy-App ohne Netz:&lt;/strong&gt; Brach das Netz weg, ohne dass das Handy es merkte (WLAN ohne Internet, Funkloch), stand minutenlang kein „Offline“ da, und Zusagen und neue Termine blieben danach liegen. Jetzt erscheint der Hinweis nach gut einer Minute, und die App holt alles von selbst nach.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Neuer Termin:&lt;/strong&gt; Beendet das Handy die App im Hintergrund, sind die Eingaben beim nächsten Öffnen wieder da. „Neu beginnen“ oder „Verwerfen“ löscht sie, nach sieben Tagen verfallen sie.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Android, Chat:&lt;/strong&gt; Bei offener Tastatur wirkt schon der erste Tipp auf eine Nachricht.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Android, Zurück-Taste:&lt;/strong&gt; Wer die App über einen Link oder eine Mitteilung öffnete, landete mit der Zurück-Taste außerhalb der App. Jetzt geht es auf die übergeordnete Seite, wie mit dem Pfeil oben.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Android, Textfelder:&lt;/strong&gt; Nach dem Antippen klebte der Text am linken Rand des Feldes.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Android quer:&lt;/strong&gt; Beim Tippen verdeckte ein Eingabefeld des Systems die ganze Seite, bei der Suche auch die Treffer.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Protokoll auf Englisch:&lt;/strong&gt; Die Uhrzeit brach mitten in „AM“ um.&lt;/li&gt;
+    <content type="html">&lt;ul&gt;
+&lt;li&gt;Termine bearbeitest du auf einer Seite, und bei einer Serie lässt sich auch nur ein einzelner Termin ändern.&lt;/li&gt;
+&lt;li&gt;Feiertage und Wochenenden sind im Kalender hervorgehoben.&lt;/li&gt;
+&lt;li&gt;Bricht das Netz unbemerkt weg, sagt die Handy-App das und holt danach alles von selbst nach.&lt;/li&gt;
 &lt;/ul&gt;</content>
   </entry>
   <entry>
@@ -84,19 +34,10 @@
     <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.9.1</id>
     <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.9.1"/>
     <updated>2026-12-29T12:00:00Z</updated>
-    <content type="html">&lt;h2&gt;Geändert&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Schnellere Suche:&lt;/strong&gt; Die Suche auf dem Server braucht bei 100.000 Nachrichten nur noch rund ein Drittel der Zeit, auch mit Filter nach Gruppe.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Suche findet Wortteile auch auf dem Server:&lt;/strong&gt; „Training“ findet „Schwimmtraining“ jetzt auch in älteren Inhalten, die nicht auf dem Gerät liegen. Solche Treffer stehen hinter denen, die mit dem Wort beginnen.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Suche erklärt ihre Treffer:&lt;/strong&gt; Kommt das Suchwort selbst nicht vor, steht „Synonym“ oder „ähnlich geschrieben“ daran, und das gefundene Wort ist markiert.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;„Beste zuerst“&lt;/strong&gt; ordnet Treffer vom Gerät und vom Server gleich: Wortanfang vor Synonym vor Wortteil, Titel vor Text, dann das zeitlich Nächste.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Filter beim Tippen:&lt;/strong&gt; „von: Name“, „in: Gruppe“, „seit: 1.10.“ gehen auch mit Doppelpunkt und mit einem Suchwort dahinter; das Filterblatt nennt die Möglichkeiten.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Synonyme:&lt;/strong&gt; In der Verwaltung sind es jetzt Gruppen von Wörtern zum Antippen statt eines Textfelds, und sie gelten auch ohne Verbindung.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;Behoben&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Kalender, „Meine“:&lt;/strong&gt; Zeigt Termine, für die du verantwortlich bist, jetzt auch dann, wenn sie älter sind und die App sie erst beim Zurückblättern lädt.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Anmeldung auf Android:&lt;/strong&gt; „Weiter“, „Link senden“ und „Anmelden“ bleiben bei offener Tastatur sichtbar, wie schon auf dem iPhone.&lt;/li&gt;
+    <content type="html">&lt;ul&gt;
+&lt;li&gt;Die Suche ist schneller und findet auch Wortteile: „Training“ findet „Schwimmtraining“.&lt;/li&gt;
+&lt;li&gt;Treffer sagen, warum sie passen, etwa „Synonym“ oder „ähnlich geschrieben“.&lt;/li&gt;
+&lt;li&gt;Auf Android bleiben die Knöpfe der Anmeldung bei offener Tastatur sichtbar.&lt;/li&gt;
 &lt;/ul&gt;</content>
   </entry>
   <entry>
@@ -104,255 +45,10 @@
     <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.9.0</id>
     <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.9.0"/>
     <updated>2026-12-28T12:00:00Z</updated>
-    <content type="html">&lt;p&gt;Die Versionen 0.8.13 bis 0.8.19 waren Zwischenstände ohne eigenes Release. Ihre Änderungen sind in 0.9.0 enthalten und stehen in den Abschnitten darunter.&lt;/p&gt;
-&lt;h2&gt;Neu&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Zweiter Schritt beim Anmelden:&lt;/strong&gt; Zusätzlich zu Mail-Link oder Google lässt sich das Konto mit einem Passkey (Gesicht, Finger oder PIN) oder einer Authenticator-App schützen, dazu gibt es zehn Ersatzcodes. Für Vereins-Admins ist er ab jetzt Pflicht, mit sieben Tagen Zeit zum Einrichten; für andere Vereinsrollen oder alle legt es der Verein unter Verwaltung › Anmeldung fest. Bei verlorenem Gerät setzt ein anderer Vereins-Admin ihn zurück, notfalls ein Befehl auf dem Server.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Apps im Chat teilen:&lt;/strong&gt; Jede App des Vereins hat oben rechts „Teilen“. Der Link liegt dann als Entwurf im Chat ihrer Gruppe oder in einem anderen, du ergänzt ihn und sendest selbst. In der Nachricht steht eine Karte mit Namen und Symbol statt der Adresse, auch wenn jemand die Adresse nur einfügt. Wer die App nicht nutzen darf, sieht nur „Für dich nicht freigegeben“.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Links auf den eigenen Verein:&lt;/strong&gt; Termine, Neuigkeiten, Gruppen und Apps öffnen in der App und nicht mehr in einem neuen Fenster.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Startberechtigung in Apps:&lt;/strong&gt; Eine App kann prüfen, ob jemand eine Bedingung zu Alter oder Geschlecht erfüllt, zum Beispiel für die Frauen- oder Mastersliga. Sie erfährt nur Ja, Nein oder Unbekannt, und nur von Personen, die zustimmen. Dafür übernimmt die Mitgliederquelle auf Wunsch Jahrgang und Geschlecht (Standard aus); sehen kann sie in clubforge niemand.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Geburtstage aus der Mitgliederverwaltung:&lt;/strong&gt; Der Verein kann sie aus easyVerein oder der CSV ins Profil übernehmen (Standard aus). Zuerst sieht jede Person nur ihren eigenen und gibt ihn selbst frei, das Jahr auf Wunsch.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Rollen aus Google-Gruppen:&lt;/strong&gt; Eine Google-Gruppe kann jetzt auch Vereinsrollen vergeben und zu mehreren Gruppen führen. Verwaltung › Mitglieder › Google-Gruppen zeigt alle Google-Gruppen eures Workspace mit Pfeil zu ihren Zielen; Antippen öffnet die Auswahl.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Plugins:&lt;/strong&gt; Mit &lt;code&gt;ui.share&lt;/code&gt; schlägt ein Plugin einen Text zum Teilen vor. Senden kann nur die Person selbst.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;Geändert&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Seite eines Termins:&lt;/strong&gt; Sie ist deutlich ruhiger. Die Beschreibung steht oben, darunter bleiben vier Zeilen für Ort, Teilnehmende, Chat und Erinnerung. Mitfahrten erscheinen, sobald es eine gibt; vorher genügt der Link „Mitfahrt anbieten“. Bearbeiten, Anhängen und der Änderungsverlauf liegen im Menü „…“.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Gruppen beim Anlegen eines Termins:&lt;/strong&gt; Wer in mehr als zehn Gruppen ist, sieht die gewählten und zuletzt verwendeten; alle übrigen stehen in einer Liste mit Suche.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Einführung:&lt;/strong&gt; Der Schritt mit den Gruppen zeigt auch, wo du schon dabei bist. Dort kannst du auch gleich wieder austreten.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Kalender, „Meine“:&lt;/strong&gt; Zeigt jetzt auch Termine, für die du verantwortlich bist, auch ohne eigene Zusage.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Suche:&lt;/strong&gt; Die Treffer stehen weiter oben. Jede Art kommt nur noch einmal vor, Älteres reiht sich ein, sobald es da ist, und Wörter, die mit dem Suchwort beginnen, stehen vorn: „to“ findet zuerst Tom. Am Handy liegen Zeitraum, Gruppe, Person und Reihenfolge hinter einem Filterknopf, am Rechner ist die Trefferliste breiter und die Vorschau steht rechts, auch am Tablet im Querformat.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Suche ohne Suchwort:&lt;/strong&gt; Filter allein genügen, zum Beispiel alles von einer Person oder aus der letzten Woche. Die leere Suche zeigt Beispiele dafür. Findet sie nichts, schlägt sie ähnliche Wörter vor.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Schnellsuche:&lt;/strong&gt; Personen erscheinen mit Bild, Gruppen mit ihrem Symbol.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Mails:&lt;/strong&gt; Sie tragen Logo und Farben des Vereins und sind auch im dunklen Modus gut lesbar. Der Betreff sagt schon das Wichtigste, zum Beispiel „Fällt aus: Lauftreff, Do 7. Januar“ oder „482 913 ist dein Code“. Ändert sich ein Termin, stehen alte und neue Zeit nebeneinander.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Übersicht per Mail:&lt;/strong&gt; Sie kommt je Person zu einer festen Minute zwischen 7 und 8 Uhr statt für alle um Punkt 7.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;Behoben&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Suche:&lt;/strong&gt; Direkt nach dem Öffnen stand dort „Keine Verbindung“, obwohl die App nur noch verband.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Rote Hinweise:&lt;/strong&gt; Eine abgelehnte Aktion blieb auf jeder Seite stehen, bis man sie schloss. Jetzt verschwindet der Hinweis beim Weitergehen.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Mac-App:&lt;/strong&gt; Das Menü „Hilfe“ war leer und öffnet jetzt die Anleitung. Kurze Wörter wie „Gerät“ trennt sie nicht mehr.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Wochenansicht:&lt;/strong&gt; In den Titeln fehlten am Rechner teilweise die Wortabstände.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Entfernen und Austreten:&lt;/strong&gt; Neben der Rückfrage steht jetzt auch „Abbrechen“, zum Beispiel beim Profilbild, bei Anhängen und beim Austreten aus einer Gruppe.&lt;/li&gt;
-&lt;/ul&gt;</content>
-  </entry>
-  <entry>
-    <title>clubforge 0.8.19</title>
-    <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.8.19</id>
-    <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.8.19"/>
-    <updated>2026-12-28T12:00:00Z</updated>
-    <content type="html">&lt;h2&gt;Neu&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Plugins für eine einzelne Gruppe:&lt;/strong&gt; Ein Plugin kann jetzt genau einer Gruppe gehören, auch einer privaten. Ein Vereins-Admin wählt sie, und nur ihre Mitglieder sehen es.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Beispiel-Plugin „Helferplan“:&lt;/strong&gt; Eine Gruppe plant die Veranstaltungen des Jahres, auch wenn Tag oder Uhrzeit noch offen sind, und trägt sich als Hauptverantwortliche, Helfer oder Lehrlinge ein. Zu jeder Veranstaltung mit festem Tag führt clubforge einen Termin in der Gruppe; Eintragung und Zusage sind dasselbe. Fehlt noch jemand, erinnert clubforge sechs und zwei Wochen vorher.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Google-Gruppen:&lt;/strong&gt; Wer in einer Google-Gruppe eures Workspace ist, kommt automatisch in die zugeordnete Gruppe der App, auch in eine private, und verlässt sie wieder, wenn die Mitgliedschaft in Google endet. Von Hand Aufgenommene bleiben. Einrichten unter Verwaltung › Mitglieder › Google-Gruppen (Standard aus).&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;Behoben&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Mitgliederverwaltung:&lt;/strong&gt; Unverändertes Speichern der Feldauswahl schaltet den täglichen Abgleich nicht mehr ab.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;App für iPhone und Android:&lt;/strong&gt; Bei der Suche in der Verwaltung und bei „Mitglied hinzufügen“ rückt das Feld jetzt nach oben, die Treffer sind zu sehen. Ein Tipp auf einen Tag im Kalender springt zu dessen Terminen.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Vorlagen für Plugins:&lt;/strong&gt; Startknöpfe erscheinen erst, wenn die Seite bereit ist; ein früher Tipp ging sonst verloren.&lt;/li&gt;
-&lt;/ul&gt;</content>
-  </entry>
-  <entry>
-    <title>clubforge 0.8.18</title>
-    <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.8.18</id>
-    <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.8.18"/>
-    <updated>2026-12-28T12:00:00Z</updated>
-    <content type="html">&lt;h2&gt;Neu&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Zeichen in den Listen:&lt;/strong&gt; In Chats und Gruppen zeigt ein kleines Zeichen am Bild, was es ist: eine Person für Direktnachrichten, ein Schloss für private Gruppen, eine Raute am Bild der Gruppe für Themen. Direktnachrichten mit mehreren zeigen zwei Gesichter. Hinter dem Namen steht, was gerade gilt: stumm, nur Admins schreiben, Nachrichten löschen sich.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Telefonnummern übernehmen:&lt;/strong&gt; Auf Wunsch kommen neben den Anschriften auch Telefonnummern aus easyVerein oder der CSV ins Profil (Standard aus). Zuerst sieht jede Person nur ihre eigene Nummer und gibt sie selbst frei.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;Sicherheit&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Mitgliederverwaltung anbinden:&lt;/strong&gt; Nennt ein Eintrag der Mitgliederverwaltung die Adresse eines Vereins-Admins, der dort noch nicht verknüpft ist, ging dessen Konto bisher von selbst auf diesen Eintrag über. Jetzt fragt die Verwaltung nach, und ein Admin bestätigt, dass es dieselbe Person ist oder jemand anderes. Dasselbe gilt, wenn der Name nicht passt oder mehrere Einträge dieselbe Adresse nennen. Vereine, deren Admins schon verknüpft sind, waren nicht betroffen.&lt;/li&gt;
-&lt;li&gt;Viele gleichzeitige Uploads oder Videos einer Person halten andere nicht mehr auf.&lt;/li&gt;
-&lt;li&gt;Termine lassen sich nicht mehr im schnellen Wechsel absagen und zurücknehmen; überholte Mitteilungen dazu gehen nicht mehr hinaus. Dasselbe gilt für Mitfahrten, Beitritte zu Gruppen und Löschanfragen.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Website-Kalender:&lt;/strong&gt; Einwahldaten im Feld „Ort“ und Termine archivierter Gruppen erscheinen dort nicht.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Melden zu zweit:&lt;/strong&gt; In einer Direktnachricht zu zweit lässt sich nicht mehr aus den Daten ablesen, dass gemeldet wurde.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Teilen auf gemeinsam genutzten Geräten:&lt;/strong&gt; Meldet sich eine andere Person an, ist zuvor Geteiltes gelöscht.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Live-Standort:&lt;/strong&gt; Wer sein App-Konto löscht, ist sofort nicht mehr zu sehen.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;Behoben&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Verbindung bricht beim Start ab:&lt;/strong&gt; Die App meldet dich danach nicht mehr ab, und noch nicht gesendete Änderungen bleiben erhalten.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Gruppenkanal auf dem iPhone:&lt;/strong&gt; Beim Schreiben machen Neuigkeiten und nächster Termin Platz, die Nachrichten bleiben zu sehen.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Chatliste:&lt;/strong&gt; Nach rechts wischen öffnet den Chat nicht mehr.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Kalender, Monat:&lt;/strong&gt; Die Vorschau zeigt auch Termine anderer Gruppen, wenn sie eingeschaltet sind.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Termin anlegen:&lt;/strong&gt; Lehnt der Server ab, steht der Grund jetzt am Knopf.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Plätze, „Andere Zahl“:&lt;/strong&gt; Du kannst sofort tippen, und ohne Zahl entsteht kein Termin ohne Grenze.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Anmelden mit Code:&lt;/strong&gt; Bei einem falschen Code steht die Meldung am Feld, und du kannst gleich neu tippen.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Verein entfernen&lt;/strong&gt; geht jetzt auch in der Mac- und Windows-App und im Browser.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Meldungen am unteren Rand&lt;/strong&gt; verdecken nicht mehr das Eingabefeld im Chat und den Knopf beim Anlegen.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Kanal ohne Mitgliedschaft:&lt;/strong&gt; Ein Link dorthin zeigt, dass der Kanal nur für Mitglieder der Gruppe ist, statt eines leeren Chats.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Antwort am Termin:&lt;/strong&gt; Nur die gewählte Antwort trägt den Haken.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Meldungen in Glocke und Verwaltung:&lt;/strong&gt; Beide zählen nur, was noch offen ist.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Website-Kalender:&lt;/strong&gt; Code und Links bleiben nach dem Anlegen stehen, bis du sie ausblendest.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Umfrage öffnen:&lt;/strong&gt; Die Frage ist gleich zu sehen. „Ältere Nachrichten laden“ steht nur da, wenn es welche gibt.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Suche in der Verwaltung und „Mitglied hinzufügen“:&lt;/strong&gt; Treffer liegen nicht mehr hinter der Tastatur.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Seitenleiste am Computer:&lt;/strong&gt; Ein Pfeil zeigt, dass es weiter unten noch Einträge gibt.&lt;/li&gt;
-&lt;/ul&gt;</content>
-  </entry>
-  <entry>
-    <title>clubforge 0.8.17</title>
-    <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.8.17</id>
-    <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.8.17"/>
-    <updated>2026-12-27T12:00:00Z</updated>
-    <content type="html">&lt;h2&gt;Neu&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Aus anderen Apps teilen:&lt;/strong&gt; In Fotos, Browser oder Dateien auf „Teilen“ tippen, clubforge wählen und einen Chat aussuchen. Text, Link, Bild oder Datei liegen dort bereit, gesendet wird erst, wenn du auf Senden tippst. Das geht mit den Apps für iPhone und Android und mit der unter Android installierten Web-App (Chrome, Edge). Auf dem iPhone kann Safari Web-Apps nicht zum Teilen anbieten.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Eine Seite je Gruppe:&lt;/strong&gt; Aus den Chats und aus „Verein“ öffnet sich dieselbe Gruppenseite. Über den Nachrichten steht der nächste Termin.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Gruppenliste:&lt;/strong&gt; Unter „Verein“ zeigt sie Beschreibung, Mitglieder und nächsten Termin statt der letzten Nachricht. Sortieren geht wie bisher.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Gruppen aus den Chats finden:&lt;/strong&gt; Das „+“ bietet Direktnachricht, Thema starten und Gruppe beitreten. Am Ende des Filters „Gruppen“ steht der Weg zu weiteren Gruppen.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Ruhige Gruppen:&lt;/strong&gt; Gruppen ohne neue Nachricht seit über drei Monaten stehen zugeklappt am Ende der Chats.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Kalender für die Website:&lt;/strong&gt; Kommende Termine lassen sich unter Verwaltung › Kalender für die Website auf der eigenen Vereinsseite einbetten oder abonnieren, auf Wunsch nur die gewählter Gruppen. Öffentlich sind Titel, Zeit, Ort (abschaltbar), Gruppe, Abteilung und Absage, nie Namen oder Zusagen. Standard ist aus.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Ansprechpersonen:&lt;/strong&gt; Unter „Verein“ steht, wer wofür da ist, etwa Vorstand und Trainer:innen, und wer bei der App hilft. Ein Tipp führt zum Profil.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Vereins-Admins erkennen:&lt;/strong&gt; Im Verzeichnis und im Profil tragen sie ein eigenes Zeichen, im Rollenfilter gibt es sie als Eintrag. Ein Tipp auf eine Rolle im Profil erklärt sie und zeigt, wer sie noch hat.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Rollen und Admins (Verwaltung):&lt;/strong&gt; Rollen haben eine eigene Seite mit Reihenfolge und Personen. „Was darf diese Rolle?“ sammelt ihre Rechte aus Gruppen, Apps und Plugins und führt dorthin, wo man sie ändert. Vereins-Admins stehen gesammelt da, und je Person lässt sich wählen, ob sie unter „Hilfe zur App“ erscheint. Bisher standen die Rollen unter „Struktur“.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Adresse im Profil:&lt;/strong&gt; Neben dem Wohnort gibt es auf Wunsch des Vereins ein Feld für die ganze Adresse. Eingeschaltet wird es unter Verwaltung › Profil und Sportarten, Standard ist aus. Adressen lassen sich aus easyVerein oder einer CSV übernehmen. Sehen kann sie zuerst nur die Person selbst, und nur sie kann sie freigeben.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;Geändert&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Adressen auf Englisch:&lt;/strong&gt; Alle Seiten der App haben jetzt einheitliche englische Adressen, zum Beispiel &lt;code&gt;/calendar&lt;/code&gt;, &lt;code&gt;/events/…&lt;/code&gt; und &lt;code&gt;/groups/…&lt;/code&gt;. Weiterleitungen von den alten gibt es nicht: Lesezeichen und Links in älteren Mails und Nachrichten führen auf „nicht gefunden“. Mitteilungen in der Glocke werden umgestellt, &lt;code&gt;/datenschutz&lt;/code&gt; und &lt;code&gt;/konto-loeschen&lt;/code&gt; gehen weiter. Native Apps brauchen dieselbe Fassung wie der Server.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Bildschirme:&lt;/strong&gt; Mehrtägige ganztägige Termine zeigen, bis wann sie gehen. Die Vorschau weist darauf hin, wenn Termine von Gruppen fehlen, in denen man selbst nicht ist.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;Behoben&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Gruppen entdecken:&lt;/strong&gt; Lange Gruppennamen bleiben auf schmalen Bildschirmen und bei großer Schrift lesbar.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Datenschutzseite:&lt;/strong&gt; Die Tabelle ragt am Handy nicht mehr aus der Karte.&lt;/li&gt;
-&lt;/ul&gt;</content>
-  </entry>
-  <entry>
-    <title>clubforge 0.8.16</title>
-    <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.8.16</id>
-    <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.8.16"/>
-    <updated>2026-12-27T12:00:00Z</updated>
-    <content type="html">&lt;h2&gt;Neu&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Klarnamen:&lt;/strong&gt; Ein Verein kann unter Verwaltung › Standardwerte › Namen und Sichtbarkeit „Klarnamen verwenden“ einschalten. Dann erscheinen alle mit Vor- und Nachname aus der Mitgliederverwaltung und können den Namen in der App nicht ändern. Vorhandene Spitznamen werden dabei ersetzt. Standard ist aus.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Profilbild zuschneiden:&lt;/strong&gt; Nach der Auswahl legst du den Ausschnitt selbst fest, vorgeschlagen ist der Bereich um dein Gesicht. Ist kein Gesicht zu sehen oder ist es sehr klein, weist die App darauf hin. Nehmen kannst du das Bild trotzdem. Geprüft wird auf dem Server des Vereins, gespeichert wird darüber nichts.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;Geändert&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Neue Einführung:&lt;/strong&gt; Name und Bild stehen auf einer Seite, Gruppen tippst du an und trittst allen auf einmal bei, Benachrichtigungen erklären sich mit Beispielen, und den eigenen Kalender verbindest du gleich dort. Wer „Später“ tippt, sieht auf „Heute“ eine Zeile, solange Bild oder Benachrichtigungen fehlen.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Terminseite:&lt;/strong&gt; Ort, Zusagen mit Gesichtern und Mitfahrten stehen in einem Block, Chat, Erinnerung und Anhänge in einem zweiten. Gäste fügst du über „+ Gast“ neben der Antwort hinzu.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Hinweis zum Profilbild:&lt;/strong&gt; Ist auf deinem Bild kaum ein Gesicht zu erkennen, steht das unter „Ich“, wenn möglich mit einem besseren Ausschnitt. Den Hinweis siehst nur du, weggetippt bleibt er weg.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Heute:&lt;/strong&gt; Alle Termine haben dieselbe Form, die Antwortknöpfe stehen immer an derselben Stelle.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Termin anlegen:&lt;/strong&gt; Tag, Beginn und Ende wählst du direkt, Vorschläge kommen aus den üblichen Zeiten des Vereins, Seltenes steht unter „Mehr“.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Mitfahrt anbieten&lt;/strong&gt; ist kürzer, bekannte Orte tippst du an.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Kalender und Suche:&lt;/strong&gt; Leere Ansichten erklären sich, Datumsangaben sind einheitlich. In der Woche auf dem iPad trennen Wörter an Silben.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Chats sortieren:&lt;/strong&gt; Der Knopf neben den Filtern ordnet die Liste nach letzter Nachricht oder nach Namen. Gruppen ohne Nachrichten stehen jetzt am Ende von A bis Z.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Chats:&lt;/strong&gt; Details, Nachrichtenmenü, Melden, Blockieren, Lesebestätigung und Standort teilen öffnen sich einheitlich als Blatt von unten. Die Liste der Gruppen zeigt die letzte Nachricht mit Uhrzeit, „Wer fehlt noch?“ zeigt zuerst zehn Namen, der eigene steht vorn.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Verwaltung:&lt;/strong&gt; Der Start zeigt unter „Zu erledigen“, was offen ist, auch bei der Einrichtung. In den Listen öffnet ein Tipp auf die Zeile die Einstellungen.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Mein Profil:&lt;/strong&gt; Bild und Name stehen oben, darunter, was andere sehen. Leere Felder fügst du mit einem Tipp hinzu. „Ich“ und „Verein“ nutzen am Rechner zwei Spalten und füllen das iPad.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;„Alle Mitglieder“&lt;/strong&gt; hat ein eigenes Symbol, solange der Verein keines gewählt hat.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Gruppen:&lt;/strong&gt; Verlassen und Ausblenden stehen jetzt auch im Menü „…“ oben in der Gruppe. Die Sortierung nach Namen heißt „Name, A bis Z“.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Glocke:&lt;/strong&gt; Eine Zeile je Aufgabe mit Anzahl, Meldungen stehen nicht mehr doppelt da.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Große Schrift:&lt;/strong&gt; Umfrageformular und „Neuer Chat“ lassen sich auch dann gut bedienen.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;Behoben&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;Die Einführung behält einen geänderten Namen auch dann, wenn du gleich weitergehst.&lt;/li&gt;
-&lt;li&gt;Schaltet der Verein die Lesebestätigung ab, wirkt das jetzt auch in der App, und der Schalter springt nicht mehr zurück.&lt;/li&gt;
-&lt;/ul&gt;</content>
-  </entry>
-  <entry>
-    <title>clubforge 0.8.15</title>
-    <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.8.15</id>
-    <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.8.15"/>
-    <updated>2026-12-27T12:00:00Z</updated>
-    <content type="html">&lt;h2&gt;Neu&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Lesebestätigung mit Namen:&lt;/strong&gt; Unter deiner letzten Nachricht steht „Gelesen von …“, ein Tipp zeigt die Namen. Bei älteren steht es im Menü der Nachricht. Alle übrigen sind nur eine gemeinsame Zahl, Uhrzeiten gibt es nicht, und zu fremden Nachrichten sieht niemand etwas. Unter Ich schaltest du es für dich aus und siehst dann auch die der anderen nicht. Der Verein kann es unter Verwaltung › Standardwerte ganz abschalten. Es gilt für Nachrichten ab dem Update.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Live-Standort im Chat:&lt;/strong&gt; In Termin-, Fahrt- und Direktchats teilst du für 15 Minuten, eine Stunde, 8 Stunden, einen Tag oder bis zum Ende des Termins, wo du bist. Oben im Chat stehen Karte, Restzeit und „Beenden“, „Heute“ erinnert daran, solange du teilst. Gespeichert wird nur der letzte Punkt, nie der Weg, und die App sendet nur, solange sie offen ist. Der Verein schaltet es unter Verwaltung › Module ein. Die Apps brauchen dafür ein Update.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Späte Absagen:&lt;/strong&gt; Sagt jemand in den letzten 24 Stunden vor Beginn ab, bekommen die Verantwortlichen eine Nachricht. Mehrere Absagen zum selben Termin werden gebündelt, „Rückgängig“ löst nichts aus. Abschalten lässt es sich unter Ich › Benachrichtigungen.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Änderungsverlauf am Termin:&lt;/strong&gt; Wer einen Termin bearbeiten darf, sieht unten auf seiner Seite, wer wann Zeit, Ort, Titel oder Limit geändert, abgesagt oder die Absage zurückgenommen hat, mit vorher und nachher. Er reicht 13 Monate zurück.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Alle Umfragen auf einen Blick:&lt;/strong&gt; In den Chats und auf „Heute“ führt „Umfragen“ zu einer Seite mit den offenen und beendeten Umfragen. Wer eine angelegt hat, sieht im Chat „Wer fehlt noch?“ und speichert das Ergebnis als CSV. Anonyme Umfragen und geheime Wahlen nennen nie Namen.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Feiertage im Kalender:&lt;/strong&gt; Unter Verwaltung › Standardwerte wählt der Verein sein Bundesland. Dann stehen die gesetzlichen Feiertage dezent in Liste, Woche und Monat. Ohne Auswahl bleibt der Kalender wie bisher.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Mehrere Personen auf einmal einer Gruppe hinzufügen (Verwaltung › Mitglieder):&lt;/strong&gt; Die Reiter „Ohne Gruppe“, „Noch nie angemeldet“ und „Alle“ zeigen, wie viele es sind. Personen ankreuzen, Gruppe wählen, hinzufügen; wer schon drin ist, wird übersprungen.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Mehrere Gruppen auf einmal einer Abteilung zuordnen (Verwaltung › Struktur),&lt;/strong&gt; mit eigenem Reiter für Gruppen ohne Abteilung.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Noch einzurichten:&lt;/strong&gt; Die Übersicht der Verwaltung nennt, was vor dem Start fehlt: zweiter Admin, Pflichtangaben im Datenschutz, Logo und Mailversand. Ist alles erledigt, verschwindet die Liste.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Google und Microsoft Schritt für Schritt:&lt;/strong&gt; Unter „Anmeldung“ stehen alle Wege in einer Liste mit Schalter. „Einrichten“ führt durch die vier Schritte, die Adresse für Google lässt sich kopieren.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Vorschau für Bildschirme&lt;/strong&gt; beim Anlegen und Bearbeiten.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Info-Seiten mit Knöpfen&lt;/strong&gt; für fett, Liste und Link.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Protokoll:&lt;/strong&gt; Filter nach Person; gleiche Einträge hintereinander stehen als eine Zeile mit Anzahl.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Wartung:&lt;/strong&gt; Schnellwahl „Heute Abend“ und „Morgen früh“.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Eigenes Bild für Gruppen:&lt;/strong&gt; Statt eines Symbols lässt sich beim Anlegen und Bearbeiten einer Gruppe ein Bild hochladen und passend zuschneiden. Es erscheint überall, wo die Gruppe steht: in der Liste, in den Chats, in der Suche. Ändern können es Gruppen-Admins und Vereins-Admins; das Bild einer privaten Gruppe sehen nur ihre Mitglieder. Unter „Infos“ lässt sich ein unpassendes Bild melden.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;Geändert&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Verwaltung übersichtlicher:&lt;/strong&gt; Die Leiste am unteren Rand sagt, ob etwas noch nicht gespeichert ist, mit „Speichern“ und „Verwerfen“. Schalter gelten sofort. Neues legst du erst auf Knopfdruck an, Vorhandenes steht oben. Gruppen wählst du überall gleich: suchen und ankreuzen.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Module:&lt;/strong&gt; Die Liste ist nach Thema geordnet und führt nach dem Einschalten zu den Einstellungen. Wer die Seite eines ausgeschalteten Moduls über einen Link öffnet, schaltet es gleich dort ein.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Standardwerte, Verein und Marke, Meldungen:&lt;/strong&gt; kurze Zeilen statt langer Formulare; „Ändern“ klappt nur das eine Thema auf. Bei den Meldungen sind Prüfen und Regeln getrennt.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Datenschutz:&lt;/strong&gt; Oben steht, welche Pflichtangaben auf der öffentlichen Seite noch fehlen.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;Behoben&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Lange Links im Chat:&lt;/strong&gt; Ein sehr langes Wort oder ein Link ohne Umbruchstelle machte die Nachricht im Browser breiter als das Fenster und verschob den Chat. Jetzt bricht der Text um.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Chatliste bei großer Schrift:&lt;/strong&gt; Der Name des Chats hat eine eigene Zeile und bleibt lesbar, Datum und Uhrzeit stehen darunter.&lt;/li&gt;
-&lt;/ul&gt;</content>
-  </entry>
-  <entry>
-    <title>clubforge 0.8.14</title>
-    <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.8.14</id>
-    <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.8.14"/>
-    <updated>2026-12-27T12:00:00Z</updated>
-    <content type="html">&lt;h2&gt;Neu&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Gruppen mit Symbol und Beschreibung:&lt;/strong&gt; Die Liste der Gruppen zeigt das Symbol der Gruppe, ihre Beschreibung in höchstens zwei Zeilen und ein Schloss an privaten Gruppen. Dieselbe Kachel steht in den Chats, in der Suche und überall sonst, wo eine Gruppe erscheint.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Fast 250 Symbole mit Suche:&lt;/strong&gt; Statt sieben stehen im Formular der Gruppe 36 Symbole bereit, „Weitere Symbole“ durchsucht alle („Hund“, „Schach“, „Kasse“). Ohne Symbol bleiben die Anfangsbuchstaben. Dazu gibt es sechs weitere Farben.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Gruppen sortieren:&lt;/strong&gt; nach letzter Aktivität, Name, Mitgliederzahl oder Abteilung. Das Gerät merkt sich die Wahl.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Termine wischen (App):&lt;/strong&gt; Auf „Heute“ und in der Kalenderliste antwortet Wischen nach rechts mit „Dabei“ (voll: „Warteliste“), nach links mit „Nicht dabei“. Fünf Sekunden lang nimmt „Rückgängig“ die Antwort zurück.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Termine gedrückt halten (App):&lt;/strong&gt; Auf „Heute“, in Liste und Woche öffnet sich ein Blatt mit Antworten, Chat, Teilen und dem eigenen Kalender.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Monatsansicht (App):&lt;/strong&gt; Seitlich wischen blättert. Ein Tag, länger gedrückt, bietet „Neuer Termin an diesem Tag“ und „Diese Woche zeigen“.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Reiter noch einmal antippen (App):&lt;/strong&gt; Die Liste springt nach oben, der Kalender zurück zu heute.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Chats aufräumen (App):&lt;/strong&gt; Eine Zeile in den Chats nach links wischen zeigt „Stumm“ und „Archivieren“. Erst der Tipp darauf gilt, und „Rückgängig“ nimmt es kurz danach zurück.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Archivierte Chats wiederfinden:&lt;/strong&gt; Unter der Chat-Liste steht „Archiviert“ mit der Anzahl. Dort lassen sie sich öffnen und zurückholen, auch im Browser. Bisher waren sie nach dem Archivieren aus der Liste verschwunden.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Antworten durch Ziehen (App):&lt;/strong&gt; Eine Nachricht nach rechts ziehen, bis der Pfeil voll zu sehen ist, und loslassen: Das Zitat steht über der Eingabe.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Gemeinsame Mailadresse (Verwaltung):&lt;/strong&gt; Teilen sich mehrere Mitglieder eine Adresse, legt ein Vereins-Admin fest, wer sich damit anmeldet. Das gilt sofort und lässt sich aufheben.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Verwaltung mit Suche:&lt;/strong&gt; „Einstellung suchen“ findet jede Seite der Verwaltung. Das Menü hat Symbole, fünf Gruppen zum Aufklappen und zeigt, wo etwas wartet.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;Geändert&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Google Meet erstellen:&lt;/strong&gt; Während Google arbeitet, siehst du einen Ladekreis, und „Anlegen“ wartet auf den Link. Danach steht statt des rohen Links eine Karte mit „Link kopieren“, „Ändern“ und „Entfernen“, auch bei eingefügten Links von Teams, Zoom und anderen.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;„Das braucht dich“ in der Mitgliederquelle:&lt;/strong&gt; Je Problem steht da, was los ist und was hilft. Bei gemeinsamen Adressen siehst du für jede Person, ob und womit sie hineinkommt.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;Behoben&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Mitgliederquelle wechseln:&lt;/strong&gt; Wer nach einem früheren Abgleich neu auf eine CSV-Datei umstellte, landete nach dem ersten Schritt nicht bei den Spalten, sondern in der fertigen Ansicht.&lt;/li&gt;
-&lt;/ul&gt;</content>
-  </entry>
-  <entry>
-    <title>clubforge 0.8.13</title>
-    <id>https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.8.13</id>
-    <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/versionen/#v0.8.13"/>
-    <updated>2026-12-27T12:00:00Z</updated>
-    <content type="html">&lt;h2&gt;Neu&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Zurückwischen am iPhone und iPad:&lt;/strong&gt; Vom linken Rand nach rechts wischen führt zurück, wie der Pfeil oben links.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Blätter herunterziehen:&lt;/strong&gt; Vereinswechsel, Melden, Mitfahrt, Datum und die anderen Blätter von unten schließen in der App auch durch Herunterziehen. Jedes hat jetzt oben rechts „Schließen“.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Bilder in der App vergrößern:&lt;/strong&gt; In der Großansicht vergrößern Kneifen und Doppeltippen, ein Finger verschiebt das Bild. Herunterziehen schließt.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Nachricht kopieren:&lt;/strong&gt; Wer eine Nachricht antippt oder lange drückt, kann ihren Text kopieren.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Termin in den eigenen Kalender (App):&lt;/strong&gt; „Teilen“ am Termin öffnet den Dialog des Systems mit Zeit, Ort und Beschreibung, du tippst nur noch auf Hinzufügen.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;Behoben&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Angefangene Formulare:&lt;/strong&gt; Wer „Neuer Termin“, eine Neuigkeit oder eine Umfrage mit Eingaben verlässt oder das Bearbeiten abbricht, wird erst gefragt, ob der Entwurf weg soll. Vorher ging er beim Tippen auf die untere Leiste verloren.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;iPad drehen, Fenster breiter ziehen:&lt;/strong&gt; Angefangene Eingaben und geöffnete Bilder bleiben stehen. Vorher baute sich die Seite neu auf, und ein halb ausgefülltes Formular war leer.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Wochenansicht in schmalen Spalten:&lt;/strong&gt; Lange Titel werden an Silben getrennt, nicht mehr mitten im Wort.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Chats, Gruppen und Mitglieder:&lt;/strong&gt; Nach „Zurück“ steht die Liste wieder an derselben Stelle, mit derselben Auswahl und Suche.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Terminserie bearbeiten:&lt;/strong&gt; „Zurück“ auf der Seite mit den Folgen behält die Eingaben.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Kleine iPhones:&lt;/strong&gt; Die Kalenderwoche im Kopf des Kalenders steht wieder in einer Zeile.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;iPhone quer:&lt;/strong&gt; Dialoge und Blätter liegen nicht mehr um 90° gedreht.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Bilder und Dateien sichern (iPhone, iPad):&lt;/strong&gt; Statt Safari öffnet sich das Teilen-Blatt mit „Bild sichern“ und „In Dateien sichern“.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Teilnehmerliste und Termin-Link teilen (iPhone, iPad):&lt;/strong&gt; Die Liste kommt als CSV-Datei statt als langer Text an, der Link steht nur noch einmal da.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Eingabezeile im Chat (iPhone, iPad):&lt;/strong&gt; Nach dem Senden eines langen Textes ist sie sofort wieder eine Zeile hoch.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Mehrzeilige Felder (iPhone, iPad):&lt;/strong&gt; Beim Schreiben bleibt die Zeile mit dem Cursor über der Tastatur.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Bilder in Nachrichten:&lt;/strong&gt; Mehrere Bilder stehen als Raster nebeneinander, ein einzelnes ist größer. Vor dem Senden zeigt auch die App eine kleine Vorschau.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Terminformular in der App:&lt;/strong&gt; Ein aufgeklappter Abschnitt rückt ganz ins Bild, statt halb hinter der Leiste mit „Anlegen“ zu liegen.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Kamera nicht erlaubt:&lt;/strong&gt; Unter dem Hinweis führt ein Knopf direkt in die Einstellungen.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;„Person blockieren“&lt;/strong&gt; an einer Nachricht ist kein großer roter Knopf mehr.&lt;/li&gt;
+    <content type="html">&lt;ul&gt;
+&lt;li&gt;Ein zweiter Schritt schützt die Anmeldung, mit Passkey oder Authenticator-App.&lt;/li&gt;
+&lt;li&gt;Die Seite eines Termins ist deutlich ruhiger.&lt;/li&gt;
+&lt;li&gt;Apps des Vereins lassen sich im Chat teilen.&lt;/li&gt;
 &lt;/ul&gt;</content>
   </entry>
 </feed>

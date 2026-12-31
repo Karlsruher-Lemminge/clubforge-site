@@ -66,7 +66,7 @@ sudo --preserve-env=CF_SMTP_PASSWORD bash install.sh \
   --app app.mein-verein.example \
   --sync sync.mein-verein.example \
   --email vorstand@mein-verein.example \
-  --club "Mein Verein" --version <span data-version-nr>0.9.2</span> \
+  --club "Mein Verein" --version <span data-version-nr>0.9.3</span> \
   --logo https://mein-verein.example/logo-weiss.svg \
   --primary '#117733' --dark '#0a2a14' \
   --smtp-host smtp.example.org --smtp-user noreply@mein-verein.example \
@@ -168,20 +168,11 @@ sudo --preserve-env=CF_SMTP_PASSWORD bash install.sh \
       <p class="lead">Jeder Verein aktualisiert seinen Server zu eigener Zeit, die App ist eine für alle. Damit das zusammenpasst, gelten feste Regeln.</p>
     </div>
     <div class="prose">
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th scope="col">Server-Version</th><th scope="col">Web-App</th><th scope="col">Verlangt mindestens App</th></tr></thead>
-          <tbody>
-            <tr><td>ab 0.7.0</td><td>dieselbe Version, kommt vom eigenen Server</td><td>0.7.0 (neue Anmeldung)</td></tr>
-            <tr><td>0.1.0 bis 0.6.1</td><td>dieselbe Version, kommt vom eigenen Server</td><td>0.1.0</td></tr>
-          </tbody>
-        </table>
-      </div>
       <ul>
         <li><strong>Die Web-App</strong> liefert der Server selbst aus. Sie hat immer seine Version und passt deshalb immer.</li>
         <li><strong>Die Apps aus den Stores</strong> (sobald es sie gibt) unterstützen ab Version 1.0 Server der eigenen und der vorigen Hauptversion: App 2.x spricht mit Servern 1.x und 2.x.</li>
         <li><strong>Mindestversion:</strong> Jeder Server nennt die älteste App, mit der er noch arbeitet. Ist eine App älter, zeigt sie „Bitte App aktualisieren“, statt falsch zu arbeiten. Die Mindestversion steigt nur, wenn es wirklich nötig ist, nicht mit jedem Update.</li>
-        <li><strong>Vor 1.0</strong> können sich zwischen kleinen Versionen (0.1 → 0.2) noch Dinge ändern. Hinweise dazu stehen bei jeder Version unter <a href="../versionen/">Versionen</a> und in der Update-Anleitung.</li>
+        <li><strong>Bis Version 1.0</strong> wird clubforge im Pilotbetrieb erprobt, und es kann sich noch etwas ändern. Hinweise dazu stehen bei jeder Version unter <a href="../versionen/">Versionen</a> und in der Update-Anleitung.</li>
       </ul>
     </div>
   </div>
