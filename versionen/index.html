@@ -47,11 +47,80 @@
   <div class="wrap">
     <h1>Versionen</h1>
     <p class="lead">Was sich mit jeder Version geändert hat, aus Sicht der Mitglieder und Admins. Hinweise für die Server-Betreuung stehen bei jedem Update in der Betriebsanleitung; welche App zu welchem Server passt, steht unter <a href="../betrieb/#versionen">Betrieb</a>.</p>
-    <p class="meta-row"><a href="#v0.9.1">0.9.1</a> · <a href="#v0.9.0">0.9.0</a> · <a href="#v0.8.19">0.8.19</a> · <a href="#v0.8.18">0.8.18</a> · <a href="#v0.8.17">0.8.17</a> · <a href="#v0.8.16">0.8.16</a> · <a href="#v0.8.15">0.8.15</a> · <a href="#v0.8.14">0.8.14</a> · <a href="#v0.8.13">0.8.13</a> · <a href="#v0.8.12">0.8.12</a> · <a href="feed.xml">Feed abonnieren (Atom)</a></p>
+    <p class="meta-row"><a href="#v0.9.2">0.9.2</a> · <a href="#v0.9.1">0.9.1</a> · <a href="#v0.9.0">0.9.0</a> · <a href="#v0.8.19">0.8.19</a> · <a href="#v0.8.18">0.8.18</a> · <a href="#v0.8.17">0.8.17</a> · <a href="#v0.8.16">0.8.16</a> · <a href="#v0.8.15">0.8.15</a> · <a href="#v0.8.14">0.8.14</a> · <a href="#v0.8.13">0.8.13</a> · <a href="feed.xml">Feed abonnieren (Atom)</a></p>
   </div>
 </section>
 <section class="prose-sec">
   <div class="wrap prose">
+<article class="release" id="v0.9.2">
+<h2>Version 0.9.2 <small>31.12.2026</small></h2>
+<h3>Neu</h3>
+<ul>
+<li><strong>Mitglieder verwalten:</strong> Die Liste ist ruhiger. Ein Schild steht nur noch bei Abweichungen wie „gesperrt“, und dass Personen bis zur ersten Anmeldung unsichtbar sind, steht einmal darüber statt in jeder Zeile.</li>
+<li><strong>Eigene Rollen:</strong> Die Karte unter „Ich“ zeigt deine Vereinsrollen und ob du Vereins-Admin bist. Ein Tipp erklärt die Rolle.</li>
+<li><strong>Neue Version:</strong> Statt des grauen Streifens gibt es eine Karte mit „Aktualisieren“, „Später“ und „Was ist neu“, am Rechner in der Seitenleiste. Beim Öffnen und nach längerer Pause aktualisiert sich die Web-App selbst, ohne Eingaben zu verlieren. Installierte Apps melden sich, sobald der Verein eine neue Version einträgt.</li>
+<li><strong>Versionen:</strong> „Über die App“ zeigt, ob die App aktuell ist, und alle Plugins mit Version. Unter Verwaltung › System stehen Server, Apps und Plugins mit verfügbaren Updates zusammen.</li>
+<li><strong>Google Drive (Modul, standardmäßig aus):</strong> Pläne aus Plugins liegen als PDF in einem Ordner des Vereins und bleiben dort aktuell. Den Ordner wählt ein Vereins-Admin und sieht vorher, wer ihn öffnen kann. Einrichtung: Google Drive.</li>
+<li><strong>Dateien einer Gruppe:</strong> Ein Vereins-Admin kann einer Gruppe einen Ordner im Drive zuordnen. Sie sieht ihn im Reiter „Dateien“, sucht darin und fügt Dateien im Chat und in Terminen als Link ein, zum Lesen auch ohne Google-Konto.</li>
+<li><strong>Links zu Google Drive und Google Meet</strong> stehen in Chats, Neuigkeiten und Beschreibungen als Karte mit der Art der Datei. Dafür braucht es kein verbundenes Konto.</li>
+<li><strong>Plugins:</strong> Mit dem Recht <code>documents:write</code> übergibt ein Plugin einen Plan als Daten und bekommt ein PDF, auch ohne Google.</li>
+<li><strong>Plugins betreuen:</strong> Vereins-Admins geben Vereinsrollen oder einzelnen Personen das Recht, ein Plugin oder alle zu betreuen: aktualisieren, abschalten, einstellen und mit dem Recht für alle auch neue hochladen. Was mehr darf als bisher, gibt weiter ein Vereins-Admin frei und bekommt dazu eine Benachrichtigung. Hat ein Vereins-Admin ein Plugin abgeschaltet, schaltet nur ein Vereins-Admin es wieder ein. Betreuer brauchen einen zweiten Schritt beim Anmelden.</li>
+<li><strong>Feiertage und Wochenenden:</strong> Feiertage sind im Kalender getönt und tragen ihren Namen, Wochenenden haben einen ruhigeren Grund.</li>
+<li><strong>Google Meet:</strong> Wer für einen Termin verantwortlich ist, wird im Treffen automatisch Co-Host, auch bei schon angelegten Treffen.</li>
+<li><strong>Einzelner Termin einer Serie:</strong> Unter „Nur diesen Termin“ lassen sich jetzt auch Ort, Verantwortliche, Plätze und Beschreibung ändern, etwa für eine Vertretung. Jede Zeile zeigt, ob sie der Serie folgt; „Wieder wie in der Serie“ nimmt die Änderung zurück.</li>
+<li><strong>Ganztägige Termine:</strong> „Ganztägig“ steht beim Anlegen und Bearbeiten unter dem Tag, auch über mehrere Tage.</li>
+<li><strong>Serie beenden oder löschen:</strong> Unter „Bearbeiten“ einer Serie, nach Rückfrage. Beendet fallen spätere Termine weg; wo schon jemand zugesagt hat, werden sie abgesagt.</li>
+<li><strong>Kalender-Abo beenden:</strong> Der persönliche Link lässt sich abschalten, bisher ging nur ein neuer. Das Abo hat jetzt eine eigene Seite unter Ich › Einstellungen.</li>
+<li><strong>Archivierte Orte zurückholen:</strong> In der Verwaltung unter Orte.</li>
+<li><strong>Für andere antworten:</strong> Verantwortliche tragen am Termin unter „Wer kommt“ Zu- und Absagen für andere ein, auch nach der Anmeldefrist. Die Person bekommt Bescheid, die Liste nennt, wer eingetragen hat.</li>
+<li><strong>Themen umbenennen:</strong> In den Details des Themas, für Admins und wer es angelegt hat.</li>
+<li><strong>Wartung ändern:</strong> Zeiten und Text eines angekündigten Fensters lassen sich ändern, auch während es läuft.</li>
+<li><strong>Neuigkeiten löschen:</strong> Vereins-Admins löschen auch Beiträge anderer; das steht im Protokoll.</li>
+<li><strong>Hinweis, wenn Push aus ist:</strong> Die Benachrichtigungen und die Erinnerung am Termin sagen, wenn auf diesem Gerät kein Push ankommt.</li>
+<li><strong>Vertretung:</strong> Wer nur für einen Termin einer Serie verantwortlich ist, kann ihn in der App bearbeiten und absagen.</li>
+</ul>
+<h3>Geändert</h3>
+<ul>
+<li><strong>Termin bearbeiten auf einer Seite:</strong> Ort, Gruppen, Verantwortliche, Gäste und alles Übrige stehen bei einmaligen Terminen direkt unter Titel und Zeit. „Weitere Angaben“ mit eigenem „Speichern“ entfällt, „Absagen“ klappt bei Bedarf auf.</li>
+<li><strong>„Ich“ aufgeräumt:</strong> Die eigenen Gruppen sind eine Zeile statt vieler Marken. Apps, Seiten und Links des Vereins stehen zusammen unter „Dein Verein“, Verein wechseln, Abmelden und Entfernen unter „Auf diesem Gerät“ am Ende.</li>
+<li><strong>Deine Gruppen unter „Verein“</strong> sind sortiert wie auf der Gruppenseite, die Reihenfolge lässt sich dort umstellen.</li>
+<li><strong>Rückfrage bei ungespeicherten Eingaben:</strong> Auch Profil, Löschanfrage, eigene Programme, Blätter für Gäste und Fahrten und die Seiten der Verwaltung fragen nach, bevor sie Getipptes verwerfen. Eine Vorlage fragt, bevor sie ein ausgefülltes Formular ersetzt.</li>
+<li><strong>Rückfrage in der Verwaltung:</strong> Vereins-Admin ernennen oder entziehen, App sperren sowie Marke, Begriffe und Datenschutztext zurücksetzen.</li>
+<li><strong>Ein Formular für neue Themen:</strong> Aus der Gruppe und aus den Chats öffnet sich dasselbe, mit „Nur Admins schreiben“.</li>
+<li><strong>Verwaltung › Apps:</strong> Ein „Speichern“ am Ende für Angaben, Freigabe und Rollen statt je eines pro Abschnitt.</li>
+<li><strong>Anmeldewege prüfen:</strong> „Prüfen“ geht erst nach dem Speichern, denn es prüft den gespeicherten Stand.</li>
+<li><strong>Gäste als Zähler:</strong> Statt „Wie sonst“, „Erlaubt“ und einer Auswahl aus 1, 2, 3 und 5 stellst du 0 bis 10 Gäste pro Zusage ein. Beim Anlegen stehen „Verantwortlich“ und „Gäste“ jetzt oben statt unter „Mehr“.</li>
+<li><strong>Übliche Zeiten beim Anlegen:</strong> Die Vorschläge haben eine Überschrift und zeigen Beginn und Ende („19:30–20:30“) statt Beginn und Dauer.</li>
+<li><strong>Sitzung im Browser:</strong> Das alte Cookie <code>cf_session</code> aus 0.7 gilt nicht mehr. Neu anmelden muss sich nur, wer die Web-App seit dem Update auf 0.8 oder neuer nicht geöffnet hat; nach 30 Tagen ohne Nutzung wäre die Sitzung ohnehin abgelaufen. Wer direkt von 0.7 aktualisiert, meldet im Browser alle ab: vorher dort alles senden lassen. Die Apps betrifft das nicht.</li>
+<li><strong>Datenschutzseite:</strong> Sie nennt jetzt den zweiten Schritt beim Anmelden und Google Meet, dazu Anwesenheit, Google-Kalender und Google Drive, wenn sie eingeschaltet sind.</li>
+</ul>
+<h3>Behoben</h3>
+<ul>
+<li><strong>Meine Daten herunterladen:</strong> Es fehlten der eigene Lesestand, Videotreffen mit dir als Co-Host, Termine, für die du verantwortlich oder zu denen du eingeladen bist, Beitrittsanfragen, eigene Rechte in Gruppen, bestätigte Verhaltensregeln, Verwarnungen und Sperren, angelegte Orte und Umfrageoptionen, vorgemerkte späte Absagen und das Kalender-Abo (ohne den Link).</li>
+<li><strong>Datenschutzseite:</strong> Sie sagte, Push-Dienste bekämen einen Kurztext. Tatsächlich ist der Inhalt für sie verschlüsselt.</li>
+<li><strong>Karten:</strong> <code>CF_MAPS_ASSETS</code> aus der <code>.env</code> kommt jetzt bei der API an.</li>
+<li><strong>Eigene Schlüssel beenden:</strong> Schaltet der Verein „Zugriff für Programme“ aus, bleibt der Punkt unter „Ich“ für alle, die noch Schlüssel oder verbundene Assistenten haben. Ansehen und beenden geht weiter, anlegen nicht.</li>
+<li><strong>Integrationen:</strong> Der Hinweis beim Geheimnis für Webhooks und der Verweis auf eine leere Doku-Seite sind berichtigt.</li>
+<li><strong>Plugins:</strong> Interne Adressen für Dienst und Updates (<code>.local</code>, private IP) meldet schon das Hochladen statt erst die Freigabe. Bei <code>decline_closed</code> erfährt die Seite die Frist (<code>details.days</code>).</li>
+<li><strong>Gäste bei einmaligen Terminen:</strong> Eine Änderung unter „Weitere Angaben“ blieb ohne Wirkung, wenn sie vorher schon am Termin selbst eingestellt waren.</li>
+<li><strong>Ganztägige Termine</strong> wurden beim Bearbeiten in der App zu Terminen mit Uhrzeit.</li>
+<li><strong>Vereinsort im Termin:</strong> Wer einen anderen Vereinsort wählte, behielt den Namen des ersten im Textfeld.</li>
+<li><strong>Chat:</strong> Wer beim Schreiben eine frühere Nachricht bearbeitete, verlor den angefangenen Text.</li>
+<li><strong>Einführung:</strong> Der geänderte Name ging verloren, wenn der Verein Verhaltensregeln hat.</li>
+<li><strong>Anmeldewege:</strong> Ein abgelehntes Speichern leerte das Client-Geheimnis.</li>
+<li><strong>Karte am Termin:</strong> Hat ein einzelner Termin einer Serie einen anderen Ort, zeigt die Karte nicht mehr den Ort der Serie.</li>
+<li><strong>Termin bearbeiten bei Störungen:</strong> Kommt beim Speichern nur ein Teil an, steht das jetzt da. Die Eingaben bleiben, „Speichern“ holt den Rest nach.</li>
+<li><strong>Mitgliederliste:</strong> Rollen stehen unter dem Namen. Mit mehreren Rollen brach er vorher mitten im Wort um, und die Rollen liefen aus der Karte.</li>
+<li><strong>Ältere Termine im Kalender:</strong> Trägt jemand vergangene Termine nach, reicht der Kalender nach der nächsten Pause von selbst so weit zurück. Bisher brauchte es einen Neustart der App.</li>
+<li><strong>Handy-App ohne Netz:</strong> Brach das Netz weg, ohne dass das Handy es merkte (WLAN ohne Internet, Funkloch), stand minutenlang kein „Offline“ da, und Zusagen und neue Termine blieben danach liegen. Jetzt erscheint der Hinweis nach gut einer Minute, und die App holt alles von selbst nach.</li>
+<li><strong>Neuer Termin:</strong> Beendet das Handy die App im Hintergrund, sind die Eingaben beim nächsten Öffnen wieder da. „Neu beginnen“ oder „Verwerfen“ löscht sie, nach sieben Tagen verfallen sie.</li>
+<li><strong>Android, Chat:</strong> Bei offener Tastatur wirkt schon der erste Tipp auf eine Nachricht.</li>
+<li><strong>Android, Zurück-Taste:</strong> Wer die App über einen Link oder eine Mitteilung öffnete, landete mit der Zurück-Taste außerhalb der App. Jetzt geht es auf die übergeordnete Seite, wie mit dem Pfeil oben.</li>
+<li><strong>Android, Textfelder:</strong> Nach dem Antippen klebte der Text am linken Rand des Feldes.</li>
+<li><strong>Android quer:</strong> Beim Tippen verdeckte ein Eingabefeld des Systems die ganze Seite, bei der Suche auch die Treffer.</li>
+<li><strong>Protokoll auf Englisch:</strong> Die Uhrzeit brach mitten in „AM“ um.</li>
+</ul>
+</article>
 <article class="release" id="v0.9.1">
 <h2>Version 0.9.1 <small>29.12.2026</small></h2>
 <h3>Geändert</h3>
@@ -299,20 +368,6 @@
 <li><strong>Terminformular in der App:</strong> Ein aufgeklappter Abschnitt rückt ganz ins Bild, statt halb hinter der Leiste mit „Anlegen“ zu liegen.</li>
 <li><strong>Kamera nicht erlaubt:</strong> Unter dem Hinweis führt ein Knopf direkt in die Einstellungen.</li>
 <li><strong>„Person blockieren“</strong> an einer Nachricht ist kein großer roter Knopf mehr.</li>
-</ul>
-</article>
-<article class="release" id="v0.8.12">
-<h2>Version 0.8.12 <small>27.12.2026</small></h2>
-<h3>Behoben</h3>
-<ul>
-<li><strong>Geräte:</strong> Scheitert das Ein- oder Ausschalten von Mitteilungen, bleibt die Fehlermeldung stehen. Vorher verschwand sie sofort wieder.</li>
-<li><strong>Mac-App:</strong> Die Rücktaste außerhalb eines Textfelds blättert nicht mehr eine Seite zurück; Eingaben in Formularen gingen dabei verloren.</li>
-<li><strong>Mac-App:</strong> Menüleiste und Dateidialog sind auf einem deutschen System deutsch.</li>
-<li><strong>Mac-App:</strong> Nach dem Wechsel in den Vollbildmodus und zurück funktionieren Tastenkürzel wie ⌘K ohne vorherigen Klick.</li>
-<li><strong>Mac-App:</strong> „Gut lesbar“ zeigt die gut lesbare Schrift sofort. Vorher blieb der erste Bildschirm in der alten Schrift.</li>
-<li><strong>Desktop-App:</strong> Bietet der Verein keine Mitteilungen am Desktop an, steht unter „Geräte“ kein Schalter mehr, der nichts bewirkt.</li>
-<li><strong>Kalender in schmalen Fenstern:</strong> In der Woche stehen die Spalten beider Reihen genau untereinander, und der Zeitraum im Titel wird nicht mehr gekürzt.</li>
-<li><strong>„Gut lesbar“ am Rechner:</strong> „Benachrichtigungen“ in der Seitenleiste wird nicht mehr abgeschnitten.</li>
 </ul>
 </article>
   </div>

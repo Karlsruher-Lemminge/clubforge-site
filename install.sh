@@ -214,7 +214,7 @@ wizard() {
 		Ein paar Fragen, dann richtet der Installer alles ein. Vorgaben in [Klammern] mit Enter übernehmen.
 		Geändert wird erst, wenn ihr am Ende mit „ja“ bestätigt. Abbrechen jederzeit mit Strg+C.
 
-		Namen. Zwei Adressen eurer Domain zeigen auf diesen Server (mit Zitadel drei); sie lassen sich später nicht mehr ändern.
+		Namen. Zwei Adressen eurer Domain zeigen auf diesen Server (mit Zitadel drei). Ändern geht später, dann melden sich alle neu an.
 	EOF
 	while :; do
 		frage domain "Domain des Vereins (z. B. mein-verein.example)" "" "req valid_host" "Nur Kleinbuchstaben, Ziffern, Punkt und Bindestrich, ohne https:// und Pfad"
