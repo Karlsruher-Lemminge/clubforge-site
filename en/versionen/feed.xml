@@ -5,8 +5,19 @@
   <id>https://karlsruher-lemminge.github.io/clubforge-site/en/versionen/feed.xml</id>
   <link rel="self" type="application/atom+xml" href="https://karlsruher-lemminge.github.io/clubforge-site/en/versionen/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/en/versionen/"/>
-  <updated>2026-12-31T12:00:00Z</updated>
+  <updated>2027-01-01T12:00:00Z</updated>
   <author><name>clubforge</name></author>
+  <entry>
+    <title>clubforge 0.9.5</title>
+    <id>https://karlsruher-lemminge.github.io/clubforge-site/en/versionen/#v0.9.5</id>
+    <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/en/versionen/#v0.9.5"/>
+    <updated>2027-01-01T12:00:00Z</updated>
+    <content type="html">&lt;ul&gt;
+&lt;li&gt;On busy days, “Today” shows the first five events; one tap opens the rest.&lt;/li&gt;
+&lt;li&gt;The calendar on your phone shows how many events each day has; a tap in the month takes you straight to that day.&lt;/li&gt;
+&lt;li&gt;In the week view on your computer, busy days fit on the screen too.&lt;/li&gt;
+&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <title>clubforge 0.9.4</title>
     <id>https://karlsruher-lemminge.github.io/clubforge-site/en/versionen/#v0.9.4</id>
