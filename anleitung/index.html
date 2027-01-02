@@ -69,7 +69,7 @@
 <li><strong>Wie sich Mitglieder anmelden.</strong> Ab Werk mit einem Link oder Code aus einer Mail; dafür braucht der Server einen Mailzugang (SMTP). Google, Microsoft oder einen eigenen Anmeldedienst (Authentik, Keycloak) richten Admins danach in der Verwaltung ein. Wer eigene Konten mit Passwort oder Passkey will, installiert Zitadel mit; das braucht einen dritten Namen, etwa <code>login.mein-verein.example</code>.</li>
 <li><strong>Wer den Server betreut</strong> (SSH-Zugang) und <strong>wer den Backup-Schlüssel hat</strong>: zwei Personen, über einen gemeinsamen Passwortmanager.</li>
 <li><strong>Die Vereinsmarke</strong>: Name, Logo als SVG oder PNG unter einer https-Adresse, zwei bis drei Farben (<code>#rrggbb</code>) und auf Wunsch ein eigener Begriff für Gruppen. Alles lässt sich später in der App ändern.</li>
-<li><strong>Die Version.</strong> Für den Vereinsbetrieb eine feste Version wählen, aktuell <code><span data-version-nr>0.9.5</span></code>. Was sich je Version ändert, steht unter <a href="../versionen/">Versionen</a>.</li>
+<li><strong>Die Version.</strong> Für den Vereinsbetrieb eine feste Version wählen, aktuell <code><span data-version-nr>0.9.6</span></code>. Was sich je Version ändert, steht unter <a href="../versionen/">Versionen</a>.</li>
 </ul>
 
 <h2 id="dns">2. DNS-Einträge setzen</h2>
@@ -110,7 +110,7 @@ less install.sh          <span class="c"># wer will: lesen, es ist ein Shell-Skr
   --app app.mein-verein.example \
   --sync sync.mein-verein.example \
   --email vorstand@mein-verein.example \
-  --club "Mein Verein" --version <span data-version-nr>0.9.5</span> \
+  --club "Mein Verein" --version <span data-version-nr>0.9.6</span> \
   --logo https://mein-verein.example/logo-weiss.svg \
   --logo-light https://mein-verein.example/logo-dunkel.svg \
   --primary '#117733' --dark '#0a2a14' --accent '#88ccaa' \
@@ -142,7 +142,7 @@ less install.sh          <span class="c"># wer will: lesen, es ist ein Shell-Skr
 </ol>
 <pre>export TF_VAR_hcloud_token='…'     <span class="c"># nur im Terminal, nicht in eine Datei schreiben</span></pre>
 <h3>Vorlage holen und ausfüllen</h3>
-<pre>cid=$(docker create docker.io/clubforgeapp/clubforge:<span data-version-nr>0.9.5</span>)
+<pre>cid=$(docker create docker.io/clubforgeapp/clubforge:<span data-version-nr>0.9.6</span>)
 docker cp "$cid:/opt/clubforge/deploy/cloud" ./clubforge-cloud &amp;&amp; docker rm "$cid"
 cd clubforge-cloud/hetzner
 cp terraform.tfvars.example terraform.tfvars
@@ -155,7 +155,7 @@ admin_email       = "vorstand@mein-verein.example"
 club_name         = "Mein Verein"
 ssh_public_key    = "ssh-ed25519 AAAA… name@rechner"
 ssh_allowed_cidrs = ["203.0.113.7/32"]       <span class="c"># nur eure Adresse darf per SSH</span>
-clubforge_version = "<span data-version-nr>0.9.5</span>"
+clubforge_version = "<span data-version-nr>0.9.6</span>"
 <span class="c"># server_type = "cax11"   location = "fsn1"</span>
 <span class="c"># age_recipient = "age1…"  (selbst erzeugter Backup-Schlüssel, siehe Schritt 5)</span>
 
@@ -221,7 +221,7 @@ shred -u /dev/shm/age-key.txt</pre>
 <h3>Updates</h3>
 <p>Sicherheitsupdates des Systems laufen von allein; steht <code>/var/run/reboot-required</code> da, in einem ruhigen Moment neu starten. Neue clubforge-Versionen spielt ein Befehl ein: Backup, neues Image, Datenbank aktualisieren, Prüfung. Mit <code>--announce</code> sehen die Mitglieder die Wartung vorher in der App.</p>
 <pre>cd /opt/clubforge/deploy
-sudo -u clubforge ./update.sh --version <span data-version-nr>0.9.5</span> --announce 10m</pre>
+sudo -u clubforge ./update.sh --version <span data-version-nr>0.9.6</span> --announce 10m</pre>
 <p>Hinweise zu jeder Version stehen unter <a href="../versionen/">Versionen</a>.</p>
 
 <h3 id="mail">Mail</h3>
@@ -274,7 +274,7 @@ sudo -u clubforge ./videos.sh</pre>
 </tbody>
 </table>
 </div>
-<p>Weitere Wege führen zum selben Ergebnis: cloud-init (der Server richtet sich beim ersten Start selbst ein, bei jedem Anbieter) und OpenTofu-Vorlagen wie die für Hetzner auch für AWS und Google Cloud. Beide stecken im Image, unter <code>/opt/clubforge/deploy/cloud/</code> und <code>/opt/clubforge/deploy/cloud-init.yaml</code>; auf den eigenen Rechner holt sie <code>docker create docker.io/clubforgeapp/clubforge:<span data-version-nr>0.9.5</span></code> mit <code>docker cp</code>.</p>
+<p>Weitere Wege führen zum selben Ergebnis: cloud-init (der Server richtet sich beim ersten Start selbst ein, bei jedem Anbieter) und OpenTofu-Vorlagen wie die für Hetzner auch für AWS und Google Cloud. Beide stecken im Image, unter <code>/opt/clubforge/deploy/cloud/</code> und <code>/opt/clubforge/deploy/cloud-init.yaml</code>; auf den eigenen Rechner holt sie <code>docker create docker.io/clubforgeapp/clubforge:<span data-version-nr>0.9.6</span></code> mit <code>docker cp</code>.</p>
 <div class="btn-row">
   <span class="btn off" data-repo="/blob/main/docs/betrieb/README.md" data-label="Die ausführliche Betriebsanleitung">Die ausführliche Betriebsanleitung folgt mit dem Quellcode</span>
   <a class="btn ghost" href="../betrieb/">Zurück zu Betrieb</a>

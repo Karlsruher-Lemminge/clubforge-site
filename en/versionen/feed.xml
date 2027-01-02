@@ -5,8 +5,19 @@
   <id>https://karlsruher-lemminge.github.io/clubforge-site/en/versionen/feed.xml</id>
   <link rel="self" type="application/atom+xml" href="https://karlsruher-lemminge.github.io/clubforge-site/en/versionen/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/en/versionen/"/>
-  <updated>2027-01-01T12:00:00Z</updated>
+  <updated>2027-01-02T12:00:00Z</updated>
   <author><name>clubforge</name></author>
+  <entry>
+    <title>clubforge 0.9.6</title>
+    <id>https://karlsruher-lemminge.github.io/clubforge-site/en/versionen/#v0.9.6</id>
+    <link rel="alternate" type="text/html" href="https://karlsruher-lemminge.github.io/clubforge-site/en/versionen/#v0.9.6"/>
+    <updated>2027-01-02T12:00:00Z</updated>
+    <content type="html">&lt;ul&gt;
+&lt;li&gt;New members scan the club’s QR code in the app instead of typing in the address.&lt;/li&gt;
+&lt;li&gt;Admins find the code under “Members”, ready to share, print and put up.&lt;/li&gt;
+&lt;li&gt;Signing out removes the club’s database from the device completely. It is no longer part of iPhone backups.&lt;/li&gt;
+&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <title>clubforge 0.9.5</title>
     <id>https://karlsruher-lemminge.github.io/clubforge-site/en/versionen/#v0.9.5</id>
